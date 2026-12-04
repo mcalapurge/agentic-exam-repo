@@ -13302,23 +13302,26 @@
       "topic": "Failure-Mode Diagnosis",
       "complexity": "Application",
       "topic_difficulty": "Hard",
-      "question": "A summariser's answers are short and skip required steps. The trace shows the system prompt says 'Answer in at most two sentences.' How should this be classified?",
+      "question": "A developer asks Claude Code 'can you suggest some changes to this function?' and gets suggestions, but expected the edits to be made. How should this be classified and fixed?",
       "options": {
-        "A": "A model capability gap, fixed by a higher model tier",
-        "B": "Under-acting from an instruction obeyed exactly; change the instruction",
-        "C": "Hallucination, fixed by enabling citations",
-        "D": "A refusal, fixed by rewording the request"
+        "A": "A capability gap; switch the session to a higher model tier",
+        "B": "Instructions followed precisely; ask it to make the edits",
+        "C": "A refusal; reword the request so safety filters don't block it",
+        "D": "A tool failure; check the edit tool's error logs for faults"
       },
       "correct": ["B"],
-      "explanation": "Name the failure mode from the trace, then locate the layer. Here the model did what it was told; the cause is in the prompt, so a bigger model would be paying to work around your own instruction.",
+      "explanation": "Anthropic's prompting guide says its latest models are trained for precise instruction following, and gives this example: asked whether it can suggest changes, Claude will sometimes suggest rather than implement them. The model did what it was asked, so the fix is in the request: if you want it to act, say so explicitly. A bigger model, a refusal workaround or tool debugging would all chase the wrong layer.",
       "source_id": 20500,
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "abd310be968f2630"
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        ],
+        "contentHash": "f4c349ec95086e83"
       }
     },
     {
@@ -13352,23 +13355,26 @@
       "topic": "Failure-Mode Diagnosis",
       "complexity": "Application",
       "topic_difficulty": "Medium",
-      "question": "A support agent quotes a refund clause that does not exist in the supplied policy document. Which failure mode is this, and what is the first thing to check?",
+      "question": "A support agent quotes a refund clause that is not in the supplied policy document, and the trace shows the full policy reached the model. Which prompt change does Anthropic recommend first?",
       "options": {
-        "A": "Refusal; check whether a safety setting blocked part of the policy from the response",
-        "B": "Format drift; check whether the output schema allows a free-text clause field",
-        "C": "Context loss; raise the context window limit so more of the policy fits",
-        "D": "Hallucination; check that the full policy text reached the model"
+        "A": "Add more policy documents so that every possible clause is covered",
+        "B": "Raise max_tokens so the answer has room for more supporting detail",
+        "C": "Ask for a more confident tone so that answers sound definitive",
+        "D": "Let Claude say it doesn't know, and answer only from the policy"
       },
       "correct": ["D"],
-      "explanation": "Inventing a clause is hallucination, but its cause can sit on either side of the call. A truncated or missing document is an integration fault, while a complete document points at the prompt (for example, no permission to say the answer is not there). Check the input the model received before changing prompts or models.",
+      "explanation": "Inventing a clause is hallucination. With the complete document confirmed in the input, the fix is in the prompt: Anthropic's reduce-hallucinations guide says to explicitly allow Claude to say it doesn't know, and to instruct it to use only information from the provided documents rather than general knowledge. Grounding answers in direct quotes helps further with long documents. More documents, a longer limit or a more confident tone do nothing to stop invention.",
       "source_id": 20502,
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "b028b905d77df702"
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        ],
+        "contentHash": "b8498ddcf1a68adb"
       }
     },
     {

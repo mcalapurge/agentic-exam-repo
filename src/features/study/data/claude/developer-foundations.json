@@ -2,7 +2,7 @@
   "examId": "developer-foundations",
   "examName": "Claude Certified Developer – Foundations",
   "examShort": "CCDV-F",
-  "generatedAt": "2026-12-04T15:15:40.927Z",
+  "generatedAt": "2026-12-04T15:20:14.629Z",
   "sectionCount": 95,
   "sections": [
     {
@@ -1342,7 +1342,8 @@
       "keywords": [
         "instruction obeyed",
         "format drift",
-        "explicit instructions"
+        "explicit instructions",
+        "guide says"
       ],
       "content": "Diagnose in two steps: **name the failure mode from the trace**, then **locate the layer** the cause sits in, before applying any remedy.\n\n### Key facts\n- Six recurring modes: **hallucination, refusal, under-acting, context loss, format drift, inconsistent output**. Most can originate on either side of the API call.\n- **Isolate origin**: read what the model returned before anything downstream touched it. Right output followed by wrong behaviour is the **integration layer**; wrong output from a truncated or malformed input is also integration. Only wrong output from a **complete, well-formed input** points at prompts, examples or model choice.\n- **Under-acting** (stopping early, doing less than asked) is the mode most often blamed on model quality; the trace usually shows a **stop_reason** (`max_tokens`), a **turn cap**, or an **instruction obeyed exactly**.\n- **Format drift** and **inconsistent output** look identical to a parser. Drift wants the **interface constrained** (structured outputs plus validation); inconsistency wants **ambiguity or sampling freedom removed**.\n- **Hallucination** against supplied documents: first check that the full document reached the model, then that the prompt allows \"not in the documents\".\n- Claude Code's OpenTelemetry export is **structural by default**: prompt text is redacted (length only) unless explicitly enabled.\n\n### Exam traps\n- Moving to a larger model before reading the stop reason.\n- Rewriting the prompt when the model's raw output was already correct.\n- Treating a firmer format instruction as a fix for drift.\n\n### Remember\nName the mode, find the layer, then fix, in that order.\n"
     },
