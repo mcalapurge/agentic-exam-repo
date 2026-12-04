@@ -141,7 +141,7 @@ summary. CD (`.github/workflows/main.yaml`) deploys to S3
 (`aws s3 sync … --delete`) on every push to `main` — public and effectively
 irreversible, so get an explicit user yes before pushing to `main`.
 `.github/workflows/staging.yaml` is the same build and deploy for staging: it
-runs on every push to the `staging` branch (or by hand via "Run workflow") and
+runs only on pushes to the `staging` branch (no manual trigger) and
 syncs to the bucket `staging.<S3_BUCKET>`, which serves the site at
 `staging.<production domain>`. It reuses the `MCALAPURGE AWS` environment's
 secrets, so the staging bucket must already exist and be writable with the
