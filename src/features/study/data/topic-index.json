@@ -958,7 +958,8 @@
       "caller-supplied custom identifier",
       "equivalent synchronous requests",
       "automatically cache everything",
-      "batches automatically"
+      "batches automatically",
+      "request carries"
     ]
   },
   {
@@ -986,7 +987,8 @@
       "successful result containing",
       "conversation can continue",
       "tool_result blocks saying",
-      "tool_use block"
+      "tool_use block",
+      "across messages"
     ]
   },
   {
@@ -1026,7 +1028,8 @@
       "image content blocks",
       "document content blocks",
       "far more tokens",
-      "approach avoids re-uploading"
+      "approach avoids re-uploading",
+      "base64 data"
     ]
   },
   {
@@ -1099,7 +1102,8 @@
       "distinction between retryable",
       "requests risk idle-connection",
       "rejected before reaching",
-      "retrying the identical"
+      "retrying the identical",
+      "401 authentication"
     ]
   },
   {
@@ -1216,7 +1220,8 @@
     "title": "Workflow vs Agent Distinction",
     "keywords": [
       "developer-orchestrated",
-      "predictable execution paths"
+      "predictable execution paths",
+      "open-ended investigation"
     ]
   },
   {
@@ -1255,7 +1260,8 @@
     "title": "Claude Agent SDK",
     "keywords": [
       "scaffolding",
-      "agents without reimplementing"
+      "agents without reimplementing",
+      "sdk-based application"
     ]
   },
   {
@@ -1279,7 +1285,8 @@
       "primary benefit",
       "workers negotiate contradictions",
       "traceability without abandoning",
-      "different programming language"
+      "different programming language",
+      "give every"
     ]
   },
   {
@@ -1330,7 +1337,9 @@
       "agent unrestricted permissions",
       "approval before irreversible",
       "destructive database command",
-      "since prompt instructions"
+      "since prompt instructions",
+      "matching callbacks",
+      "files recursively"
     ]
   },
   {
@@ -1461,6 +1470,23 @@
     ]
   },
   {
+    "id": "developer-foundations:grounding_source_citation",
+    "examId": "developer-foundations",
+    "slug": "grounding_source_citation",
+    "category": "Prompt and Context Engineering",
+    "title": "Grounding & Source Citation",
+    "keywords": [
+      "page number",
+      "knowledge-base",
+      "citable",
+      "anthropic's hallucination-reduction",
+      "carries content_block_location",
+      "prompt-cache breakpoint",
+      "prompt-level json-only",
+      "placeholder results"
+    ]
+  },
+  {
     "id": "developer-foundations:prompt_iteration_diagnosis",
     "examId": "developer-foundations",
     "slug": "prompt_iteration_diagnosis",
@@ -1489,7 +1515,8 @@
       "prompt engineering composes",
       "forgot because temperature",
       "every distraction",
-      "context engineering"
+      "context engineering",
+      "clearing"
     ]
   },
   {
@@ -1515,7 +1542,8 @@
       "tool's input",
       "free-text",
       "under-marking produces incomplete",
-      "out intermittently"
+      "out intermittently",
+      "claude keeps"
     ]
   },
   {
@@ -1614,7 +1642,8 @@
       "tools/resources/prompts are exposed",
       "re-implementing the integration",
       "boundaries between servers",
-      "project-scoped connection"
+      "project-scoped connection",
+      "host creates"
     ]
   },
   {
@@ -1763,7 +1792,8 @@
       "runtime configuration outside",
       "identity is authentication",
       "path between environments",
-      "services"
+      "services",
+      "managed store"
     ]
   },
   {
@@ -1776,7 +1806,8 @@
       "including customer identifiers",
       "deletes all organisation",
       "enabled per organisation",
-      "besides message content"
+      "besides message content",
+      "keep identifiers"
     ]
   },
   {
@@ -1812,7 +1843,9 @@
       "persistent project-level context/instructions",
       "developer's environment variables",
       "absolute prohibition belongs",
-      "project-specific context"
+      "project-specific context",
+      "repository's claude.md",
+      "broadest"
     ]
   },
   {
@@ -1823,7 +1856,9 @@
     "title": "settings.json & Permissions",
     "keywords": [
       "claude/settings.local.json",
-      "purpose of settings.json"
+      "purpose of settings.json",
+      "permissions.allow merge",
+      "committed project"
     ]
   },
   {
@@ -1836,7 +1871,8 @@
       "allows only pre-approved",
       "switched to bypasspermissions",
       "nothing exposes irreversible",
-      "developer's user settings"
+      "developer's user settings",
+      "file edits"
     ]
   },
   {
@@ -1847,7 +1883,9 @@
     "title": "Claude Code Interaction Modes (Interactive/Headless/Plan Mode)",
     "keywords": [
       "headless",
-      "returns validated structured"
+      "returns validated structured",
+      "stream-json",
+      "discovers configuration"
     ]
   },
   {
@@ -1859,7 +1897,10 @@
     "keywords": [
       "allow custom scripts/logic",
       "useful for formatting",
-      "scripts automatically"
+      "scripts automatically",
+      "event fits",
+      "subagent frontmatter",
+      "disappears mid-call"
     ]
   },
   {
@@ -1871,7 +1912,9 @@
     "keywords": [
       "package reusable instructions/workflows",
       "automatically between every",
-      "agent skills specification"
+      "agent skills specification",
+      "user-invocable",
+      "allowed-tools"
     ]
   },
   {
@@ -1893,7 +1936,21 @@
     "category": "Claude Code",
     "title": "Claude Code Subagents",
     "keywords": [
-      "main session"
+      "main session",
+      "claude/agents"
+    ]
+  },
+  {
+    "id": "developer-foundations:claude_code_plugins_marketplaces",
+    "examId": "developer-foundations",
+    "slug": "claude_code_plugins_marketplaces",
+    "category": "Claude Code",
+    "title": "Claude Code Plugins & Marketplaces",
+    "keywords": [
+      "code plugins",
+      "marketplace",
+      "claude/settings.json file",
+      "plugin's package.json"
     ]
   },
   {
@@ -1905,7 +1962,8 @@
     "keywords": [
       "golden dataset",
       "lowest-confidence items across",
-      "single representative example"
+      "single representative example",
+      "regression suite"
     ]
   },
   {
@@ -1915,7 +1973,20 @@
     "category": "Eval, Testing, and Debugging",
     "title": "Model-as-Judge Evaluation",
     "keywords": [
-      "judge"
+      "judge",
+      "rubrics"
+    ]
+  },
+  {
+    "id": "developer-foundations:eval_design_success_criteria",
+    "examId": "developer-foundations",
+    "slug": "eval_design_success_criteria",
+    "category": "Eval, Testing, and Debugging",
+    "title": "Eval Design & Success Criteria",
+    "keywords": [
+      "against a baseline",
+      "expert",
+      "graded"
     ]
   },
   {
@@ -1929,7 +2000,20 @@
       "broke",
       "anything downstream touched",
       "inputs and outputs",
-      "measure accuracy"
+      "measure accuracy",
+      "otel_log_user_prompts opts"
+    ]
+  },
+  {
+    "id": "developer-foundations:failure_mode_diagnosis",
+    "examId": "developer-foundations",
+    "slug": "failure_mode_diagnosis",
+    "category": "Eval, Testing, and Debugging",
+    "title": "Failure-Mode Diagnosis",
+    "keywords": [
+      "instruction obeyed",
+      "format drift",
+      "explicit instructions"
     ]
   },
   {
