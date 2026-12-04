@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "ci": "npm run format:check && npm run typecheck && npm test",
+    "ci": "npm run format:check && npm run typecheck && npm test && npm run check-data",
     "test:e2e": "playwright test",
     "test": "node --test \"tests/unit/**/*.test.mjs\""
   },

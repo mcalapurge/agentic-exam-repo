@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { contentHash } from "../../scripts/review-questions.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const sourcesDir = path.join(root, "scripts/sources");
@@ -55,6 +56,23 @@ describe("answer-confidence data", () => {
     const data = await readJson(path.join(sourcesDir, "ccdvf_practice_questions.json"));
     const missing = data.questions.filter((q) => !q.confidence).map((q) => q.id);
     assert.deepEqual(missing, []);
+  });
+
+  test("every rating's contentHash matches its current question content", async () => {
+    const stale = [];
+    for (const { file, data } of await banks()) {
+      for (const q of data.questions) {
+        if (!q.confidence) continue;
+        if (q.confidence.contentHash !== contentHash(q)) {
+          stale.push(`${file}#${q.id}`);
+        }
+      }
+    }
+    assert.deepEqual(
+      stale,
+      [],
+      "Rated question content changed without re-review; run the validate-questions skill.",
+    );
   });
 
   test("the parser ships ratings unchanged in the generated quiz data", async () => {

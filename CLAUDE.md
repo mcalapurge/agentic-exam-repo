@@ -31,8 +31,16 @@ follow when modifying state or styling.
 - Common workflows are skills under `.claude/skills/`: `add-exam`, `check-data`
   (`npm run check-data`), `sync-upstream`, and `validate-questions` (review and
   rate the questions a diff adds or changes). Prefer them over improvising.
+- **Editing prebuilt (Claude) questions:** Never hand-edit `confidence` or
+  generated `src/features/*/data/` files, and don't rebalance blueprint weights
+  by bulk-retagging existing questions (it breaks topic mapping and drops topics
+  below the 3-question floor). After any edit under `scripts/sources/`, run the
+  full pipeline before committing:
+  `validate-questions` → `npm run questions -- keywords --write` →
+  `npm run parse` → `npm run questions -- diff` (expect `0 need review`) →
+  `npm run ci`.
 - **CI/CD:** CI (prettier, typecheck, unit tests, check-data, build, question
   report, e2e) runs on every push; every push
   to `main` deploys to S3, and every push to `staging` deploys to the
-  `staging.`-prefixed bucket (`.github/workflows/staging.yaml`). Run `npm run ci` before pushing, and confirm with
+  `staging.`-prefixed bucket (`.github/workflows/staging.yaml`). Run `npm run ci` (prettier, typecheck, unit tests including `contentHash` freshness, and `check-data`) before pushing, and confirm with
   the user before pushing to `main`.

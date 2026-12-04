@@ -395,6 +395,10 @@ example.
   `src/features/study/data/` — they are regenerated. Prebuilt-JSON exam
   content (no submodule) lives in `scripts/sources/` instead and _is_
   hand-edited directly — only the generated `data/` output is off-limits.
+- Don't rebalance blueprint domain weights by bulk-retagging existing questions
+  across domains/topics (or renaming a domain without updating `study_guide.json`
+  and regenerating `data/`): it breaks weak-topic mapping (`check-data`) and
+  can push topics below the 3-question floor. Add targeted questions instead.
 - Don't commit changes inside the submodule directories. Send fixes upstream
   to the source repos linked at the top of this file, then bump the pin via
   `git submodule update --remote`.
@@ -441,14 +445,15 @@ questions, show no footnote.
   and explanation that were reviewed. `diff` treats the rating as current only
   while it still matches.
 
-`tests/unit/question-confidence-data.test.mjs` enforces the schema and the
-rules that tie a rating to its evidence: green needs `high` + `docs` + a
-source, low confidence must be red, and sources must be Anthropic-owned docs. It
-also checks that every CCDV-F question is rated. When you add or edit a
-prebuilt question, run the `validate-questions` skill: it reviews the questions
-your diff touched and writes `confidence` for you (don't hand-edit it), or the
-test will fail. `npm run questions -- diff` flags any rating older than the
-latest edit to its question.
+`tests/unit/question-confidence-data.test.mjs` enforces the schema, the
+rules that tie a rating to its evidence (green needs `high` + `docs` + a
+source, low confidence must be red, and sources must be Anthropic-owned docs),
+and `contentHash` freshness on every rated question. It also checks that every
+CCDV-F question is rated. When you add or edit a prebuilt question, run the
+`validate-questions` skill: it reviews the questions your diff touched and
+writes `confidence` (including `contentHash`) for you (don't hand-edit it), or
+`npm test` will fail. `npm run questions -- diff` also lists any rating older
+than the latest edit to its question.
 
 `tests/unit/question-length-tell.test.mjs` guards both banks against an
 answer-length tell: the keyed option may be the longest option in at most 40%
