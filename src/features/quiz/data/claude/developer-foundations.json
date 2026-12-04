@@ -2,7 +2,7 @@
   "examId": "developer-foundations",
   "examName": "Claude Certified Developer – Foundations",
   "examShort": "CCDV-F",
-  "generatedAt": "2026-12-04T15:35:09.277Z",
+  "generatedAt": "2026-12-04T15:51:16.467Z",
   "questionCount": 548,
   "questions": [
     {
@@ -166,7 +166,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
         ],
-        "contentHash": "883c3490dd93e52a"
+        "contentHash": "28a7cc1604b1b2e6"
       }
     },
     {
@@ -250,7 +250,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
         ],
-        "contentHash": "6b8d6f586b022263"
+        "contentHash": "61ea23cffaf2bef1"
       }
     },
     {
@@ -291,7 +291,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
         ],
-        "contentHash": "1790acb5b79511b2"
+        "contentHash": "196819f6ae0b6371"
       }
     },
     {
@@ -371,9 +371,10 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+          "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
         ],
-        "contentHash": "251d6e779917c0e6"
+        "contentHash": "9d7cef2d23cf7759"
       }
     },
     {
@@ -529,15 +530,15 @@
       "multi": false,
       "explanation": "Citations are useful when an answer draws on source material, including supported documents and search results. An open-ended creative session with no sources has no claims to trace back to evidence.",
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/citations"
         ],
-        "contentHash": "1dfffb07a18c4e5c"
+        "contentHash": "cd0b1f86f4432746"
       }
     },
     {
@@ -660,7 +661,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/citations"
         ],
-        "contentHash": "da0884d8fe9bc011"
+        "contentHash": "1ae8a646bf9ef099"
       }
     },
     {
@@ -693,15 +694,15 @@
       "multi": false,
       "explanation": "A valid location establishes where the cited text came from. The application still needs to check whether it supports the claim. If evidence does not establish the policy for contractors, abstain or ask for a source covering that group.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/citations"
         ],
-        "contentHash": "a990d7d201617fcb"
+        "contentHash": "9a76096e83de61c8"
       }
     },
     {
@@ -780,7 +781,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "77df6a2c3f95419e"
+        "contentHash": "a06827a205272a2d"
       }
     },
     {
@@ -857,7 +858,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "4839aa983f075f1f"
+        "contentHash": "4540675a5cdaddf6"
       }
     },
     {
@@ -971,7 +972,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "786a78a024e956d3"
+        "contentHash": "54d64131ea37442a"
       }
     },
     {
@@ -1009,7 +1010,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "ef67f8da9764dc99"
+        "contentHash": "b21d2f7ba39b18e2"
       }
     },
     {
@@ -1248,10 +1249,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/plugins/dependencies.md",
-          "https://code.claude.com/docs/en/plugins/marketplace-reference.md"
+          "https://code.claude.com/docs/en/plugins/marketplace-reference"
         ],
-        "contentHash": "d1425352a28f65f9"
+        "contentHash": "ac044053499a0194"
       }
     },
     {
@@ -1405,9 +1405,10 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+          "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+          "https://platform.claude.com/docs/en/claude_api_primer"
         ],
-        "contentHash": "e1c7e27f76b035f8"
+        "contentHash": "0f6a7cd95877f25e"
       }
     },
     {
@@ -1613,7 +1614,10 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "1f1dbdd916547595"
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
+        ],
+        "contentHash": "65a874312ba69630"
       }
     },
     {
@@ -1872,7 +1876,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/thinking"
         ],
-        "contentHash": "9187b18d9c27276b"
+        "contentHash": "c11c3487651fc43e"
       }
     },
     {
@@ -1910,7 +1914,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "5f19b749a4e80844"
+        "contentHash": "c59e6312bf73be24"
       }
     },
     {
@@ -2068,7 +2072,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "a5ddb97fcb4278c8"
+        "contentHash": "f665c21753ad18ac"
       }
     },
     {
@@ -2230,9 +2234,10 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+          "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+          "https://platform.claude.com/docs/en/build-with-claude/files"
         ],
-        "contentHash": "ee4ff6d6f779feeb"
+        "contentHash": "0a0f4c7e11e9cb73"
       }
     },
     {
@@ -2439,7 +2444,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
         ],
-        "contentHash": "d315220cc9afe092"
+        "contentHash": "fb5bc4441fd57d8d"
       }
     },
     {
@@ -2804,12 +2809,13 @@
         "rag": "green",
         "level": "high",
         "basis": "docs",
-        "timeSensitive": true,
+        "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching"
         ],
-        "contentHash": "413355cd3973770c"
+        "contentHash": "847640860d696361"
       }
     },
     {
@@ -2925,12 +2931,15 @@
       "multi": false,
       "explanation": "The SDK uses the Agent tool to invoke a registered subagent. The parent needs that tool on its available surface and the applicable permission to use it. Registering a definition or setting an approval policy does not add a missing tool to the explicitly selected tool list.",
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "cd85fc1b7eb8ac35"
+        "sources": [
+          "https://code.claude.com/docs/en/agent-sdk/subagents"
+        ],
+        "contentHash": "79f32d865ca491ee"
       }
     },
     {
@@ -2963,12 +2972,15 @@
       "multi": false,
       "explanation": "Text can accompany a tool call and does not establish completion. For a client tool_use response, preserve the assistant response, execute the authorized tool, and send a tool_result with the corresponding tool_use_id. Use the later stop reason and application exit conditions to decide when the task is complete.",
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "16c0fd5c785d0662"
+        "sources": [
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+        ],
+        "contentHash": "a732760b4c4bf29c"
       }
     },
     {
@@ -3082,7 +3094,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "3007161c944cf456"
+        "contentHash": "fdfa4e6ead2e8453"
       }
     },
     {
@@ -3120,7 +3132,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "33e306fb3ee3a400"
+        "contentHash": "e72df2a5ea4cf26f"
       }
     },
     {
@@ -3158,7 +3170,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "20ac0361f93da365"
+        "contentHash": "6e59a218f4f4af95"
       }
     },
     {
@@ -3196,7 +3208,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "a989bd9237d007e1"
+        "contentHash": "88ac58f2d3db951f"
       }
     },
     {
@@ -3279,7 +3291,7 @@
         "sources": [
           "https://code.claude.com/docs/en/agent-sdk/sessions"
         ],
-        "contentHash": "54f23c268eb3fca4"
+        "contentHash": "91dc5d5ae39fea93"
       }
     },
     {
@@ -3321,7 +3333,7 @@
         "sources": [
           "https://code.claude.com/docs/en/agent-sdk/sessions"
         ],
-        "contentHash": "d2e66b69296c7c52"
+        "contentHash": "c227b33ae0d12b9f"
       }
     },
     {
@@ -3396,16 +3408,17 @@
       "multi": false,
       "explanation": "Normal transcript resume restores conversation history, including recorded tool calls, but does not automatically restore --add-dir. Permission mode behavior depends on the resume path; ordinary terminal resume can restore Plan and other modes under the documented conditions.",
       "confidence": {
-        "rag": "amber",
-        "level": "medium",
+        "rag": "green",
+        "level": "high",
         "basis": "docs",
-        "timeSensitive": true,
+        "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
         "sources": [
+          "https://code.claude.com/docs/en/cli-reference",
           "https://code.claude.com/docs/en/sessions"
         ],
-        "contentHash": "340ea84cd810d88e"
+        "contentHash": "38dd5e31b7d8ab8f"
       }
     },
     {
@@ -3480,15 +3493,12 @@
       "multi": false,
       "explanation": "Concurrency limits in-flight work. A quota-aware queue also meters request and token rates and honors Retry-After when supplied. For delay-tolerant volume, Message Batches is another option with its own limits.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/api/rate-limits"
-        ],
-        "contentHash": "058dde56eecddf0f"
+        "contentHash": "c6cd52001c2e4919"
       }
     },
     {
@@ -3564,7 +3574,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "07e4485471f5bbe3"
+        "contentHash": "2dcff9414329af99"
       }
     },
     {
@@ -3597,15 +3607,12 @@
       "multi": false,
       "explanation": "The versioning policy allows new output values. A switch that throws on an unfamiliar error type can crash a worker even when the server returned a valid error. Keep a generic handler that records the request ID and exits or retries according to the status and headers.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/api/versioning"
-        ],
-        "contentHash": "b674c25180c49713"
+        "contentHash": "8af946f43f5457b3"
       }
     },
     {
@@ -3802,7 +3809,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "03179cf96762e713"
+        "contentHash": "27717b292fb28c28"
       }
     },
     {
@@ -3881,7 +3888,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
         ],
-        "contentHash": "18b12d2bc4e5a27a"
+        "contentHash": "c75699b65e82217d"
       }
     },
     {
@@ -3963,7 +3970,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
         ],
-        "contentHash": "887e06bec379005d"
+        "contentHash": "23bfc677e2b60983"
       }
     },
     {
@@ -4004,7 +4011,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
         ],
-        "contentHash": "6b0edf74a99261f4"
+        "contentHash": "d2aea8d055764432"
       }
     },
     {
@@ -4084,9 +4091,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+          "https://platform.claude.com/docs/en/build-with-claude/streaming"
         ],
-        "contentHash": "a606f8b1b33b1cc5"
+        "contentHash": "8a500deb8b651c69"
       }
     },
     {
@@ -4332,7 +4339,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/streaming"
         ],
-        "contentHash": "ca747b355e429437"
+        "contentHash": "6e67a404bd6ac40b"
       }
     },
     {
@@ -4373,7 +4380,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/streaming"
         ],
-        "contentHash": "af4dce02f0ed3149"
+        "contentHash": "4bf57921c9475119"
       }
     },
     {
@@ -4485,15 +4492,12 @@
       "multi": false,
       "explanation": "Use output_config.format with a JSON schema that includes a string for the explanation and typed result fields. Check the stop reason before parsing because a refusal or truncated response may not be usable JSON. Validate values against application rules after parsing.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
-        ],
-        "contentHash": "d679246f65259e6e"
+        "contentHash": "4e31c4c8544aee09"
       }
     },
     {
@@ -4570,15 +4574,12 @@
       "multi": false,
       "explanation": "A tool’s input schema guides the model to supply structured arguments. strict:true constrains the generated tool input, but Anthropic documents string enum and const capitalization variants even on normal responses. Validate exact values if they matter. For a structured final answer, use output_config.format.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
-        ],
-        "contentHash": "3902130eb8d28efb"
+        "contentHash": "1cce191a1028714f"
       }
     },
     {
@@ -4617,11 +4618,7 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
-          "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
-        ],
-        "contentHash": "62561ae415f6c73b"
+        "contentHash": "9f2b538cbb7cf5ed"
       }
     },
     {
@@ -4701,7 +4698,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "94f25d99bb74a9ae"
+        "contentHash": "4a271f7734606fee"
       }
     },
     {
@@ -4862,7 +4859,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/about-claude/model-deprecations"
         ],
-        "contentHash": "4e1407bae31f848d"
+        "contentHash": "0cb7bf20a1a693f4"
       }
     },
     {
@@ -4977,7 +4974,7 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "contentHash": "bcf3c1e9f0befcb0"
+        "contentHash": "440a2f8a68833438"
       }
     },
     {
@@ -5053,17 +5050,13 @@
       "multi": false,
       "explanation": "This is a data dependency. The coordinator must obtain and validate the required postcode before invoking the dependent tool. Parallel dispatch helps only with independent work. If the lookup finds no usable postcode, ask for it instead of guessing.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
-        ],
-        "contentHash": "e29142ab9e56812a"
+        "contentHash": "e583f990b94d1e8a"
       }
     },
     {
@@ -5096,17 +5089,13 @@
       "multi": false,
       "explanation": "A successful empty lookup means no matching record. A failed lookup leaves availability unknown. Mark the failure as an error in tool_result and include an actionable, sanitized reason so the agent can retry or communicate that the lookup is unavailable.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
-        ],
-        "contentHash": "616fe06b9aff5051"
+        "contentHash": "6dfec36d2a29aa95"
       }
     },
     {
@@ -5140,16 +5129,12 @@
       "multi": true,
       "explanation": "Claude may choose the tool using the conversation, description and schema. The app handles the invocation and returns a matching tool_result in a user message. A failed or denied action can return an error result. A request may contain multiple tools.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
-        ],
-        "contentHash": "be77af961d4e910e"
+        "contentHash": "a34dcc8e97ceeaf8"
       }
     },
     {
@@ -5265,15 +5250,12 @@
       "multi": false,
       "explanation": "A precise description tells Claude what the tool is for, when it applies and what its parameters mean. The tool name, schema, examples and conversation also help Claude choose and call it.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
-        ],
-        "contentHash": "863a743c7e733e68"
+        "contentHash": "0a2ecf658ac31f32"
       }
     },
     {
@@ -5307,16 +5289,12 @@
       "multi": true,
       "explanation": "Claude may select among several client-defined tools and generate their arguments. The application handles those calls and returns the results. Anthropic-provided server tools, such as web search, run on Anthropic infrastructure.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
-        ],
-        "contentHash": "b002998e50046e32"
+        "contentHash": "9fa4fd0c278389af"
       }
     },
     {
@@ -5397,10 +5375,10 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/cli-sdks-libraries/overview",
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+          "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes",
+          "https://platform.claude.com/docs/en/managed-agents/self-hosted"
         ],
-        "contentHash": "3ccac83d97d8d505"
+        "contentHash": "97f5b6190290cf4c"
       }
     },
     {
@@ -5560,10 +5538,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/api/overview",
-          "https://platform.claude.com/docs/en/manage-claude/api-keys"
+          "https://platform.claude.com/docs/en/manage-claude/workspaces"
         ],
-        "contentHash": "df4b258629de2e3b"
+        "contentHash": "0be1e67bdb67ccd2"
       }
     },
     {
@@ -5762,16 +5739,12 @@
       "multi": false,
       "explanation": "Evaluate the model tiers on representative conversations and choose the lowest-cost one that clears the quality and latency requirements. Cache reads can lower the cost of the repeated prefix when there is enough reuse to recover write costs. Batch processing is asynchronous and has no seconds-level turnaround guarantee.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
-          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
-        ],
-        "contentHash": "c2f4631483a936f2"
+        "contentHash": "0e0425ebaa5c3ae9"
       }
     },
     {
@@ -5929,15 +5902,12 @@
       "multi": false,
       "explanation": "Message Batches discount processing in exchange for asynchronous turnaround. Each batch is limited to 100,000 requests or 256 MB, whichever comes first, so this job needs at least two batches. Most batches complete within an hour but processing can expire at 24 hours, so track results and retry expired items separately.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
-        ],
-        "contentHash": "d10fdf9d33424871"
+        "contentHash": "6d11530b5695de4a"
       }
     },
     {
@@ -6094,15 +6064,12 @@
       "multi": false,
       "explanation": "A cache hit needs an identical eligible prefix within the cache lifetime. Ending the reusable prefix before the ticket gives different tickets a chance to read the same entry. Check usage for writes and reads to confirm that the reuse offsets cache-write charges.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
-        ],
-        "contentHash": "e8c91bd474dabafc"
+        "contentHash": "ad2724c5718516ff"
       }
     },
     {
@@ -6135,15 +6102,12 @@
       "multi": false,
       "explanation": "Cache the stable manual to target the dominant input cost directly. Cached reads cost less than ordinary input for the same model, provided the prefix is reused enough to offset the write. A different tier can change the price per token but does not remove the repeated input; a higher output cap or streaming does not target that input cost.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/about-claude/pricing.md"
-        ],
-        "contentHash": "832d1a4e66f472ab"
+        "contentHash": "77e4bdbd8bc0c757"
       }
     },
     {
@@ -6217,15 +6181,12 @@
       "multi": false,
       "explanation": "The evidence points to stale expected results rather than a model regression. Confirm the intended policy version for the eval, correct the affected expected answers, and score the old and new model runs against the same version so the comparison is interpretable.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/about-claude/pricing.md"
-        ],
-        "contentHash": "d2c217aaeb478053"
+        "contentHash": "0e253cc3078a075c"
       }
     },
     {
@@ -6460,15 +6421,12 @@
       "multi": false,
       "explanation": "Resending more history raises uncached input spend per turn and grows conversation-wide spend faster. Cache the stable prefix so previously written content can use the cache-read rate while remaining in context. Verify hits in usage and use additional checkpoints if appending blocks pushes the prior write outside cache lookback.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/about-claude/pricing.md"
-        ],
-        "contentHash": "b7b49182765f538a"
+        "contentHash": "4402d9d64626887f"
       }
     },
     {
@@ -6501,16 +6459,12 @@
       "multi": false,
       "explanation": "max_tokens caps generated output, including thinking on thinking models. It does not lower input spend, and rerunning incomplete work may erase output-token savings. Measure input and output plus retries, then tune effort or another supported control and set the output cap high enough to finish the intended work.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost.md",
-          "https://platform.claude.com/docs/en/build-with-claude/task-budgets.md"
-        ],
-        "contentHash": "9b5f162e4883f779"
+        "contentHash": "2103c568bfd9af46"
       }
     },
     {
@@ -6544,16 +6498,12 @@
       "explanation": "The model ID selects the model. The thinking configuration selects a supported thinking mode, while effort steers how much work the model spends within its capabilities. Some models only accept adaptive thinking; the available settings and defaults are model-specific.",
       "confidence": {
         "rag": "amber",
-        "level": "medium",
-        "basis": "docs",
+        "level": "high",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
-          "https://platform.claude.com/docs/en/build-with-claude/effort.md"
-        ],
-        "contentHash": "1298ff5c6ed1367c"
+        "contentHash": "a49862474e1f8d5d"
       }
     },
     {
@@ -6589,13 +6539,13 @@
         "rag": "green",
         "level": "high",
         "basis": "docs",
-        "timeSensitive": false,
+        "timeSensitive": true,
         "reviewed": "2026-12-04",
         "reworded": true,
         "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/fast-mode.md"
+          "https://platform.claude.com/docs/en/build-with-claude/fast-mode"
         ],
-        "contentHash": "7ba44ab74f1a6829"
+        "contentHash": "1b0a5836a6e3cfd9"
       }
     },
     {
@@ -6713,13 +6663,12 @@
         "rag": "green",
         "level": "high",
         "basis": "docs",
-        "timeSensitive": false,
+        "timeSensitive": true,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
-          "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost.md"
+          "https://platform.claude.com/docs/en/build-with-claude/thinking"
         ],
-        "contentHash": "0aa109aa03b74d88"
+        "contentHash": "ec9d78bb65a8cc53"
       }
     },
     {
@@ -6799,10 +6748,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/api/errors",
-          "https://platform.claude.com/docs/en/api/rate-limits"
+          "https://platform.claude.com/docs/en/api/errors"
         ],
-        "contentHash": "433a47f84164312f"
+        "contentHash": "cd720e2c42108e49"
       }
     },
     {
@@ -6843,7 +6791,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/api/errors"
         ],
-        "contentHash": "c00d7a33959d5558"
+        "contentHash": "cd0dda7da3991552"
       }
     },
     {
@@ -6885,7 +6833,7 @@
           "https://platform.claude.com/docs/en/api/rate-limits",
           "https://platform.claude.com/docs/en/api/errors"
         ],
-        "contentHash": "fa388320de485d10"
+        "contentHash": "d9fd6b51ca538c1f"
       }
     },
     {
@@ -6926,7 +6874,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/api/errors"
         ],
-        "contentHash": "c9130cfbc9e9beba"
+        "contentHash": "da45f1d65890f52a"
       }
     },
     {
@@ -7051,7 +6999,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/api/errors"
         ],
-        "contentHash": "86379490c71d2016"
+        "contentHash": "d9bd88a60f5d17a3"
       }
     },
     {
@@ -7090,9 +7038,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/api/errors"
+          "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python"
         ],
-        "contentHash": "fc7ad441c0850a21"
+        "contentHash": "bf95bf8356ac687e"
       }
     },
     {
@@ -7214,9 +7162,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/api/errors"
+          "https://platform.claude.com/docs/en/build-with-claude/files"
         ],
-        "contentHash": "ebe38fa99e1e134a"
+        "contentHash": "6bc509afc3ca5598"
       }
     },
     {
@@ -7419,10 +7367,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/about-claude/glossary",
-          "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+          "https://platform.claude.com/docs/en/build-with-claude/token-counting"
         ],
-        "contentHash": "ebb6af58a06620c9"
+        "contentHash": "ba4f10596eb6f869"
       }
     },
     {
@@ -7455,17 +7402,16 @@
       "multi": false,
       "explanation": "Tokens depend on the tokenizer and content, so a fixed characters-per-token ratio from an earlier model is unreliable. Count representative input with the target model, including the system prompt, messages and relevant tool or multimodal input supported by the counting endpoint. Treat the result as an estimate and leave room for generation.",
       "confidence": {
-        "rag": "amber",
-        "level": "medium",
+        "rag": "green",
+        "level": "high",
         "basis": "docs",
-        "timeSensitive": true,
+        "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
         "sources": [
-          "https://platform.claude.com/docs/en/about-claude/glossary",
-          "https://platform.claude.com/docs/en/models/opus-4-7/overview"
+          "https://platform.claude.com/docs/en/build-with-claude/token-counting"
         ],
-        "contentHash": "46c79a20eee71032"
+        "contentHash": "0e62151923c07f82"
       }
     },
     {
@@ -7547,9 +7493,9 @@
         "reviewed": "2026-12-04",
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/effort",
-          "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+          "https://platform.claude.com/docs/en/build-with-claude/thinking"
         ],
-        "contentHash": "4e720f36b6c56517"
+        "contentHash": "664478d46acb2f67"
       }
     },
     {
@@ -7667,10 +7613,10 @@
         "timeSensitive": true,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide",
-          "https://platform.claude.com/docs/en/models/opus-4-7/overview"
+          "https://platform.claude.com/docs/en/api/versioning",
+          "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
         ],
-        "contentHash": "33fbf7d17f2d8a5f"
+        "contentHash": "38ba84d3fb2e19c3"
       }
     },
     {
@@ -7703,15 +7649,15 @@
       "multi": false,
       "explanation": "A tool_use stop pauses generation to request tool work. Preserve the assistant message that contains the call and send the result in the next user message using its matching tool_use_id. Continue until the model reaches the appropriate terminal state or the application reaches its explicit budget or turn limit.",
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/about-claude/glossary"
+          "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
         ],
-        "contentHash": "b026993b6d256fdf"
+        "contentHash": "1a7b1c9772d284fe"
       }
     },
     {
@@ -7744,15 +7690,12 @@
       "multi": false,
       "explanation": "The deadline applies to completing the queue, so benchmark aggregate successful completions under representative volume. Synchronous concurrency and asynchronous batches have different limits and turnaround behavior. Choose based on the deadline and measured throughput rather than assuming asynchronous batching is faster.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/api/rate-limits"
-        ],
-        "contentHash": "b45988088fc447f5"
+        "contentHash": "c1fd2d3a24f74fd3"
       }
     },
     {
@@ -7793,7 +7736,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/api/rate-limits"
         ],
-        "contentHash": "37dd0f6d18c7bd5e"
+        "contentHash": "5d1bdbb6bc5ea28a"
       }
     },
     {
@@ -7873,10 +7816,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/about-claude/glossary",
           "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
         ],
-        "contentHash": "36f6f2a41b5c51fa"
+        "contentHash": "b41e6a4256819d24"
       }
     },
     {
@@ -7958,10 +7900,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
-        ],
-        "contentHash": "417eeca078e0ef8f"
+        "contentHash": "be6907a9eb1eff37"
       }
     },
     {
@@ -8000,10 +7939,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
-          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+          "https://platform.claude.com/docs/en/build-with-claude/streaming"
         ],
-        "contentHash": "02fec22147be6a18"
+        "contentHash": "c45232f05af46675"
       }
     },
     {
@@ -8084,9 +8022,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+          "https://code.claude.com/docs/en/agent-sdk/file-checkpointing"
         ],
-        "contentHash": "a3b657ac8d8d7c08"
+        "contentHash": "8645ba17a471527c"
       }
     },
     {
@@ -8654,11 +8592,11 @@
       "explanation": "The measured output increase gives the team a concrete suspect: a legacy directive the new model follows more expansively on this workload. Revise it for the answer length actually required, then measure quality and output usage. A migration can also change tokenization or thinking on other workloads, so validate against the actual traces.",
       "confidence": {
         "rag": "amber",
-        "level": "medium",
+        "level": "high",
         "basis": "reasoning",
-        "timeSensitive": true,
+        "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "f742555f89a52c88"
+        "contentHash": "26116d47f139453d"
       }
     },
     {
@@ -8779,7 +8717,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "6ae862c4e4d8a4b8"
+        "contentHash": "561ee39b2f14a9b2"
       }
     },
     {
@@ -8855,7 +8793,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "a6928e29550113b6"
+        "contentHash": "e957cbe202071b66"
       }
     },
     {
@@ -9450,15 +9388,12 @@
       "multi": false,
       "explanation": "Frameworks can simplify orchestration, but an abstraction without prompt, response, and tool traces can make failures harder to isolate. A framework that exposes those details does not inherently impose that visibility cost.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://www.anthropic.com/engineering/building-effective-agents"
-        ],
-        "contentHash": "67e49525bcc66f82"
+        "contentHash": "72d466a92874d465"
       }
     },
     {
@@ -9537,7 +9472,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "58319ad8a3968328"
+        "contentHash": "ed60986ec2c68483"
       }
     },
     {
@@ -9576,10 +9511,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://www.anthropic.com/engineering/multi-agent-research-system",
           "https://code.claude.com/docs/en/agent-sdk/subagents"
         ],
-        "contentHash": "94c08c6e425c41cd"
+        "contentHash": "922e6569558c9cb8"
       }
     },
     {
@@ -9663,7 +9597,7 @@
         "sources": [
           "https://code.claude.com/docs/en/agent-sdk/subagents"
         ],
-        "contentHash": "86d4da0009396ca7"
+        "contentHash": "ef7ee178cbab5343"
       }
     },
     {
@@ -9856,16 +9790,12 @@
       "multi": false,
       "explanation": "The database and service interfaces should reject writes regardless of the model decision. Scope every path the agent can reach, including its credentials. Hooks can provide another pre-execution layer on covered calls, and audit logs help investigate outcomes.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://code.claude.com/docs/en/hooks",
-          "https://code.claude.com/docs/en/agent-sdk/agent-loop"
-        ],
-        "contentHash": "c8ea3b0fea73afc5"
+        "contentHash": "ec998750693233b6"
       }
     },
     {
@@ -10154,10 +10084,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://code.claude.com/docs/en/agent-sdk/agent-loop"
-        ],
-        "contentHash": "eac6751b941ac4ff"
+        "contentHash": "2b3334e0cf75030c"
       }
     },
     {
@@ -10981,10 +10908,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://www.anthropic.com/engineering/building-effective-agents"
-        ],
-        "contentHash": "3ce720ec40aaca7d"
+        "contentHash": "b948c65b8e728e71"
       }
     },
     {
@@ -11059,15 +10983,12 @@
       "multi": false,
       "explanation": "Workflows follow predefined code paths that can include branching and parallelism. In a model-directed agent, the model dynamically chooses the process and tools it will use.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://www.anthropic.com/engineering/building-effective-agents"
-        ],
-        "contentHash": "22cc3adec6428239"
+        "contentHash": "8f48196757cf07bd"
       }
     },
     {
@@ -11269,7 +11190,7 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "contentHash": "0d4c88b1488e1a0d"
+        "contentHash": "a44ca8a65238af07"
       }
     },
     {
@@ -11462,16 +11383,12 @@
       "multi": false,
       "explanation": "The trace points to stale tool output competing with active context. Clear or summarize spent results and preserve the current goal, decisions, and evidence that the next step needs.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
-          "https://platform.claude.com/docs/en/build-with-claude/context-editing"
-        ],
-        "contentHash": "6330c16882ef2b58"
+        "contentHash": "09447472f49d30b0"
       }
     },
     {
@@ -11546,16 +11463,15 @@
       "multi": false,
       "explanation": "Conversation compaction can lose details from older turns. The client can continue to send an application-wide formatting rule in the system field alongside compacted conversation history. Add output validation if the label forms part of a required integration contract.",
       "confidence": {
-        "rag": "amber",
-        "level": "medium",
+        "rag": "green",
+        "level": "high",
         "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/compaction",
-          "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold"
+          "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand"
         ],
-        "contentHash": "ef56b022f686757f"
+        "contentHash": "d634b52a2e850ccd"
       }
     },
     {
@@ -11713,17 +11629,12 @@
       "multi": true,
       "explanation": "Prompt caching lowers the read price of eligible repeated input. The cached tokens still occupy context. A larger window adds capacity but does not remove stale results. The application can select, clear, or summarize what is replayed.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/context-windows",
-          "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
-          "https://platform.claude.com/docs/en/build-with-claude/compaction"
-        ],
-        "contentHash": "5842e6f235011d92"
+        "contentHash": "0bce27de2a095f6d"
       }
     },
     {
@@ -12089,7 +12000,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "048193f77d4b7c8b"
+        "contentHash": "8786af5244b0c942"
       }
     },
     {
@@ -12361,10 +12272,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
-        ],
-        "contentHash": "52f1f0cf7e072ef0"
+        "contentHash": "7604aeafb4ac29cd"
       }
     },
     {
@@ -12766,10 +12674,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
-        ],
-        "contentHash": "2b2ff39ef8f99421"
+        "contentHash": "d533a8604c942cb2"
       }
     },
     {
@@ -12810,7 +12715,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
         ],
-        "contentHash": "7875bbd44f074fa6"
+        "contentHash": "74d10b7c2b163465"
       }
     },
     {
@@ -13343,9 +13248,9 @@
         "reviewed": "2026-12-04",
         "reworded": true,
         "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools"
         ],
-        "contentHash": "b615cbc54c10fc46"
+        "contentHash": "a45e663219f7d58c"
       }
     },
     {
@@ -13668,9 +13573,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context"
         ],
-        "contentHash": "d7de5bbf20fd9a1a"
+        "contentHash": "f698363d6b0ec723"
       }
     },
     {
@@ -13703,16 +13608,12 @@
       "multi": false,
       "explanation": "The trace and descriptions identify overlap in the information Claude uses to select the tool. Specify that find_invoice expects an invoice identifier and when to use find_payment instead, with a different identifier and purpose. Relevant input examples can reinforce that distinction.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
-        ],
-        "contentHash": "229ebdefd36b5314"
+        "contentHash": "e7f1e0398a36cd88"
       }
     },
     {
@@ -13753,7 +13654,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
         ],
-        "contentHash": "dbf42e9a8b8671ba"
+        "contentHash": "9c1db14788d437e1"
       }
     },
     {
@@ -13792,9 +13693,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/mcp"
+          "https://code.claude.com/docs/en/mcp-quickstart"
         ],
-        "contentHash": "f2e23b2ec7a9185b"
+        "contentHash": "6aaaf14ec3e0349f"
       }
     },
     {
@@ -13908,7 +13809,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "110e363dc0ea8a4a"
+        "contentHash": "8a163e8ac872e770"
       }
     },
     {
@@ -13942,11 +13843,11 @@
       "explanation": "A Managed Agents self-hosted sandbox keeps shell and file execution on infrastructure the team controls while Anthropic still orchestrates the agent. Returned tool results and conversation history still reach the hosted service. This meets the stated boundary without taking ownership of the entire loop.",
       "confidence": {
         "rag": "amber",
-        "level": "high",
+        "level": "medium",
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "6f59037d8bd719aa"
+        "contentHash": "df1978ce81d710a4"
       }
     },
     {
@@ -14060,7 +13961,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "62bed08392c3fec3"
+        "contentHash": "c0335f1e711a2089"
       }
     },
     {
@@ -14093,16 +13994,13 @@
       "multi": false,
       "explanation": "Resources expose data under URIs. A host with resource support can surface a picker and read the selected record, then decide whether to include it as context. This lets the user select data without relying on a model-driven tool call.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "sources": [
-          "https://code.claude.com/docs/en/mcp"
-        ],
-        "contentHash": "fad14c48d9ebf080"
+        "contentHash": "5d8952221b50b425"
       }
     },
     {
@@ -14140,7 +14038,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "a91f071242670f86"
+        "contentHash": "d8eb93b3138d7319"
       }
     },
     {
@@ -14173,16 +14071,13 @@
       "multi": false,
       "explanation": "MCP prompts are server-provided templates intended for user selection. A prompt argument can carry the account ID so the server can return the corresponding prompt messages. The host controls how it exposes and previews the template. Any later data lookup or write needs its own authorized mechanism.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "sources": [
-          "https://code.claude.com/docs/en/mcp"
-        ],
-        "contentHash": "ee820793cd99b997"
+        "contentHash": "16cfe0619c5db750"
       }
     },
     {
@@ -14215,15 +14110,12 @@
       "multi": false,
       "explanation": "An MCP prompt gives the host a server-provided template intended for user selection. The protocol does not vet the template’s instructions. The host can show where the content came from and apply its trust and permission policy before using it.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://code.claude.com/docs/en/mcp"
-        ],
-        "contentHash": "e975b0baf9d56e87"
+        "contentHash": "f90538ab16f5400f"
       }
     },
     {
@@ -14257,11 +14149,11 @@
       "explanation": "The app owns the handoff to the human interface. Save the deferred tool ID and session ID, associate the answer with that pending request, and resume without a new prompt with the same permission host. PreToolUse fires again for the pending call. The hook can allow it with the answer in updatedInput.",
       "confidence": {
         "rag": "amber",
-        "level": "high",
+        "level": "medium",
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "a75c2c475efc0dcd"
+        "contentHash": "4899ba7a622d44c8"
       }
     },
     {
@@ -14332,15 +14224,12 @@
       "multi": false,
       "explanation": "Conversation isolation does not separate the files the workers edit. A worktree per subagent provides distinct working copies from the shared base. The coordinator can test and compare the patches before selecting one to land.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://code.claude.com/docs/en/mcp"
-        ],
-        "contentHash": "38843727e54d0106"
+        "contentHash": "4d7812a0badad32f"
       }
     },
     {
@@ -14414,15 +14303,12 @@
       "multi": false,
       "explanation": "Forking a session starts a new session with a copy of the saved conversation and its own ID. Each trial can diverge without adding turns to the original. Resuming the original adds to the same history. Session forking does not independently isolate files or external effects if the trials can write.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://code.claude.com/docs/en/mcp"
-        ],
-        "contentHash": "269a15463d68cfe8"
+        "contentHash": "aaa96e09178bedd8"
       }
     },
     {
@@ -14664,15 +14550,12 @@
       "multi": false,
       "explanation": "The description tells Claude what the Skill does and when to use it. Replace the generic wording with the use case and recognizable migration cues. Manual invocation and the visible skill listing already establish that the Skill is available.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
-        ],
-        "contentHash": "65949841ff7a46a1"
+        "contentHash": "ced82e055022c088"
       }
     },
     {
@@ -14828,16 +14711,13 @@
       "multi": false,
       "explanation": "A named non-fork subagent does not inherit the parent conversation or previously invoked Skill content. Listing the Skill in the subagent’s skills field preloads its instructions. A subagent can also invoke an available Skill if it has access to the Skill tool. A full-conversation fork has different context inheritance.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "sources": [
-          "https://code.claude.com/docs/en/sub-agents"
-        ],
-        "contentHash": "b074fcabef18a997"
+        "contentHash": "3df88295a44be903"
       }
     },
     {
@@ -14995,15 +14875,12 @@
       "multi": false,
       "explanation": "Managed Agents can deliver a webhook more than once with the same event ID. The receiving application should atomically record the event ID alongside its downstream work so a retry cannot enqueue a duplicate. If a workflow needs the latest session status, retrieve the session and use that state rather than arrival order.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
-        ],
-        "contentHash": "a43231853b03481e"
+        "contentHash": "1a9719d65b6704d8"
       }
     },
     {
@@ -15036,15 +14913,12 @@
       "multi": false,
       "explanation": "Return a tool_result with is_error: true for invalid or unauthorized calls and include a concise reason that is safe to disclose. For example, an invalid ID can report the expected format, and a permission failure can state that access is denied without confirming whether the record exists. A valid lookup with no match should return a normal empty result.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
-        ],
-        "contentHash": "e19db324162f267e"
+        "contentHash": "c763daffcc9e1957"
       }
     },
     {
@@ -15203,18 +15077,13 @@
       "multi": false,
       "explanation": "A call that leaves out a required parameter usually means the tool definition gave Claude too little to go on. Fix it in the definition: list order_id in the schema's required array, describe its format (and enum values where they apply), and set strict: true so grammar-constrained sampling guarantees the input matches the schema. Without strict mode Claude can still omit required fields. Temperature, tool order and a reminder in the system prompt do not enforce the schema.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
-        ],
-        "contentHash": "5f29c0319c3fc501"
+        "contentHash": "67a352ccbbd15ffc"
       }
     },
     {
@@ -15247,15 +15116,12 @@
       "multi": false,
       "explanation": "strict: true enables grammar-constrained argument generation for a supported tool schema. It neither selects nor executes the tool. Validate application-critical values at dispatch. Anthropic documents an exception where string enum or const values can differ in capitalization even when the response completes normally.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
-        ],
-        "contentHash": "b2230b127bb3bab3"
+        "contentHash": "c584712f6e486915"
       }
     },
     {
@@ -15293,7 +15159,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "ded7ded660f0ba6e"
+        "contentHash": "d1beedfc98b92292"
       }
     },
     {
@@ -15539,9 +15405,10 @@
         "timeSensitive": true,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+          "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+          "https://platform.claude.com/cookbook/tool-use-tool-choice"
         ],
-        "contentHash": "ebde98747cfafa98"
+        "contentHash": "3d599f3365269977"
       }
     },
     {
@@ -15580,9 +15447,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
         ],
-        "contentHash": "abf95d29f8227b50"
+        "contentHash": "37b72a54df23555f"
       }
     },
     {
@@ -15618,12 +15485,12 @@
         "rag": "green",
         "level": "high",
         "basis": "docs",
-        "timeSensitive": false,
+        "timeSensitive": true,
         "reviewed": "2026-12-04",
         "sources": [
           "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
         ],
-        "contentHash": "134bceb04d169456"
+        "contentHash": "d8b03be778708406"
       }
     },
     {
@@ -15664,7 +15531,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
         ],
-        "contentHash": "b234618d6861c0ec"
+        "contentHash": "06f8f15c9d21c878"
       }
     },
     {
@@ -15702,7 +15569,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "d43eb5a426d85eac"
+        "contentHash": "5998b6d733203f1e"
       }
     },
     {
@@ -15740,10 +15607,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
-        ],
-        "contentHash": "5ed9c1c767ba5d30"
+        "contentHash": "a23df7c9e962e941"
       }
     },
     {
@@ -15781,7 +15645,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "6d68be85482d4c48"
+        "contentHash": "fd957d5d52b59acb"
       }
     },
     {
@@ -15819,7 +15683,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "39077b62aa92bd13"
+        "contentHash": "6c8386bed3ba5d30"
       }
     },
     {
@@ -15897,9 +15761,10 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
+          "https://code.claude.com/docs/en/agent-sdk/hooks",
           "https://code.claude.com/docs/en/hooks"
         ],
-        "contentHash": "55f0e3ea4df38a14"
+        "contentHash": "07a0c63a9237d32b"
       }
     },
     {
@@ -16024,7 +15889,7 @@
         "sources": [
           "https://code.claude.com/docs/en/agent-sdk/permissions"
         ],
-        "contentHash": "16147dbe5dfa9090"
+        "contentHash": "686577b517f65e5c"
       }
     },
     {
@@ -16065,9 +15930,10 @@
         "reviewed": "2026-12-04",
         "reworded": true,
         "sources": [
+          "https://code.claude.com/docs/en/agent-sdk/hooks",
           "https://code.claude.com/docs/en/hooks"
         ],
-        "contentHash": "8bd8b0bc5f54212f"
+        "contentHash": "5e4d4cadd2f60fae"
       }
     },
     {
@@ -16100,12 +15966,15 @@
       "multi": false,
       "explanation": "Match the expensive check to the operation it protects while ensuring all relevant write paths are covered. Keep policy-required logging, and optimize or separate it from the higher-cost check. Prompt instructions do not provide the same enforcement.",
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "77f31fcca09e0fa7"
+        "sources": [
+          "https://code.claude.com/docs/en/agent-sdk/hooks"
+        ],
+        "contentHash": "8206a0d6db51fd98"
       }
     },
     {
@@ -16257,7 +16126,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "18781cf1310f283e"
+        "contentHash": "9131d2648007637c"
       }
     },
     {
@@ -16333,7 +16202,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "2dea18d7717352e8"
+        "contentHash": "868f13e965baba86"
       }
     },
     {
@@ -16371,7 +16240,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "a300cbbd89fbd770"
+        "contentHash": "7f42179c18c32d09"
       }
     },
     {
@@ -16409,7 +16278,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "92b31227aae6c6ec"
+        "contentHash": "54dfb371c6e761ae"
       }
     },
     {
@@ -16447,7 +16316,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "c5bef3206347c435"
+        "contentHash": "b510c32289769d8d"
       }
     },
     {
@@ -16485,7 +16354,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "1d84430dec200f1c"
+        "contentHash": "a2266f92f98c3ca6"
       }
     },
     {
@@ -16518,15 +16387,12 @@
       "multi": false,
       "explanation": "Give the model only the names of allowable operations and let it propose validated inputs. The application chooses and runs its own parameterized queries using a role that can access only the required data. Binding parameters protects values in a fixed query; it does not sanitize arbitrary model-written SQL.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
-        ],
-        "contentHash": "5a4104a35ebcde6d"
+        "contentHash": "d47a159cd7c443f9"
       }
     },
     {
@@ -16564,7 +16430,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "652aac1a12bf23dc"
+        "contentHash": "a1d1011855815d7c"
       }
     },
     {
@@ -16680,15 +16546,12 @@
       "multi": false,
       "explanation": "Separate context windows keep unrelated working details out of each specialist’s task. Pass the relevant input and a result contract, then let the coordinator aggregate findings and evidence.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
-        ],
-        "contentHash": "df6abe37bd54c52d"
+        "contentHash": "892cb12ab2099879"
       }
     },
     {
@@ -16800,16 +16663,12 @@
       "multi": false,
       "explanation": "Keep application state for approval and execution separately from the model transcript. The persisted step outcomes let a resumed worker skip completed work and reconcile uncertain operations safely before executing the rest.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
-          "https://code.claude.com/docs/en/sandboxing"
-        ],
-        "contentHash": "fbdaa29dd14290d7"
+        "contentHash": "15aec4edfebca552"
       }
     },
     {
@@ -16883,15 +16742,12 @@
       "multi": false,
       "explanation": "The missing evidence appears before the model call. Check ingestion and index freshness, then replay the same prompt with the correct evidence. A stronger citation instruction cannot recover documents the application never supplied.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
-        ],
-        "contentHash": "a0c5417cc903dabc"
+        "contentHash": "a849cfda7b6e7583"
       }
     },
     {
@@ -16930,7 +16786,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "b17f7997366d491c"
+        "contentHash": "75c9474ef0f7df14"
       }
     },
     {
@@ -17001,15 +16857,12 @@
       "multi": false,
       "explanation": "Shell sandboxing restricts processes it governs. A separate deployment tool acts against a different service using its own credentials. Enforce least privilege and approval at that service or tool boundary instead of assuming shell isolation authorizes external actions.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://code.claude.com/docs/en/sandboxing"
-        ],
-        "contentHash": "d422d220314d834e"
+        "contentHash": "dc4fcb13cfd4db0e"
       }
     },
     {
@@ -17208,7 +17061,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "44abd242b513a1f0"
+        "contentHash": "51e187237a764a10"
       }
     },
     {
@@ -17287,7 +17140,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "d32683bfadcae1d3"
+        "contentHash": "492020f17d4dfcd5"
       }
     },
     {
@@ -17320,18 +17173,16 @@
       "multi": false,
       "explanation": "A workspace-scoped key only works in its own workspace, and its expiration cannot be edited after creation. Issue the appropriately scoped replacement, switch the service, and retire the old credential. An organization-scoped key can select a workspace through the request header, subject to its owner's authorizations.",
       "confidence": {
-        "rag": "amber",
-        "level": "medium",
+        "rag": "green",
+        "level": "high",
         "basis": "docs",
-        "timeSensitive": true,
+        "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
         "sources": [
-          "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
-          "https://platform.claude.com/docs/en/manage-claude/api-keys",
-          "https://platform.claude.com/docs/en/get-api-key"
+          "https://platform.claude.com/docs/en/manage-claude/api-keys"
         ],
-        "contentHash": "6a5dae023c8cc8f1"
+        "contentHash": "6135b8392726f3e8"
       }
     },
     {
@@ -17453,9 +17304,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/memory"
+          "https://www.anthropic.com/engineering/building-effective-agents"
         ],
-        "contentHash": "30e48360db4b9413"
+        "contentHash": "91f7883625416d66"
       }
     },
     {
@@ -17534,13 +17385,13 @@
         "rag": "green",
         "level": "high",
         "basis": "docs",
-        "timeSensitive": true,
+        "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
         "sources": [
           "https://code.claude.com/docs/en/skills"
         ],
-        "contentHash": "13f2487a2911fd12"
+        "contentHash": "5b83454672396de8"
       }
     },
     {
@@ -17661,9 +17512,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/headless"
+          "https://code.claude.com/docs/en/sessions"
         ],
-        "contentHash": "b6d4c2c7cf2536fa"
+        "contentHash": "2b1ebb299abe912e"
       }
     },
     {
@@ -17745,7 +17596,7 @@
         "sources": [
           "https://code.claude.com/docs/en/permission-modes"
         ],
-        "contentHash": "38bab2d410429363"
+        "contentHash": "a891731802ff283b"
       }
     },
     {
@@ -17784,9 +17635,11 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
+          "https://code.claude.com/docs/en/cli-reference",
+          "https://code.claude.com/docs/en/tools-reference",
           "https://code.claude.com/docs/en/permission-modes"
         ],
-        "contentHash": "3af76697118d3a78"
+        "contentHash": "7986922ba61fa6fa"
       }
     },
     {
@@ -17827,7 +17680,7 @@
         "sources": [
           "https://code.claude.com/docs/en/permission-modes"
         ],
-        "contentHash": "26bdcc5450b4ccc6"
+        "contentHash": "b81033eb91db3272"
       }
     },
     {
@@ -17865,7 +17718,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "834f65a891fdb4cf"
+        "contentHash": "a8d9878332c85bcf"
       }
     },
     {
@@ -17989,7 +17842,7 @@
         "sources": [
           "https://code.claude.com/docs/en/sub-agents"
         ],
-        "contentHash": "767a865660236922"
+        "contentHash": "8b0839981faf1b79"
       }
     },
     {
@@ -18069,9 +17922,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/hooks"
+          "https://code.claude.com/docs/en/agent-sdk/hooks"
         ],
-        "contentHash": "d591b84c06ffe8a3"
+        "contentHash": "ad938b852b97e40a"
       }
     },
     {
@@ -18236,7 +18089,7 @@
         "sources": [
           "https://code.claude.com/docs/en/settings"
         ],
-        "contentHash": "e827be2a7815bee1"
+        "contentHash": "fff266cf02f2557f"
       }
     },
     {
@@ -18637,15 +18490,12 @@
       "multi": false,
       "explanation": "Calibrate against human decisions on representative examples. Inspect the disagreement slice and state what missing evidence means in the rubric, then check agreement on separate labeled cases so fitting the calibration examples cannot hide poor performance on new escalations.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
-        ],
-        "contentHash": "6b413a2c26164508"
+        "contentHash": "812779789e1a14cd"
       }
     },
     {
@@ -19130,7 +18980,7 @@
         "sources": [
           "https://code.claude.com/docs/en/skills"
         ],
-        "contentHash": "180e7dad0593075c"
+        "contentHash": "d9df7d840621cfe9"
       }
     },
     {
@@ -19251,9 +19101,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/plugins"
+          "https://code.claude.com/docs/en/plugins/components"
         ],
-        "contentHash": "5c51c8a43d01b023"
+        "contentHash": "be60675107839976"
       }
     },
     {
@@ -19375,9 +19225,10 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/plugins"
+          "https://code.claude.com/docs/en/plugins/components",
+          "https://code.claude.com/docs/en/plugins/security"
         ],
-        "contentHash": "5f852b872e0e21be"
+        "contentHash": "171ba02b14320734"
       }
     },
     {
@@ -19416,9 +19267,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/plugins"
+          "https://code.claude.com/docs/en/settings"
         ],
-        "contentHash": "fabe5f91e3c72728"
+        "contentHash": "0bc36200c5383512"
       }
     },
     {
@@ -19459,7 +19310,7 @@
         "sources": [
           "https://code.claude.com/docs/en/hooks"
         ],
-        "contentHash": "c625d582d49a44c0"
+        "contentHash": "1378e43708cb32a9"
       }
     },
     {
@@ -19625,7 +19476,7 @@
         "sources": [
           "https://code.claude.com/docs/en/headless"
         ],
-        "contentHash": "b843a47905abb3e0"
+        "contentHash": "0014561425d9c7ca"
       }
     },
     {
@@ -19666,7 +19517,7 @@
         "sources": [
           "https://code.claude.com/docs/en/headless"
         ],
-        "contentHash": "6c207e01672624b7"
+        "contentHash": "5b1580f645d93897"
       }
     },
     {
@@ -19707,7 +19558,7 @@
         "sources": [
           "https://code.claude.com/docs/en/permission-modes"
         ],
-        "contentHash": "d7354ed06cb1847d"
+        "contentHash": "6e1a6190a3c1a124"
       }
     },
     {
@@ -19746,10 +19597,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/permission-modes",
-          "https://code.claude.com/docs/en/headless"
+          "https://code.claude.com/docs/en/permission-modes"
         ],
-        "contentHash": "2945c1d6dc40a0ef"
+        "contentHash": "49c66c04b0595e64"
       }
     },
     {
@@ -19830,9 +19680,10 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/memory"
+          "https://code.claude.com/docs/en/memory",
+          "https://code.claude.com/docs/en/context-window"
         ],
-        "contentHash": "08b1e40de802a494"
+        "contentHash": "2ac3fe07cd2c42a0"
       }
     },
     {
@@ -19914,7 +19765,7 @@
         "sources": [
           "https://code.claude.com/docs/en/settings"
         ],
-        "contentHash": "149290f7ad99bbd4"
+        "contentHash": "e3ff659773113797"
       }
     },
     {
@@ -20193,15 +20044,12 @@
       "multi": false,
       "explanation": "Recall measures the share of required escalations that the assistant actually caught. Aggregate accuracy can hide missed cases in an imbalanced set, and precision measures false alarms among positive predictions rather than detecting missed positives. Monitor precision too if unnecessary escalations have an operational cost.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
-        ],
-        "contentHash": "24e77e87f542a58e"
+        "contentHash": "0e79d46bd4d1759a"
       }
     },
     {
@@ -20235,15 +20083,12 @@
       "multi": true,
       "explanation": "A fixed score schema gives each result comparable semantics. A detailed rubric makes the missing evidence a clear failure, and thinking can improve complex grading on supported models. Calibrate the judge against human labels. If an explanation is needed, request a brief evidence-based justification rather than internal step-by-step reasoning.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
-        ],
-        "contentHash": "6761d2fb3b328d96"
+        "contentHash": "acda4aaa51fd84b6"
       }
     },
     {
@@ -20276,15 +20121,12 @@
       "multi": false,
       "explanation": "Anthropic's eval guide separates capability evals, which measure improvement and start at a low pass rate, from regression evals, which ask whether the agent still handles everything it used to and should pass nearly 100%. A model or prompt change can repair one group of cases and break another behind an unchanged average, and only a case-by-case regression check catches that.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
-        ],
-        "contentHash": "ee201da6f332fb30"
+        "contentHash": "8801ce08444c71a3"
       }
     },
     {
@@ -20325,7 +20167,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
         ],
-        "contentHash": "039581e683d0880a"
+        "contentHash": "ba5188b137910138"
       }
     },
     {
@@ -20404,7 +20246,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "125836ecb8498b80"
+        "contentHash": "1f97465e4c393764"
       }
     },
     {
@@ -20486,7 +20328,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
         ],
-        "contentHash": "e0b26676e9e6abbc"
+        "contentHash": "103e0a381e0797bb"
       }
     },
     {
@@ -20525,9 +20367,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://code.claude.com/docs/en/monitoring-usage"
+          "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
         ],
-        "contentHash": "882724ea438d4124"
+        "contentHash": "0ae6ca61a48271dd"
       }
     },
     {
@@ -20807,16 +20649,12 @@
       "multi": true,
       "explanation": "The prompt establishes a source-only task and an explicit decline path. Citations make claim-level checking feasible. Application-side or human verification can withhold unsupported output; enabling citations alone does not establish that every claim is grounded.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-          "https://platform.claude.com/docs/en/build-with-claude/citations"
-        ],
-        "contentHash": "612ffbd95325e3a5"
+        "contentHash": "8bc59509ca3b9de1"
       }
     },
     {
@@ -20931,15 +20769,15 @@
       "multi": false,
       "explanation": "A breakpoint after the stable prefix lets eligible subsequent requests use the cache-read price while still presenting the full manual. Check cache usage and cost to confirm the benefit. Retrieval is another option when selective context would improve quality, cost, or freshness.",
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
         ],
-        "contentHash": "9b0da9dd105e89f8"
+        "contentHash": "fd58065a9cd9f9cf"
       }
     },
     {
@@ -21143,9 +20981,9 @@
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "sources": [
-          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
         ],
-        "contentHash": "323501a8c34da51d"
+        "contentHash": "268374515a78bd7f"
       }
     },
     {
@@ -21179,15 +21017,12 @@
       "multi": true,
       "explanation": "By default, the Python SDK retries connection errors, timeouts, statuses 408, 409 and 429, and 5xx errors up to two times after the first attempt. A response's x-should-retry header can override status-based behavior. Application-level retries for conflicts still need to consider the cause and safety of retrying.",
       "confidence": {
-        "rag": "green",
+        "rag": "amber",
         "level": "high",
-        "basis": "docs",
+        "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": [
-          "https://platform.claude.com/docs/en/api/sdks/python"
-        ],
-        "contentHash": "8c58214dce95bfe1"
+        "contentHash": "81b8e15db8d6e45b"
       }
     },
     {
@@ -21229,7 +21064,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
         ],
-        "contentHash": "ccd5d302e2313a24"
+        "contentHash": "eb04333753ac8ea7"
       }
     },
     {
@@ -21592,7 +21427,7 @@
         "sources": [
           "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
         ],
-        "contentHash": "7303672d9c2eef6d"
+        "contentHash": "0167b4ed00bf8a86"
       }
     },
     {
