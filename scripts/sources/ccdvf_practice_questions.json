@@ -13658,19 +13658,19 @@
     },
     {
       "id": 525,
-      "domain": "Agents and Workflows",
-      "topic": "Workflow vs Agent Distinction",
+      "domain": "Claude Code",
+      "topic": "Choosing a Claude Code Extension (CLAUDE.md, Skills, Subagents, Hooks, MCP)",
       "complexity": "Application",
-      "topic_difficulty": "Hard",
-      "question": "In a claims-processing flow, about 90% of claims follow a fixed, known sequence of steps, and about 10% need open-ended investigation whose steps depend on what is found. What architecture fits?",
+      "topic_difficulty": "Medium",
+      "question": "A team wants Claude Code to run the project's formatter on every file Claude edits. One developer proposes exposing the formatter as a tool Claude can call; another proposes a hook. Which fits, and why?",
       "options": {
-        "A": "One autonomous agent for every claim",
-        "B": "A fixed workflow for every claim, with the unusual claims retried until they fit",
-        "C": "Code the routine path; invoke an agent only where the flow forks",
-        "D": "Two parallel agents per claim whose answers are reconciled against each other"
+        "A": "A tool, because Claude can judge which of its own edits are worth formatting",
+        "B": "A PreToolUse hook, so each file is formatted before Claude's edit is written",
+        "C": "A PostToolUse hook on the edit tools, which runs without Claude deciding to",
+        "D": "A CLAUDE.md line asking Claude to format each file it edits, loaded every session"
       },
       "correct": ["C"],
-      "explanation": "The pattern choice belongs to each path, not the whole system. Steps that can be written down in advance belong in code; model-driven planning earns its cost only where the next step depends on what an earlier one found. One choice for the whole product pays for planning on the settled majority, or leaves no branch for the exception.",
+      "explanation": "Hooks give deterministic control: they fire on their event so the action always happens, rather than relying on the model to choose to run it. Formatting after edits is a documented hook example. A tool or a CLAUDE.md instruction both depend on Claude deciding to act, and a PreToolUse hook runs before the edit exists, so there is nothing new to format yet.",
       "source_id": 20525,
       "confidence": {
         "rag": "amber",
@@ -13862,6 +13862,102 @@
         "sources": ["https://platform.claude.com/docs/en/build-with-claude/context-editing"],
         "contentHash": "f6008ead59f5024b"
       }
+    },
+    {
+      "id": 533,
+      "domain": "Claude Code",
+      "topic": "Choosing a Claude Code Extension (CLAUDE.md, Skills, Subagents, Hooks, MCP)",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "Which pairing of need and Claude Code feature follows Anthropic's guidance?",
+      "options": {
+        "A": "Project conventions Claude should know in every session: CLAUDE.md",
+        "B": "A side task that would flood the context with logs: a Skill",
+        "C": "Long reference material that is needed only now and then: CLAUDE.md",
+        "D": "Long reference material needed only now and then: CLAUDE.md"
+      },
+      "correct": ["A"],
+      "explanation": "Anthropic's feature guide maps CLAUDE.md to persistent conventions loaded every conversation, Skills to reusable content and procedures loaded when used, subagents to isolated work that returns a summary, and hooks to automation that must run on every matching event. A side task that floods context belongs in a subagent, a must-always rule belongs in a hook (CLAUDE.md is a request, not a guarantee), and occasional long reference material belongs in a Skill, which loads only when used."
+    },
+    {
+      "id": 534,
+      "domain": "Claude Code",
+      "topic": "Choosing a Claude Code Extension (CLAUDE.md, Skills, Subagents, Hooks, MCP)",
+      "complexity": "Application",
+      "topic_difficulty": "Easy",
+      "question": "A task requires scanning hundreds of log files for one error signature, and the main conversation only needs the finding. Which Claude Code feature fits?",
+      "options": {
+        "A": "A Skill, whose instructions load into the main conversation when used",
+        "B": "A CLAUDE.md section listing the log-scanning steps, loaded every session",
+        "C": "A PostToolUse hook that runs the scan each time Claude edits a file",
+        "D": "A subagent, which works in its own context and returns a summary"
+      },
+      "correct": ["D"],
+      "explanation": "A subagent runs in its own context window and returns only its result, which is what keeps search output and file contents out of the main conversation. A Skill's content is added to the main context when used, CLAUDE.md loads every session, and a hook fires on events rather than performing an investigation on request."
+    },
+    {
+      "id": 535,
+      "domain": "Claude Code",
+      "topic": "Choosing a Claude Code Extension (CLAUDE.md, Skills, Subagents, Hooks, MCP)",
+      "complexity": "Analysis",
+      "topic_difficulty": "Medium",
+      "question": "Select the TWO accurate statements about the context cost of Claude Code features.",
+      "options": {
+        "A": "CLAUDE.md loads only when Claude decides the current task makes it relevant",
+        "B": "A hook costs no context unless it returns additional output for Claude",
+        "C": "Every connected MCP server's full tool schemas load into context at session start",
+        "D": "A Skill's description is present every request, while its body loads only when used"
+      },
+      "correct": ["B", "D"],
+      "explanation": "Anthropic's context-cost table: hooks cost nothing unless they return additional context; Skills keep descriptions in every request and load the body when used; CLAUDE.md loads at session start and costs tokens on every request; MCP servers load tool names and server instructions, with full JSON schemas deferred until Claude needs a specific tool."
+    },
+    {
+      "id": 536,
+      "domain": "Claude Code",
+      "topic": "Claude Code Permission Modes & Rules",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "Claude Code's file tools must never read the repository's .env file. What is the simplest mechanism that enforces this?",
+      "options": {
+        "A": "A line in CLAUDE.md telling Claude never to open the .env file",
+        "B": "A Read deny rule for the path, such as Read(./.env)",
+        "C": "A Skill that lists which files in the repository are off limits",
+        "D": "A subagent with its own context for reading any configuration file"
+      },
+      "correct": ["B"],
+      "explanation": "The permissions docs say to block Claude's file tools from reading a file by adding a Read deny rule for its path. Rules are enforced by Claude Code, not by the model, while CLAUDE.md and Skills only shape what Claude tries. Note the documented limit: a Bash command can still read a denied file, so a hard boundary needs sandboxing as well."
+    },
+    {
+      "id": 537,
+      "domain": "Security and Safety",
+      "topic": "Hooks as Enforcement (PreToolUse vs PostToolUse)",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A policy allows curl only to approved domains. Bash deny patterns written for each disallowed URL keep missing variants, such as added flags or a URL held in a variable. What does Anthropic's documentation recommend?",
+      "options": {
+        "A": "A PreToolUse hook that inspects the full command and blocks disallowed domains",
+        "B": "More Bash patterns, adding one for each new variant of the command observed",
+        "C": "An allow rule for the approved domains, which takes precedence over the deny rules",
+        "D": "A list of approved domains in CLAUDE.md for Claude to check before using curl"
+      },
+      "correct": ["A"],
+      "explanation": "The permissions docs warn that Bash patterns constraining command arguments are fragile and are not a security boundary around the program; to apply your own logic to the full command text, use a PreToolUse hook (sandboxing or WebFetch domain rules are the other documented routes). Rules are evaluated deny, then ask, then allow, so an allow rule cannot carve an exception out of a deny rule, and CLAUDE.md is guidance rather than enforcement."
+    },
+    {
+      "id": 538,
+      "domain": "Security and Safety",
+      "topic": "Hooks as Enforcement (PreToolUse vs PostToolUse)",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A PreToolUse hook returns allow for a command that also matches a deny rule in managed settings. What happens?",
+      "options": {
+        "A": "The hook's allow takes precedence, so the command runs",
+        "B": "The user is prompted to choose between the two results",
+        "C": "The deny rule still applies, so the command is blocked",
+        "D": "The deny rule applies only if the hook exits with code 2"
+      },
+      "correct": ["C"],
+      "explanation": "Hooks can tighten permissions but not loosen them: with a hook returning allow, deny and ask rules, including managed deny lists, still apply. Across hook decisions the most restrictive answer wins, and a hook's deny holds even in bypassPermissions mode."
     }
   ]
 }
