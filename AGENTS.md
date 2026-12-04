@@ -52,6 +52,7 @@ repos above and pulled in via `git submodule update --remote`.
 ├── .gitmodules                                     # submodule pins
 ├── .github/workflows/ci.yaml                       # CI on every push — prettier, typecheck, unit tests, check-data, build, report, e2e
 ├── .github/workflows/main.yaml                     # CD on push to main — build + S3 deploy
+├── .github/workflows/staging.yaml                  # CD on push to staging — same deploy to the staging.<bucket> bucket
 ├── .claude/skills/                                 # repo workflows: add-exam, check-data, sync-upstream, validate-questions
 ├── AGENTS.md                                       # this file
 ├── CLAUDE.md                                       # pointer to AGENTS.md
@@ -139,6 +140,12 @@ uploaded as unzipped artifacts, and the report's digest is added to the job
 summary. CD (`.github/workflows/main.yaml`) deploys to S3
 (`aws s3 sync … --delete`) on every push to `main` — public and effectively
 irreversible, so get an explicit user yes before pushing to `main`.
+`.github/workflows/staging.yaml` is the same build and deploy for staging: it
+runs on every push to the `staging` branch (or by hand via "Run workflow") and
+syncs to the bucket `staging.<S3_BUCKET>`, which serves the site at
+`staging.<production domain>`. It reuses the `MCALAPURGE AWS` environment's
+secrets, so the staging bucket must already exist and be writable with the
+same credentials.
 
 ## Folder conventions
 

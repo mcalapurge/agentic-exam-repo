@@ -73,7 +73,9 @@ npm run preview    # serve the production bundle locally
 
 The build output goes to `dist/` and can be deployed to any static host (S3, Netlify,
 Vercel, GitHub Pages). A GitHub Actions workflow that pushes to S3 is included at
-`.github/workflows/main.yaml` — it deploys on every push to `main`. A separate CI
+`.github/workflows/main.yaml` — it deploys on every push to `main`. Its staging twin,
+`.github/workflows/staging.yaml`, deploys pushes to the `staging` branch to the
+`staging.`-prefixed bucket (and so to the `staging.` subdomain). A separate CI
 workflow (`.github/workflows/ci.yaml`) runs prettier, typecheck, unit tests, the data
 check and the browser tests on every push (`npm run ci` runs the fast checks locally).
 It also publishes a question-coverage report (`npm run report`): an HTML page plus JSON
@@ -102,7 +104,9 @@ showing question counts per exam and category, uploaded as a run artifact.
 │   └── features/
 │       ├── quiz/                 # setup, quiz screen, results, scoring, persistence
 │       └── study/                # notes viewer, topic index, adaptive study guide
-└── .github/workflows/main.yaml   # deploy to S3
+└── .github/workflows/
+    ├── main.yaml                 # deploy to S3 (production)
+    └── staging.yaml              # deploy to the staging. S3 bucket
 ```
 
 See [`AGENTS.md`](./AGENTS.md) for a deeper map of conventions and how to add a new exam.
