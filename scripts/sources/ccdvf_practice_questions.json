@@ -1,6 +1,6 @@
 {
   "exam": "Claude Certified Developer - Foundations (CCDV-F)",
-  "note": "Original practice questions written to mirror the publicly described CCDV-F exam domains. Not official Anthropic exam content and not guaranteed to be exhaustive; verify against Anthropic's official CCDV-F exam guide before relying on it. REBUILD (2026-08-07): duplicates removed, domain balance corrected, answer keys relabelled across all four letters. COVERAGE PASS (2026-10-05): every blueprint skill now has questions. Added topics for requirements elicitation, system lifecycle, software-engineering foundations (REST, idempotency, concurrency, review/CI), instruction channels and sessions, configuration management and version pinning, LLM fundamentals, effort/adaptive thinking/fast mode, model migration, context-window management, output verification, prompt iteration, tool schema design, large tool sets, MCP scopes and server security, Skills and plugins, hooks as enforcement, secrets and identity, data privacy/residency, Claude Code permission modes, workflow patterns, agent build options, agent handoffs, and tracing. Corrected questions made stale by current API behaviour (assistant prefill and budget_tokens now return 400 on current models, forced tool_choice is rejected on the newest models, structured outputs and Streamable HTTP replace older patterns) and rewrote templated items. Error handling and API-anatomy topics moved to Model Selection and Optimization to match the blueprint's Technical Fundamentals skill. New items have source_id >= 20000. AUDIT (2026-10-05): every question was answered blind by independent reviewers who verified facts against Anthropic's documentation (platform.claude.com, code.claude.com, anthropic.com); 467/467 matched the answer key. The 94 items carrying reviewer notes were re-adjudicated against the docs, and 34 were reworded to remove overstated, outdated or ambiguous wording (no answer key changed). GAP PASS (2026-12-04): cross-referenced against the community study guide vkorost/claude-certified-developer-guide (which tracks the exam guide effective 7 December 2026) and added 65 questions (ids 468-532) weighted toward Claude Code and Eval, Testing, and Debugging, plus that guide's new skills: Claude Code customization (Skill invocation frontmatter, plugins and marketplaces, hook events and exit codes), grounding and source citation (search_result blocks, decline paths, citation chunking), failure-mode diagnosis, and agent pattern diagnosis. All 65 were answered blind and matched the key (54 green, 11 amber); three were reworded to current docs (many-image size limit, cache lookback counted in positions, Agent SDK settingSources default). domain_weights still reflect the previous blueprint. HOOKS PASS + FULL AUDIT 2026-12-04: added six questions (ids 533-538) and a study section on choosing between CLAUDE.md, Skills, subagents, hooks, MCP and permission rules, and replaced #525 (a near-duplicate of #233) with a tool-vs-hook question. Then all 538 questions were re-answered blind against current Anthropic docs for accuracy and relevance: every answer matched its key; 26 were adjudicated, 15 reworded to current docs (stateless 'by default' with the message threads beta, 'thinking' instead of the deprecated 'extended thinking' mode, removed temperature distractors, model-dependent tokenizer ratio, session-resume restore rules, Skill-frontmatter hook lifetime, custom commands merged into Skills, strict tool use, Console key expiration) and none re-keyed or disputed.",
+  "note": "Original practice questions written to mirror the publicly described CCDV-F exam domains. Not official Anthropic exam content and not guaranteed to be exhaustive; verify against Anthropic's official CCDV-F exam guide before relying on it. REBUILD (2026-08-07): duplicates removed, domain balance corrected, answer keys relabelled across all four letters. COVERAGE PASS (2026-10-05): every blueprint skill now has questions. Added topics for requirements elicitation, system lifecycle, software-engineering foundations (REST, idempotency, concurrency, review/CI), instruction channels and sessions, configuration management and version pinning, LLM fundamentals, effort/adaptive thinking/fast mode, model migration, context-window management, output verification, prompt iteration, tool schema design, large tool sets, MCP scopes and server security, Skills and plugins, hooks as enforcement, secrets and identity, data privacy/residency, Claude Code permission modes, workflow patterns, agent build options, agent handoffs, and tracing. Corrected questions made stale by current API behaviour (assistant prefill and budget_tokens now return 400 on current models, forced tool_choice is rejected on the newest models, structured outputs and Streamable HTTP replace older patterns) and rewrote templated items. Error handling and API-anatomy topics moved to Model Selection and Optimization to match the blueprint's Technical Fundamentals skill. New items have source_id >= 20000. AUDIT (2026-10-05): every question was answered blind by independent reviewers who verified facts against Anthropic's documentation (platform.claude.com, code.claude.com, anthropic.com); 467/467 matched the answer key. The 94 items carrying reviewer notes were re-adjudicated against the docs, and 34 were reworded to remove overstated, outdated or ambiguous wording (no answer key changed). GAP PASS (2026-12-04): cross-referenced against the community study guide vkorost/claude-certified-developer-guide (which tracks the exam guide effective 7 December 2026) and added 65 questions (ids 468-532) weighted toward Claude Code and Eval, Testing, and Debugging, plus that guide's new skills: Claude Code customization (Skill invocation frontmatter, plugins and marketplaces, hook events and exit codes), grounding and source citation (search_result blocks, decline paths, citation chunking), failure-mode diagnosis, and agent pattern diagnosis. All 65 were answered blind and matched the key (54 green, 11 amber); three were reworded to current docs (many-image size limit, cache lookback counted in positions, Agent SDK settingSources default). domain_weights still reflect the previous blueprint. HOOKS PASS + FULL AUDIT 2026-12-04: added six questions (ids 533-538) and a study section on choosing between CLAUDE.md, Skills, subagents, hooks, MCP and permission rules, and replaced #525 (a near-duplicate of #233) with a tool-vs-hook question. Then all 538 questions were re-answered blind against current Anthropic docs for accuracy and relevance: every answer matched its key; 26 were adjudicated, 15 reworded to current docs (stateless 'by default' with the message threads beta, 'thinking' instead of the deprecated 'extended thinking' mode, removed temperature distractors, model-dependent tokenizer ratio, session-resume restore rules, Skill-frontmatter hook lifetime, custom commands merged into Skills, strict tool use, Console key expiration) and none re-keyed or disputed. THIN-TOPIC PASS 2026-12-04: added ten questions (ids 539-548) so no topic has fewer than four: Custom Commands (arguments, Skill-vs-command name precedence, dynamic context injection), General Agents and Workflows (Anthropic's agent principles, absolute-path tool design), MCP Server Design (consolidated tools, high-signal fields, pagination and truncation) and Output Length Constraints (truncated tool_use at max_tokens, explicitly requesting summaries). All ten matched blind and were confirmed in Anthropic docs (green).",
   "domain_weights": {
     "Applications and Integration": "33.1%",
     "Model Selection and Optimization": "16.8%",
@@ -12,16 +12,16 @@
     "Eval, Testing, and Debugging": "2.6%"
   },
   "actual_domain_distribution": {
-    "Applications and Integration": 0.2546,
-    "Model Selection and Optimization": 0.1636,
-    "Agents and Workflows": 0.1134,
-    "Prompt and Context Engineering": 0.1134,
-    "Tools and MCPs": 0.1115,
-    "Security and Safety": 0.0892,
-    "Claude Code": 0.0985,
-    "Eval, Testing, and Debugging": 0.0558
+    "Applications and Integration": 0.25,
+    "Model Selection and Optimization": 0.1606,
+    "Agents and Workflows": 0.115,
+    "Prompt and Context Engineering": 0.115,
+    "Tools and MCPs": 0.115,
+    "Security and Safety": 0.0876,
+    "Claude Code": 0.1022,
+    "Eval, Testing, and Debugging": 0.0547
   },
-  "total_questions": 538,
+  "total_questions": 548,
   "tagging_legend": {
     "complexity": {
       "Foundational": "Direct recall/definitional question about a single concept",
@@ -14311,6 +14311,268 @@
         "reviewed": "2026-12-04",
         "sources": ["https://code.claude.com/docs/en/permissions"],
         "contentHash": "89f54be02e31b6e1"
+      }
+    },
+    {
+      "id": 539,
+      "domain": "Claude Code",
+      "topic": "Claude Code Custom Commands (Slash Commands)",
+      "complexity": "Application",
+      "topic_difficulty": "Easy",
+      "question": "A /fix-issue command should act on the issue number typed after it, as in /fix-issue 123. How does the command's file receive that number?",
+      "options": {
+        "A": "Through an ISSUE_NUMBER environment variable Claude Code sets",
+        "B": "Through the $ARGUMENTS placeholder, replaced with the typed text",
+        "C": "It can't, since commands take no input, so Claude must ask for it",
+        "D": "Through an {{input}} tag that the shell resolves before launch"
+      },
+      "correct": ["B"],
+      "explanation": "Text typed after a command or Skill name is substituted into its content: $ARGUMENTS holds everything typed, and $0, $1 and so on pick out individual arguments. If the content has no placeholder, Claude Code appends the input as ARGUMENTS so Claude still sees it. There is no special environment variable or template syntax for this.",
+      "source_id": 20539,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/skills"],
+        "contentHash": "09fcf426c116d9fa"
+      }
+    },
+    {
+      "id": 540,
+      "domain": "Claude Code",
+      "topic": "Claude Code Custom Commands (Slash Commands)",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A repository has .claude/commands/review.md, and a teammate adds .claude/skills/review/SKILL.md. What runs when someone types /review?",
+      "options": {
+        "A": "The command file, because the older definition keeps the name",
+        "B": "Both of them, one after the other, in alphabetical order",
+        "C": "Neither, until one of them is renamed to remove the clash",
+        "D": "The Skill, which wins over a command with the same name"
+      },
+      "correct": ["D"],
+      "explanation": "Custom commands have been merged into Skills, and when a Skill and a file in .claude/commands/ share a name, the Skill wins. Across scopes the order is enterprise, then personal, then project. Plugin Skills don't clash because they are namespaced as /plugin-name:skill-name.",
+      "source_id": 20540,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/skills"],
+        "contentHash": "935654d3a6272d87"
+      }
+    },
+    {
+      "id": 541,
+      "domain": "Claude Code",
+      "topic": "Claude Code Custom Commands (Slash Commands)",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A /pr-summary command should see the current git diff before Claude starts reading its instructions. How can the command's file provide it?",
+      "options": {
+        "A": "A !`git diff HEAD` line, run and inlined before Claude reads it",
+        "B": "An instruction telling Claude to run git diff once it begins the task",
+        "C": "A CLAUDE.md note saying that the diff is always relevant to reviews",
+        "D": "Nothing, as command files hold static text and cannot run commands"
+      },
+      "correct": ["A"],
+      "explanation": "Dynamic context injection runs the shell command in the !`...` line and replaces it with the output before Claude sees the content, so the instructions arrive with the diff already in place. Asking Claude to run the command costs a tool call and depends on the model doing it, and a CLAUDE.md note supplies no diff at all.",
+      "source_id": 20541,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/skills"],
+        "contentHash": "d2de973958c90294"
+      }
+    },
+    {
+      "id": 542,
+      "domain": "Agents and Workflows",
+      "topic": "General Agents and Workflows",
+      "complexity": "Analysis",
+      "topic_difficulty": "Medium",
+      "question": "Select the TWO principles Anthropic gives for implementing agents.",
+      "options": {
+        "A": "Keep the agent's design as simple as the task allows",
+        "B": "Give the agent every available tool so it never stalls",
+        "C": "Make the agent's planning steps visible rather than hidden",
+        "D": "Pick a framework first so the loop never has to be read"
+      },
+      "correct": ["A", "C"],
+      "explanation": "Anthropic's Building effective agents names three principles: maintain simplicity in the agent's design, prioritise transparency by explicitly showing its planning steps, and craft the agent-computer interface through thorough tool documentation and testing. It also recommends starting with the LLM API directly and understanding any framework's underlying code, and warns that bloated tool sets create ambiguous choices.",
+      "source_id": 20542,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://www.anthropic.com/engineering/building-effective-agents"],
+        "contentHash": "262e59fbc502c8ea"
+      }
+    },
+    {
+      "id": 543,
+      "domain": "Agents and Workflows",
+      "topic": "General Agents and Workflows",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "An agent's file-editing tool keeps failing after the agent changes directory, because it passes paths relative to the wrong folder. What fix follows Anthropic's agent-computer interface guidance?",
+      "options": {
+        "A": "Tell the agent in its prompt to track its working folder",
+        "B": "Retry each failed call with the project root prepended",
+        "C": "Add a tool the agent must call to print its working folder",
+        "D": "Change the tool so it accepts only absolute file paths"
+      },
+      "correct": ["D"],
+      "explanation": "Anthropic reports that its coding agent made exactly this mistake and that requiring absolute paths in the tool fixed it. The guidance is to change the tool's arguments so the mistake is hard to make, rather than relying on the model to remember an instruction, patching errors after the fact or adding steps it may skip.",
+      "source_id": 20543,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://www.anthropic.com/engineering/building-effective-agents"],
+        "contentHash": "2c20296d6f7454a1"
+      }
+    },
+    {
+      "id": 544,
+      "domain": "Tools and MCPs",
+      "topic": "MCP Server Design",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A calendar MCP server exposes one tool per API endpoint: list_users, list_events and create_event. Agents make many calls and still double-book. What does Anthropic's tool-design guidance suggest?",
+      "options": {
+        "A": "More endpoint tools, so every operation in the API is covered",
+        "B": "One tool that accepts any raw API request the agent composes",
+        "C": "A schedule_event tool that finds a free slot and books it",
+        "D": "The same tools, with a higher turn limit for the agent's loop"
+      },
+      "correct": ["C"],
+      "explanation": "Anthropic's Writing effective tools for agents warns against tools that merely wrap API endpoints and gives this exact example: instead of list_users, list_events and create_event, build a schedule_event tool that finds availability and schedules the event. More or overlapping tools distract agents, and a raw-request tool can't be validated or authorised per operation.",
+      "source_id": 20544,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://www.anthropic.com/engineering/writing-tools-for-agents"],
+        "contentHash": "d4cd1d02dcaec694"
+      }
+    },
+    {
+      "id": 545,
+      "domain": "Tools and MCPs",
+      "topic": "MCP Server Design",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "An MCP search tool returns each record's uuid, mime_type and 256px_image_url, and the agent often acts on the wrong record. What change does Anthropic recommend?",
+      "options": {
+        "A": "Return the full raw API payload so that no detail is ever lost",
+        "B": "Return high-signal fields like name and file_type, not raw IDs",
+        "C": "Return only the uuid of each record to keep the replies short",
+        "D": "Raise the client's output token limit so every field fits"
+      },
+      "correct": ["B"],
+      "explanation": "Anthropic advises returning only high-signal information and avoiding low-level technical identifiers such as uuid, 256px_image_url and mime_type: fields like name, image_url and file_type inform the next action, and resolving opaque IDs to meaningful language measurably reduces mistakes. A response_format option can still return detailed output, IDs included, when a follow-up call needs them.",
+      "source_id": 20545,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://www.anthropic.com/engineering/writing-tools-for-agents"],
+        "contentHash": "079b5bb4bf859940"
+      }
+    },
+    {
+      "id": 546,
+      "domain": "Tools and MCPs",
+      "topic": "MCP Server Design",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "An MCP tool searches a large log store and can return tens of thousands of lines, which fill the agent's context. What does Anthropic recommend?",
+      "options": {
+        "A": "Paginate or filter by default; say how to narrow a cut-off result",
+        "B": "Return every match, since the model can skim long output quickly",
+        "C": "Return a random sample of the matching lines without saying so",
+        "D": "Fail with an opaque error code whenever too many lines would match"
+      },
+      "correct": ["A"],
+      "explanation": "Anthropic recommends pagination, range selection, filtering or truncation with sensible defaults, and when a response is truncated, steering the agent with instructions such as making smaller, targeted searches. Claude Code itself caps MCP tool output (25,000 tokens by default). Silent sampling hides data, and opaque error codes give the agent nothing to act on.",
+      "source_id": 20546,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://www.anthropic.com/engineering/writing-tools-for-agents"],
+        "contentHash": "04a72c2dc3240443"
+      }
+    },
+    {
+      "id": 547,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Output Length Constraints",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A response stops with stop_reason max_tokens, and its last content block is a tool_use block that was cut off. What does Anthropic's documentation recommend?",
+      "options": {
+        "A": "Run the tool with the partial input, as its arguments are usable",
+        "B": "Return an empty tool_result so the model rewrites the call",
+        "C": "Retry the request with a higher max_tokens to get the whole call",
+        "D": "Treat it as a refusal and retry the request on another model"
+      },
+      "correct": ["C"],
+      "explanation": "The stop-reason docs cover incomplete tool use blocks: if the response was cut off at max_tokens and contains an incomplete tool_use block, retry the request with a higher max_tokens value to get the full call. max_tokens is a hard ceiling that truncates; it does not make the model finish early, and a partial call's input cannot be trusted.",
+      "source_id": 20547,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"],
+        "contentHash": "f3d779aa3231505c"
+      }
+    },
+    {
+      "id": 548,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Output Length Constraints",
+      "complexity": "Application",
+      "topic_difficulty": "Easy",
+      "question": "After multi-step tool work, a current Claude model ends with a terse line where users expect a short recap. What does Anthropic's prompting guide suggest?",
+      "options": {
+        "A": "Raise max_tokens, since a higher ceiling makes replies longer",
+        "B": "Ask for it explicitly, e.g. a quick summary of the work done",
+        "C": "Remove the system prompt so the model falls back to detail",
+        "D": "Switch to a smaller model, which tends to write more text"
+      },
+      "correct": ["B"],
+      "explanation": "Anthropic notes that its latest models are more concise and may skip summaries after tool use unless prompted, and suggests asking directly, for example to provide a quick summary of the work after completing the task. max_tokens is a ceiling, not a target, so raising it does not lengthen replies, and the other changes don't request the behaviour.",
+      "source_id": 20548,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        ],
+        "contentHash": "5aa9c1fc076d681f"
       }
     }
   ]

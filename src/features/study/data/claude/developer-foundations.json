@@ -2,7 +2,7 @@
   "examId": "developer-foundations",
   "examName": "Claude Certified Developer – Foundations",
   "examShort": "CCDV-F",
-  "generatedAt": "2026-12-04T14:59:20.127Z",
+  "generatedAt": "2026-12-04T15:10:28.415Z",
   "sectionCount": 95,
   "sections": [
     {
@@ -618,9 +618,10 @@
       "keywords": [
         "data-dependent and cannot",
         "tools actually necessary",
-        "missing permission"
+        "missing permission",
+        "agent-computer interface"
       ],
-      "content": "Cross-cutting agent design reflexes that show up in mixed scenarios.\n\n### Key facts\n- **Agency is warranted** when the steps cannot be enumerated in advance and depend on discoveries. Volume, output format and latency constraints alone do not imply an agent.\n- **Least privilege for tools**: give each agent only the tools its task requires.\n- **Decompose** large goals into well-scoped subtasks with clear contracts.\n- **Explicit termination**: success condition plus ceilings.\n- **Observability**: trace each step's inputs, tool calls and outputs so failures can be located.\n- **Cost awareness**: agents cost more than workflows, and multi-agent systems much more. Make sure the value justifies it.\n\n### Exam traps\n- Every tool in the organisation \"for flexibility\".\n- An agent chosen because the task is high-volume or needs JSON.\n\n### Remember\nSimplest tier that works, smallest tool surface that works, and code that decides when it ends.\n"
+      "content": "Cross-cutting agent design reflexes that show up in mixed scenarios.\n\n### Key facts\n- **Agency is warranted** when the steps cannot be enumerated in advance and depend on discoveries. Volume, output format and latency constraints alone do not imply an agent.\n- **Least privilege for tools**: give each agent only the tools its task requires.\n- **Decompose** large goals into well-scoped subtasks with clear contracts.\n- **Explicit termination**: success condition plus ceilings.\n- **Observability**: trace each step's inputs, tool calls and outputs so failures can be located.\n- **Cost awareness**: agents cost more than workflows, and multi-agent systems much more. Make sure the value justifies it.\n- **Three principles** (Building effective agents): keep the design **simple**, make planning steps **transparent**, and invest in the **agent-computer interface** (tool documentation and testing). Start with the API directly; if you use a framework, understand its code.\n- **Poka-yoke the tools**: change arguments so mistakes are hard to make, e.g. require absolute file paths rather than telling the agent to track its directory.\n\n### Exam traps\n- Every tool in the organisation \"for flexibility\".\n- An agent chosen because the task is high-volume or needs JSON.\n\n### Remember\nSimplest tier that works, smallest tool surface that works, and code that decides when it ends.\n"
     },
     {
       "id": "developer-foundations:system_vs_user_prompt_separation",
@@ -705,9 +706,11 @@
       "title": "Output Length Constraints",
       "keywords": [
         "considering explicitly specifying",
-        "subjective adjectives leave"
+        "subjective adjectives leave",
+        "anthropic's prompting",
+        "incomplete tool_use"
       ],
-      "content": "Explicit, **countable** length and format instructions produce consistent output and avoid paying for text nobody reads.\n\n### Key facts\n- \"No more than three sentences\" or \"at most 50 words\" beats \"be concise\", \"keep it brief\" or \"concise but thorough\" (subjective or conflicting goals).\n- Match length to the destination (UI panel, SMS, label).\n- `max_tokens` is a **ceiling**, not a target. It truncates; it does not shorten gracefully. Use it as a guard behind the instruction.\n- For machine consumption, prefer structured outputs with only the fields consumed.\n\n### Exam traps\n- Relying on a low `max_tokens` to get short answers (you get cut-off answers).\n- Vague adjectives as length control.\n\n### Remember\nSay the number; keep the ceiling as a backstop.\n"
+      "content": "Explicit, **countable** length and format instructions produce consistent output and avoid paying for text nobody reads.\n\n### Key facts\n- \"No more than three sentences\" or \"at most 50 words\" beats \"be concise\", \"keep it brief\" or \"concise but thorough\" (subjective or conflicting goals).\n- Match length to the destination (UI panel, SMS, label).\n- `max_tokens` is a **ceiling**, not a target. It truncates; it does not shorten gracefully. Use it as a guard behind the instruction.\n- For machine consumption, prefer structured outputs with only the fields consumed.\n- A response cut off at `max_tokens` has `stop_reason: \"max_tokens\"`. If it ends in an **incomplete `tool_use` block**, retry with a higher `max_tokens`; never run the partial call.\n- Current models are **more concise by default** and may skip summaries after tool use: ask explicitly (\"provide a quick summary of the work you've done\").\n- Say what to do, not what to avoid: \"write in flowing prose paragraphs\" beats \"don't use markdown\".\n\n### Exam traps\n- Relying on a low `max_tokens` to get short answers (you get cut-off answers).\n- Vague adjectives as length control.\n\n### Remember\nSay the number; keep the ceiling as a backstop.\n"
     },
     {
       "id": "developer-foundations:structured_output_reliability",
@@ -957,9 +960,12 @@
       "keywords": [
         "exposing well-defined tools/resources",
         "standard output carries",
-        "client's request"
+        "client's request",
+        "client's",
+        "anthropic's tool-design",
+        "recommends pagination"
       ],
-      "content": "A good MCP server exposes a **clean, consumer-independent interface**: well-defined tools, resources and prompts with clear schemas and descriptions.\n\n### Key facts\n- **Earn the server**: build one when more than one consumer needs the capability and its interface evolves independently of them. One consumer with a stable interface is cheaper as a direct tool.\n- Design the interface **independently of the first consumer**; otherwise you rebuild the coupling a server exists to remove.\n- **Named, scoped operations** (`get_order_status`, `refund_order`) rather than a general query tool: each can be authorised and validated separately.\n- Clear descriptions and schemas matter as much as in direct tools; they are what the model selects with.\n- **Errors**: return structured, specific errors without leaking internals (stack traces, connection strings).\n- The server does not choose models, render UI or see the conversation history.\n\n### Exam traps\n- A single \"run any SQL\" tool called \"flexible\".\n- Building the interface around one application's quirks.\n\n### Remember\nDesign for every consumer you will have, not the one who asked first.\n"
+      "content": "A good MCP server exposes a **clean, consumer-independent interface**: well-defined tools, resources and prompts with clear schemas and descriptions.\n\n### Key facts\n- **Earn the server**: build one when more than one consumer needs the capability and its interface evolves independently of them. One consumer with a stable interface is cheaper as a direct tool.\n- Design the interface **independently of the first consumer**; otherwise you rebuild the coupling a server exists to remove.\n- **Named, scoped operations** (`get_order_status`, `refund_order`) rather than a general query tool: each can be authorised and validated separately.\n- Clear descriptions and schemas matter as much as in direct tools; they are what the model selects with.\n- **Errors**: return structured, specific errors without leaking internals (stack traces, connection strings).\n- The server does not choose models, render UI or see the conversation history.\n- **Consolidate, don't wrap endpoints**: one `schedule_event` tool beats `list_users` + `list_events` + `create_event`. More or overlapping tools distract agents.\n- **Return high-signal fields** (`name`, `file_type`) instead of `uuid`, `mime_type` or raw URLs; offer a `response_format` (concise/detailed) when follow-up calls need IDs.\n- **Token efficiency**: paginate, filter or truncate with sensible defaults, and tell the agent how to narrow a truncated result. Claude Code caps MCP output at 25,000 tokens by default (`MAX_MCP_OUTPUT_TOKENS`).\n\n### Exam traps\n- A single \"run any SQL\" tool called \"flexible\".\n- Building the interface around one application's quirks.\n\n### Remember\nDesign for every consumer you will have, not the one who asked first.\n"
     },
     {
       "id": "developer-foundations:mcp_configuration_scopes_server_security",
@@ -1227,9 +1233,11 @@
       "keywords": [
         "disable-model-invocation is set",
         "standardize common requests",
-        "repeatable requests"
+        "repeatable requests",
+        "command's file",
+        "been merged"
       ],
-      "content": "Custom slash commands are **named, reusable prompts** a person invokes by typing `/name`, standardising common requests across a team. **Custom commands have now been merged into Skills**: `.claude/commands/deploy.md` and `.claude/skills/deploy/SKILL.md` both create `/deploy`. Old command files keep working, but prefer a Skill for new work, since Skills can bundle supporting files.\n\n### Key facts\n- Defined as markdown files (project-scoped and committed, or personal). They support arguments and frontmatter such as allowed tools.\n- Typed `/name` invocation runs in the current context. Contrast:\n  - **Skills**: also typable as `/skill-name`, and Claude can load them automatically on a description match.\n  - **Subagents**: run in their **own context window**.\n  - **Hooks**: run automatically at lifecycle events.\n- Commands can also be distributed via plugins.\n\n### Exam traps\n- \"Commands change model weights or pricing.\"\n- Thinking commands and Skills are unrelated mechanisms: a Skill is the newer, richer form of the same thing.\n\n### Remember\nA command is a single-file Skill you type; a Skill can also be discovered by Claude and carry supporting files.\n"
+      "content": "Custom slash commands are **named, reusable prompts** a person invokes by typing `/name`, standardising common requests across a team. **Custom commands have now been merged into Skills**: `.claude/commands/deploy.md` and `.claude/skills/deploy/SKILL.md` both create `/deploy`. Old command files keep working, but prefer a Skill for new work, since Skills can bundle supporting files.\n\n### Key facts\n- Defined as markdown files (project-scoped and committed, or personal). They support arguments and frontmatter such as allowed tools.\n- Typed `/name` invocation runs in the current context. Contrast:\n  - **Skills**: also typable as `/skill-name`, and Claude can load them automatically on a description match.\n  - **Subagents**: run in their **own context window**.\n  - **Hooks**: run automatically at lifecycle events.\n- Commands can also be distributed via plugins.\n- **Arguments**: text typed after `/name` fills `$ARGUMENTS`; `$0`, `$1` (or `$ARGUMENTS[N]`) pick single arguments. With no placeholder, Claude Code appends `ARGUMENTS: <input>` so Claude still sees it.\n- **Name clashes**: a Skill beats a `.claude/commands/` file of the same name; across scopes, enterprise beats personal beats project. Plugin Skills are namespaced (`/plugin-name:skill-name`).\n- **Dynamic context**: a line like ``!`git diff HEAD` `` runs before Claude sees the content and is replaced by its output.\n\n### Exam traps\n- \"Commands change model weights or pricing.\"\n- Thinking commands and Skills are unrelated mechanisms: a Skill is the newer, richer form of the same thing.\n\n### Remember\nA command is a single-file Skill you type; a Skill can also be discovered by Claude and carry supporting files.\n"
     },
     {
       "id": "developer-foundations:claude_code_subagents",

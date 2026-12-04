@@ -2,8 +2,8 @@
   "examId": "developer-foundations",
   "examName": "Claude Certified Developer – Foundations",
   "examShort": "CCDV-F",
-  "generatedAt": "2026-12-04T14:59:20.065Z",
-  "questionCount": 538,
+  "generatedAt": "2026-12-04T15:10:28.351Z",
+  "questionCount": 548,
   "questions": [
     {
       "id": "developer-foundations-34",
@@ -21893,6 +21893,417 @@
           "https://code.claude.com/docs/en/permissions"
         ],
         "contentHash": "89f54be02e31b6e1"
+      }
+    },
+    {
+      "id": "developer-foundations-539",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 539,
+      "stem": "A /fix-issue command should act on the issue number typed after it, as in /fix-issue 123. How does the command's file receive that number?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Through an ISSUE_NUMBER environment variable Claude Code sets"
+        },
+        {
+          "key": "B",
+          "text": "Through the $ARGUMENTS placeholder, replaced with the typed text"
+        },
+        {
+          "key": "C",
+          "text": "It can't, since commands take no input, so Claude must ask for it"
+        },
+        {
+          "key": "D",
+          "text": "Through an {{input}} tag that the shell resolves before launch"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "Text typed after a command or Skill name is substituted into its content: $ARGUMENTS holds everything typed, and $0, $1 and so on pick out individual arguments. If the content has no placeholder, Claude Code appends the input as ARGUMENTS so Claude still sees it. There is no special environment variable or template syntax for this.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "contentHash": "09fcf426c116d9fa"
+      }
+    },
+    {
+      "id": "developer-foundations-540",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 540,
+      "stem": "A repository has .claude/commands/review.md, and a teammate adds .claude/skills/review/SKILL.md. What runs when someone types /review?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The command file, because the older definition keeps the name"
+        },
+        {
+          "key": "B",
+          "text": "Both of them, one after the other, in alphabetical order"
+        },
+        {
+          "key": "C",
+          "text": "Neither, until one of them is renamed to remove the clash"
+        },
+        {
+          "key": "D",
+          "text": "The Skill, which wins over a command with the same name"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "Custom commands have been merged into Skills, and when a Skill and a file in .claude/commands/ share a name, the Skill wins. Across scopes the order is enterprise, then personal, then project. Plugin Skills don't clash because they are namespaced as /plugin-name:skill-name.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "contentHash": "935654d3a6272d87"
+      }
+    },
+    {
+      "id": "developer-foundations-541",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 541,
+      "stem": "A /pr-summary command should see the current git diff before Claude starts reading its instructions. How can the command's file provide it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A !`git diff HEAD` line, run and inlined before Claude reads it"
+        },
+        {
+          "key": "B",
+          "text": "An instruction telling Claude to run git diff once it begins the task"
+        },
+        {
+          "key": "C",
+          "text": "A CLAUDE.md note saying that the diff is always relevant to reviews"
+        },
+        {
+          "key": "D",
+          "text": "Nothing, as command files hold static text and cannot run commands"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "Dynamic context injection runs the shell command in the !`...` line and replaces it with the output before Claude sees the content, so the instructions arrive with the diff already in place. Asking Claude to run the command costs a tool call and depends on the model doing it, and a CLAUDE.md note supplies no diff at all.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "contentHash": "d2de973958c90294"
+      }
+    },
+    {
+      "id": "developer-foundations-542",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Agents and Workflows",
+      "number": 542,
+      "stem": "Select the TWO principles Anthropic gives for implementing agents.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep the agent's design as simple as the task allows"
+        },
+        {
+          "key": "B",
+          "text": "Give the agent every available tool so it never stalls"
+        },
+        {
+          "key": "C",
+          "text": "Make the agent's planning steps visible rather than hidden"
+        },
+        {
+          "key": "D",
+          "text": "Pick a framework first so the loop never has to be read"
+        }
+      ],
+      "correct": [
+        "A",
+        "C"
+      ],
+      "multi": true,
+      "explanation": "Anthropic's Building effective agents names three principles: maintain simplicity in the agent's design, prioritise transparency by explicitly showing its planning steps, and craft the agent-computer interface through thorough tool documentation and testing. It also recommends starting with the LLM API directly and understanding any framework's underlying code, and warns that bloated tool sets create ambiguous choices.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://www.anthropic.com/engineering/building-effective-agents"
+        ],
+        "contentHash": "262e59fbc502c8ea"
+      }
+    },
+    {
+      "id": "developer-foundations-543",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Agents and Workflows",
+      "number": 543,
+      "stem": "An agent's file-editing tool keeps failing after the agent changes directory, because it passes paths relative to the wrong folder. What fix follows Anthropic's agent-computer interface guidance?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tell the agent in its prompt to track its working folder"
+        },
+        {
+          "key": "B",
+          "text": "Retry each failed call with the project root prepended"
+        },
+        {
+          "key": "C",
+          "text": "Add a tool the agent must call to print its working folder"
+        },
+        {
+          "key": "D",
+          "text": "Change the tool so it accepts only absolute file paths"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "Anthropic reports that its coding agent made exactly this mistake and that requiring absolute paths in the tool fixed it. The guidance is to change the tool's arguments so the mistake is hard to make, rather than relying on the model to remember an instruction, patching errors after the fact or adding steps it may skip.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://www.anthropic.com/engineering/building-effective-agents"
+        ],
+        "contentHash": "2c20296d6f7454a1"
+      }
+    },
+    {
+      "id": "developer-foundations-544",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Tools and MCPs",
+      "number": 544,
+      "stem": "A calendar MCP server exposes one tool per API endpoint: list_users, list_events and create_event. Agents make many calls and still double-book. What does Anthropic's tool-design guidance suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "More endpoint tools, so every operation in the API is covered"
+        },
+        {
+          "key": "B",
+          "text": "One tool that accepts any raw API request the agent composes"
+        },
+        {
+          "key": "C",
+          "text": "A schedule_event tool that finds a free slot and books it"
+        },
+        {
+          "key": "D",
+          "text": "The same tools, with a higher turn limit for the agent's loop"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "Anthropic's Writing effective tools for agents warns against tools that merely wrap API endpoints and gives this exact example: instead of list_users, list_events and create_event, build a schedule_event tool that finds availability and schedules the event. More or overlapping tools distract agents, and a raw-request tool can't be validated or authorised per operation.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://www.anthropic.com/engineering/writing-tools-for-agents"
+        ],
+        "contentHash": "d4cd1d02dcaec694"
+      }
+    },
+    {
+      "id": "developer-foundations-545",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Tools and MCPs",
+      "number": 545,
+      "stem": "An MCP search tool returns each record's uuid, mime_type and 256px_image_url, and the agent often acts on the wrong record. What change does Anthropic recommend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Return the full raw API payload so that no detail is ever lost"
+        },
+        {
+          "key": "B",
+          "text": "Return high-signal fields like name and file_type, not raw IDs"
+        },
+        {
+          "key": "C",
+          "text": "Return only the uuid of each record to keep the replies short"
+        },
+        {
+          "key": "D",
+          "text": "Raise the client's output token limit so every field fits"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "Anthropic advises returning only high-signal information and avoiding low-level technical identifiers such as uuid, 256px_image_url and mime_type: fields like name, image_url and file_type inform the next action, and resolving opaque IDs to meaningful language measurably reduces mistakes. A response_format option can still return detailed output, IDs included, when a follow-up call needs them.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://www.anthropic.com/engineering/writing-tools-for-agents"
+        ],
+        "contentHash": "079b5bb4bf859940"
+      }
+    },
+    {
+      "id": "developer-foundations-546",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Tools and MCPs",
+      "number": 546,
+      "stem": "An MCP tool searches a large log store and can return tens of thousands of lines, which fill the agent's context. What does Anthropic recommend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Paginate or filter by default; say how to narrow a cut-off result"
+        },
+        {
+          "key": "B",
+          "text": "Return every match, since the model can skim long output quickly"
+        },
+        {
+          "key": "C",
+          "text": "Return a random sample of the matching lines without saying so"
+        },
+        {
+          "key": "D",
+          "text": "Fail with an opaque error code whenever too many lines would match"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "Anthropic recommends pagination, range selection, filtering or truncation with sensible defaults, and when a response is truncated, steering the agent with instructions such as making smaller, targeted searches. Claude Code itself caps MCP tool output (25,000 tokens by default). Silent sampling hides data, and opaque error codes give the agent nothing to act on.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://www.anthropic.com/engineering/writing-tools-for-agents"
+        ],
+        "contentHash": "04a72c2dc3240443"
+      }
+    },
+    {
+      "id": "developer-foundations-547",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 547,
+      "stem": "A response stops with stop_reason max_tokens, and its last content block is a tool_use block that was cut off. What does Anthropic's documentation recommend?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Run the tool with the partial input, as its arguments are usable"
+        },
+        {
+          "key": "B",
+          "text": "Return an empty tool_result so the model rewrites the call"
+        },
+        {
+          "key": "C",
+          "text": "Retry the request with a higher max_tokens to get the whole call"
+        },
+        {
+          "key": "D",
+          "text": "Treat it as a refusal and retry the request on another model"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "The stop-reason docs cover incomplete tool use blocks: if the response was cut off at max_tokens and contains an incomplete tool_use block, retry the request with a higher max_tokens value to get the full call. max_tokens is a hard ceiling that truncates; it does not make the model finish early, and a partial call's input cannot be trusted.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+        ],
+        "contentHash": "f3d779aa3231505c"
+      }
+    },
+    {
+      "id": "developer-foundations-548",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 548,
+      "stem": "After multi-step tool work, a current Claude model ends with a terse line where users expect a short recap. What does Anthropic's prompting guide suggest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise max_tokens, since a higher ceiling makes replies longer"
+        },
+        {
+          "key": "B",
+          "text": "Ask for it explicitly, e.g. a quick summary of the work done"
+        },
+        {
+          "key": "C",
+          "text": "Remove the system prompt so the model falls back to detail"
+        },
+        {
+          "key": "D",
+          "text": "Switch to a smaller model, which tends to write more text"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "Anthropic notes that its latest models are more concise and may skip summaries after tool use unless prompted, and suggests asking directly, for example to provide a quick summary of the work after completing the task. max_tokens is a ceiling, not a target, so raising it does not lengthen replies, and the other changes don't request the behaviour.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        ],
+        "contentHash": "5aa9c1fc076d681f"
       }
     }
   ]

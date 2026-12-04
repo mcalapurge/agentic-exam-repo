@@ -1366,7 +1366,8 @@
     "keywords": [
       "data-dependent and cannot",
       "tools actually necessary",
-      "missing permission"
+      "missing permission",
+      "agent-computer interface"
     ]
   },
   {
@@ -1446,7 +1447,9 @@
     "title": "Output Length Constraints",
     "keywords": [
       "considering explicitly specifying",
-      "subjective adjectives leave"
+      "subjective adjectives leave",
+      "anthropic's prompting",
+      "incomplete tool_use"
     ]
   },
   {
@@ -1680,7 +1683,10 @@
     "keywords": [
       "exposing well-defined tools/resources",
       "standard output carries",
-      "client's request"
+      "client's request",
+      "client's",
+      "anthropic's tool-design",
+      "recommends pagination"
     ]
   },
   {
@@ -1931,7 +1937,9 @@
     "keywords": [
       "disable-model-invocation is set",
       "standardize common requests",
-      "repeatable requests"
+      "repeatable requests",
+      "command's file",
+      "been merged"
     ]
   },
   {
