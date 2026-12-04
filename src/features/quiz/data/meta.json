@@ -17,7 +17,7 @@
     "examId": "developer-foundations",
     "examName": "Claude Certified Developer – Foundations",
     "examShort": "CCDV-F",
-    "questionCount": 532,
+    "questionCount": 538,
     "provider": "claude"
   },
   "associate-foundations": {

@@ -1054,7 +1054,9 @@
       "dedicated reasoning-only endpoint",
       "extended thinking eliminates",
       "unmodified when continuing",
-      "application choose whether"
+      "application choose whether",
+      "skip thinking",
+      "tool-use conversation"
     ]
   },
   {
@@ -1071,7 +1073,8 @@
       "counting endpoint rather",
       "degradation of accuracy",
       "including system prompt",
-      "everything competes"
+      "everything competes",
+      "english characters"
     ]
   },
   {
@@ -1793,7 +1796,8 @@
       "identity is authentication",
       "path between environments",
       "services",
-      "managed store"
+      "managed store",
+      "expiry"
     ]
   },
   {
@@ -1872,7 +1876,8 @@
       "switched to bypasspermissions",
       "nothing exposes irreversible",
       "developer's user settings",
-      "file edits"
+      "file edits",
+      "simplest mechanism"
     ]
   },
   {
@@ -1951,6 +1956,18 @@
       "marketplace",
       "claude/settings.json file",
       "plugin's package.json"
+    ]
+  },
+  {
+    "id": "developer-foundations:choosing_claude_code_extension",
+    "examId": "developer-foundations",
+    "slug": "choosing_claude_code_extension",
+    "category": "Claude Code",
+    "title": "Choosing a Claude Code Extension (CLAUDE.md, Skills, Subagents, Hooks, MCP)",
+    "keywords": [
+      "claude.md loads",
+      "claude edits",
+      "returns a summary"
     ]
   },
   {
