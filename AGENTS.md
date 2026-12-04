@@ -134,8 +134,12 @@ Prefer them over improvising — they encode this repo's conventions and footgun
 
 CI (`.github/workflows/ci.yaml`) runs on every push: `npm run format:check`,
 `npm run typecheck`, `npm test`, `npm run check-data`, the build, `npm run
-report`, and the Playwright tests (run the fast subset locally with `npm run
-ci`; `npm run format` fixes style). The question report and screenshots are
+report`, and the Playwright tests (`npm run test:e2e`). **Before pushing to any
+remote branch**, run the full local check — `npm run ci && npm run build && npm
+run test:e2e` (install Chromium once with `npx playwright install chromium` if
+missing; `npm run format` fixes style) — and verify the GitHub Actions CI run
+is green after pushing. Do not skip Playwright e2e just because the browser
+binary isn't cached yet. The question report and screenshots are
 uploaded as unzipped artifacts, and the report's digest is added to the job
 summary. CD (`.github/workflows/main.yaml`) deploys to S3
 (`aws s3 sync … --delete`) on every push to `main` — public and effectively

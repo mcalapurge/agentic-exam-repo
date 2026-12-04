@@ -40,7 +40,10 @@ follow when modifying state or styling.
   `npm run parse` → `npm run questions -- diff` (expect `0 need review`) →
   `npm run ci`.
 - **CI/CD:** CI (prettier, typecheck, unit tests, check-data, build, question
-  report, e2e) runs on every push; every push
-  to `main` deploys to S3, and every push to `staging` deploys to the
-  `staging.`-prefixed bucket (`.github/workflows/staging.yaml`). Run `npm run ci` (prettier, typecheck, unit tests including `contentHash` freshness, and `check-data`) before pushing, and confirm with
-  the user before pushing to `main`.
+  report, e2e) runs on every push; every push to `main` deploys to S3, and
+  every push to `staging` deploys to the `staging.`-prefixed bucket
+  (`.github/workflows/staging.yaml`). **Before pushing to any remote branch**,
+  run `npm run ci && npm run build && npm run test:e2e` (run
+  `npx playwright install chromium` first if Playwright Chromium is missing)
+  so both unit and browser tests pass locally, and confirm CI passes after
+  pushing. Always get an explicit user yes before pushing to `main`.
