@@ -2,7 +2,17 @@
   "examId": "associate-foundations",
   "examName": "Claude Certified Associate – Foundations",
   "examShort": "CCAO-F",
-  "generatedAt": "2026-12-04T15:35:09.281Z",
+  "examLength": 60,
+  "domainWeights": {
+    "Prompting and Task Execution": 0.14,
+    "Output Evaluation and Validation": 0.21,
+    "Product and Model Selection": 0.12,
+    "Workflow Integration and Solution Design": 0.16,
+    "Configuration and Knowledge Management": 0.12,
+    "Governance, Risk, and Responsible Use": 0.15,
+    "Troubleshooting and Optimization": 0.1
+  },
+  "generatedAt": "2026-12-04T16:41:51.633Z",
   "questionCount": 487,
   "questions": [
     {

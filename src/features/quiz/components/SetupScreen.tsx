@@ -11,7 +11,7 @@ import { examsForProvider } from "../lib/exams";
 import { ResumeBanner } from "./ResumeBanner";
 import { useStudyGuide } from "../../study/hooks/useStudyGuide";
 
-const LENGTH_PRESETS = [10, 25, 50, 65];
+const LENGTH_PRESETS = [10, 25, 50];
 
 const PROVIDER_TITLE: Record<Provider, string> = {
   aws: "AWS Exam Practice",
@@ -40,11 +40,14 @@ export function SetupScreen({
   const exams = useMemo(() => examsForProvider(provider), [provider]);
   const [examId, setExamId] = useState<ExamId>(exams[0].examId);
   const [feedback, setFeedback] = useState<FeedbackMode>("instant");
-  const [length, setLength] = useState<number>(25);
+  const [length, setLength] = useState<number>(() =>
+    Math.min(exams[0].examLength, exams[0].questionCount),
+  );
   const [shuffle, setShuffle] = useState<boolean>(true);
 
   const exam = exams.find((e) => e.examId === examId) ?? exams[0];
   const maxLen = exam.questionCount;
+  const examLen = Math.min(exam.examLength, maxLen);
 
   const { entriesFor } = useStudyGuide();
   const guideForExam = entriesFor(examId);
@@ -52,9 +55,16 @@ export function SetupScreen({
 
   const presets = useMemo(() => {
     const set = new Set<number>(LENGTH_PRESETS.filter((n) => n <= maxLen));
+    set.add(examLen);
     set.add(maxLen);
     return Array.from(set).sort((a, b) => a - b);
-  }, [maxLen]);
+  }, [examLen, maxLen]);
+
+  const handleSelectExam = (next: ExamId) => {
+    setExamId(next);
+    const target = exams.find((e) => e.examId === next);
+    if (target) setLength(Math.min(target.examLength, target.questionCount));
+  };
 
   const totalQuestions = exams.reduce((sum, e) => sum + e.questionCount, 0);
 
@@ -80,7 +90,7 @@ export function SetupScreen({
                 <OptionCard
                   key={e.examId}
                   selected={examId === e.examId}
-                  onSelect={() => setExamId(e.examId)}
+                  onSelect={() => handleSelectExam(e.examId)}
                   title={e.examName}
                   description={`${e.examShort} • ${e.questionCount} questions`}
                 />
@@ -117,7 +127,7 @@ export function SetupScreen({
                     className="rounded-full"
                     onClick={() => setLength(n)}
                   >
-                    {n === maxLen ? `All (${n})` : n}
+                    {n === maxLen ? `All (${n})` : n === examLen ? `${n} (Exam)` : n}
                   </Button>
                 ))}
               </div>
@@ -145,7 +155,11 @@ export function SetupScreen({
             <label className="flex items-center gap-3 cursor-pointer select-none">
               <Checkbox checked={shuffle} onCheckedChange={(v) => setShuffle(v === true)} />
               <Shuffle className="size-4 text-muted-foreground" />
-              <span className="text-sm">Shuffle questions (randomly drawn from the pool)</span>
+              <span className="text-sm">
+                {exam.weighted
+                  ? "Shuffle questions (weighted by exam domain)"
+                  : "Shuffle questions (randomly drawn from the pool)"}
+              </span>
             </label>
           </Section>
 

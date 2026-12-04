@@ -2,7 +2,18 @@
   "examId": "developer-foundations",
   "examName": "Claude Certified Developer – Foundations",
   "examShort": "CCDV-F",
-  "generatedAt": "2026-12-04T15:51:16.467Z",
+  "examLength": 70,
+  "domainWeights": {
+    "Agents and Workflows": 0.17,
+    "Applications and Integration": 0.2,
+    "Claude Code": 0.08,
+    "Eval, Testing, and Debugging": 0.1,
+    "Model Selection and Optimization": 0.12,
+    "Prompt and Context Engineering": 0.15,
+    "Security and Safety": 0.08,
+    "Tools and MCP": 0.1
+  },
+  "generatedAt": "2026-12-04T16:41:51.628Z",
   "questionCount": 548,
   "questions": [
     {

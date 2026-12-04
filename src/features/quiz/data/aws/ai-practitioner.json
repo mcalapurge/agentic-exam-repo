@@ -2,7 +2,8 @@
   "examId": "ai-practitioner",
   "examName": "AWS Certified AI Practitioner",
   "examShort": "AIF-C01",
-  "generatedAt": "2026-12-04T15:35:09.272Z",
+  "examLength": 65,
+  "generatedAt": "2026-12-04T16:41:51.625Z",
   "questionCount": 346,
   "questions": [
     {

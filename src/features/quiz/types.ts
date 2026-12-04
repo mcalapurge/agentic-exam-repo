@@ -52,6 +52,8 @@ export interface ExamData {
   examId: ExamId;
   examName: string;
   examShort: string;
+  examLength: number;
+  domainWeights?: Record<string, number>;
   generatedAt: string;
   questionCount: number;
   questions: Question[];
