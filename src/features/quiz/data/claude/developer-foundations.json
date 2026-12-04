@@ -2,8 +2,8 @@
   "examId": "developer-foundations",
   "examName": "Claude Certified Developer – Foundations",
   "examShort": "CCDV-F",
-  "generatedAt": "2026-10-05T15:10:04.978Z",
-  "questionCount": 467,
+  "generatedAt": "2026-12-04T10:21:20.131Z",
+  "questionCount": 532,
   "questions": [
     {
       "id": "developer-foundations-34",
@@ -18680,6 +18680,2666 @@
         "timeSensitive": false,
         "reviewed": "2026-10-05",
         "contentHash": "308e1d30939390d1"
+      }
+    },
+    {
+      "id": "developer-foundations-468",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 468,
+      "stem": "A team has a deploy Skill. Developers should be able to run it by typing /deploy, but Claude must never decide on its own to run it. Which frontmatter setting fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "user-invocable: false"
+        },
+        {
+          "key": "B",
+          "text": "disable-model-invocation: true"
+        },
+        {
+          "key": "C",
+          "text": "context: fork"
+        },
+        {
+          "key": "D",
+          "text": "allowed-tools listing only the deploy script"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "disable-model-invocation: true stops Claude from invoking the Skill by itself (its description is not loaded for automatic matching) while a user can still run it with /deploy. user-invocable: false is the reverse: it hides the Skill from the / menu but leaves it available to Claude. context: fork changes where the Skill runs, and allowed-tools pre-approves tools; neither controls who may invoke it.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "contentHash": "c18a2b8a6d17e913"
+      }
+    },
+    {
+      "id": "developer-foundations-469",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 469,
+      "stem": "A Skill holds background knowledge about a legacy billing system. Running it as a command would mean nothing to a user, but Claude should load it whenever billing code comes up. Which frontmatter setting fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "disable-model-invocation: true"
+        },
+        {
+          "key": "B",
+          "text": "context: fork"
+        },
+        {
+          "key": "C",
+          "text": "argument-hint: billing"
+        },
+        {
+          "key": "D",
+          "text": "user-invocable: false"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "user-invocable: false removes the Skill from the / menu while keeping its description available, so Claude can still load it when relevant. disable-model-invocation: true would do the opposite and stop Claude from ever loading it automatically. context: fork and argument-hint do not control discoverability.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "contentHash": "3edb2c81083a93a5"
+      }
+    },
+    {
+      "id": "developer-foundations-470",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 470,
+      "stem": "A Skill's frontmatter sets allowed-tools to Bash(git log *) and Bash(git diff *). What effect does this have while the Skill is active?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Claude is restricted to those git commands and cannot call any other tool for the rest of the session"
+        },
+        {
+          "key": "B",
+          "text": "Those git commands are blocked while the Skill is active, so the Skill cannot change repository state"
+        },
+        {
+          "key": "C",
+          "text": "Those git commands skip the permission prompt; other tools keep their normal rules"
+        },
+        {
+          "key": "D",
+          "text": "The Skill can be invoked only inside a git repository"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "allowed-tools grants pre-approval: the listed tools can be used without asking while the Skill is active. It is not a restriction, so other tools remain available under whatever permission settings already apply. To take tools away you need deny rules (or disallowed tools), not allowed-tools.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "contentHash": "180e7dad0593075c"
+      }
+    },
+    {
+      "id": "developer-foundations-471",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 471,
+      "stem": "A research Skill reads dozens of files, and the team does not want those reads filling the main conversation's context. Which frontmatter achieves this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "context: fork, so the Skill runs in a forked subagent and returns only its result"
+        },
+        {
+          "key": "B",
+          "text": "user-invocable: false, so the Skill's file reads stay hidden from the main conversation"
+        },
+        {
+          "key": "C",
+          "text": "disable-model-invocation: true, so the Skill loads its supporting files lazily"
+        },
+        {
+          "key": "D",
+          "text": "model: set to a smaller model, so the file reads cost fewer context tokens"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "context: fork runs the Skill in an isolated subagent context (the agent field can pick which subagent type), so the intermediate tool calls and file contents stay out of the main conversation and only the result comes back. The other fields change invocation or the model used, not where the work's context accumulates.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "contentHash": "4c36c20b09a1a9fa"
+      }
+    },
+    {
+      "id": "developer-foundations-472",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 472,
+      "stem": "A SKILL.md written for Claude Code uses the frontmatter fields disable-model-invocation, context and hooks. The same file is rejected when uploaded through the Claude API's Skills endpoint. What is the most likely reason?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The Skills API requires the file to be YAML named skill.yaml rather than markdown named SKILL.md"
+        },
+        {
+          "key": "B",
+          "text": "Skills can only reach the API when wrapped inside a Claude Code plugin with its own manifest file"
+        },
+        {
+          "key": "C",
+          "text": "Those fields are Claude Code extensions outside the Agent Skills specification"
+        },
+        {
+          "key": "D",
+          "text": "The API rejects descriptions longer than one sentence"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "Claude Code accepts its own extension fields in Skill frontmatter, but other surfaces validate against the Agent Skills specification's smaller field set (name, description and a few optional fields such as license and allowed-tools). Claude Code-only fields must be removed for a Skill meant to run on claude.ai or the API; custom Skills do not sync between surfaces on their own.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "contentHash": "c579f85bc8520305"
+      }
+    },
+    {
+      "id": "developer-foundations-473",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 473,
+      "stem": "Where does a Claude Code plugin's manifest live?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A plugins key inside the project's .claude/settings.json"
+        },
+        {
+          "key": "B",
+          "text": ".claude-plugin/plugin.json at the plugin's root"
+        },
+        {
+          "key": "C",
+          "text": "A plugin.yaml file inside ~/.claude/plugins/"
+        },
+        {
+          "key": "D",
+          "text": "A claude field in the plugin's package.json"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "A plugin is a directory whose manifest is .claude-plugin/plugin.json (name, version, description, author and so on); its Skills, agents, hooks and MCP server configuration sit alongside it. Settings files record which plugins are enabled, not what a plugin contains.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/plugins"
+        ],
+        "contentHash": "5c51c8a43d01b023"
+      }
+    },
+    {
+      "id": "developer-foundations-474",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 474,
+      "stem": "A platform team maintains several internal Claude Code plugins and wants other teams to discover and install them by name. What should they publish?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A marketplace catalog (.claude-plugin/marketplace.json) listing the plugins"
+        },
+        {
+          "key": "B",
+          "text": "A CLAUDE.md in each repository linking to the plugins' source"
+        },
+        {
+          "key": "C",
+          "text": "A settings.local.json that each developer copies by hand"
+        },
+        {
+          "key": "D",
+          "text": "An MCP server that streams the plugin files at startup"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "A marketplace is a catalog (.claude-plugin/marketplace.json) that users add once and then install plugins from by name, such as plugin-name@marketplace-name. It is a distribution index, not a store. Linked docs or copied local files do not install anything.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/plugins"
+        ],
+        "contentHash": "56258baff0e1889a"
+      }
+    },
+    {
+      "id": "developer-foundations-475",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 475,
+      "stem": "A developer is iterating on a plugin locally and wants to try it in a Claude Code session without publishing it to any marketplace. What should they use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Copy the plugin folder into .claude/commands/ so it loads as commands"
+        },
+        {
+          "key": "B",
+          "text": "Register the plugin folder as a server entry in the project's .mcp.json"
+        },
+        {
+          "key": "C",
+          "text": "Add the plugin folder's path to the organisation's managed settings"
+        },
+        {
+          "key": "D",
+          "text": "Start Claude Code with --plugin-dir pointing at the plugin's folder"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "--plugin-dir loads a plugin straight from a directory for the session, which is the documented way to test a plugin during development. The commands directory holds single-file commands, .mcp.json configures MCP servers, and managed settings are an administrative policy layer, not a development loop.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/plugins"
+        ],
+        "contentHash": "2f8dceca8d8a1080"
+      }
+    },
+    {
+      "id": "developer-foundations-476",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 476,
+      "stem": "Select the TWO accurate statements about Claude Code plugins.",
+      "options": [
+        {
+          "key": "A",
+          "text": "A plugin can bundle Skills, subagents, hooks and MCP server configurations as one installable unit"
+        },
+        {
+          "key": "B",
+          "text": "A plugin runs in a sandbox with fewer privileges than the user, so untrusted plugins are safe to install"
+        },
+        {
+          "key": "C",
+          "text": "Plugin hooks and servers run with the user's own privileges, so plugins should come from trusted sources"
+        },
+        {
+          "key": "D",
+          "text": "An enabled plugin's Skill names and descriptions cost no context until one of its Skills is invoked"
+        }
+      ],
+      "correct": [
+        "A",
+        "C"
+      ],
+      "multi": true,
+      "explanation": "A plugin packages Skills, agents, hooks and MCP servers so a choice made once can be distributed. It is not sandboxed: its hooks and servers execute as the user, so trust in the source matters. Enabled plugins also add their Skill and agent descriptions to context every turn, which is the cost of having them available.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/plugins"
+        ],
+        "contentHash": "5f852b872e0e21be"
+      }
+    },
+    {
+      "id": "developer-foundations-477",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 477,
+      "stem": "A team wants everyone who clones a repository to have the same plugin enabled for that project. Where should the plugin be enabled?",
+      "options": [
+        {
+          "key": "A",
+          "text": "At user scope, in each developer's ~/.claude/settings.json file"
+        },
+        {
+          "key": "B",
+          "text": "At project scope, recorded in the committed .claude/settings.json"
+        },
+        {
+          "key": "C",
+          "text": "At local scope, in the repository's .claude/settings.local.json"
+        },
+        {
+          "key": "D",
+          "text": "In the project's CLAUDE.md, as an instruction to install the plugin"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "Scope follows audience. Project scope writes the plugin into the committed .claude/settings.json, so it travels with the repository. User scope covers only one person's projects, local scope is personal and git-ignored, and an instruction in CLAUDE.md enables nothing.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/plugins"
+        ],
+        "contentHash": "fabe5f91e3c72728"
+      }
+    },
+    {
+      "id": "developer-foundations-478",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 478,
+      "stem": "A PreToolUse command hook needs to block a Bash call and tell Claude why. How does the hook signal the block?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Exit with code 0, printing the reason to stdout"
+        },
+        {
+          "key": "B",
+          "text": "Exit with code 1, which always blocks the call"
+        },
+        {
+          "key": "C",
+          "text": "Edit settings.json so the tool disappears mid-call"
+        },
+        {
+          "key": "D",
+          "text": "Exit with code 2, writing the reason to stderr for Claude to read"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "For command hooks, exit code 2 is the blocking error: on PreToolUse the tool call is refused and stderr is shown to Claude so it can adjust. Exit code 0 means success, and other non-zero codes are non-blocking errors that let execution continue. Hooks can also return structured JSON decisions for finer control.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/hooks"
+        ],
+        "contentHash": "c625d582d49a44c0"
+      }
+    },
+    {
+      "id": "developer-foundations-479",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 479,
+      "stem": "Which Claude Code hook event fits loading fresh context, such as the current branch and open tickets, at the start of every session?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PostToolUse"
+        },
+        {
+          "key": "B",
+          "text": "UserPromptSubmit"
+        },
+        {
+          "key": "C",
+          "text": "SessionStart"
+        },
+        {
+          "key": "D",
+          "text": "PreCompact"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "SessionStart fires when a session begins or resumes, and its output can be added to Claude's context. PostToolUse runs after a tool call, Stop when Claude finishes responding, and PreCompact before compaction.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/hooks"
+        ],
+        "contentHash": "bab1e05541986e5b"
+      }
+    },
+    {
+      "id": "developer-foundations-480",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 480,
+      "stem": "A team wants to check every prompt a developer submits before Claude processes it, for example to block prompts that contain an API key. Which hook event fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "UserPromptSubmit"
+        },
+        {
+          "key": "B",
+          "text": "PreToolUse"
+        },
+        {
+          "key": "C",
+          "text": "Notification"
+        },
+        {
+          "key": "D",
+          "text": "SubagentStop"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "UserPromptSubmit runs when the user submits a prompt, before Claude processes it, and can block the prompt or add context. PreToolUse gates tool calls rather than prompts, Notification fires on Claude Code notifications, and SubagentStop when a subagent finishes.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/hooks"
+        ],
+        "contentHash": "1956c3cdb8079387"
+      }
+    },
+    {
+      "id": "developer-foundations-481",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 481,
+      "stem": "A hook should run only while a particular Skill is in use, not in every session. Where can it be declared?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only in managed settings, which is the sole place hooks may be scoped"
+        },
+        {
+          "key": "B",
+          "text": "In the project's CLAUDE.md, under a heading that names the Skill"
+        },
+        {
+          "key": "C",
+          "text": "In the hooks field of that Skill's frontmatter"
+        },
+        {
+          "key": "D",
+          "text": "In .mcp.json, attached to the server that the Skill happens to call"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "Hooks can be declared in user, project or local settings, in plugins, and in Skill and subagent frontmatter. A hook in a Skill's frontmatter is scoped to that Skill's lifecycle. CLAUDE.md is context, not configuration, and .mcp.json configures servers.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/hooks",
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "contentHash": "b104a8f7a9f70177"
+      }
+    },
+    {
+      "id": "developer-foundations-482",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 482,
+      "stem": "A CI job runs claude -p and must behave identically on every runner, whatever hooks, plugins, MCP servers or CLAUDE.md files happen to exist in a runner's home directory. Which flag addresses this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "--verbose, which logs every local file that the run loaded so they can be compared"
+        },
+        {
+          "key": "B",
+          "text": "--bare, which skips discovery of local hooks, plugins, servers and memory files"
+        },
+        {
+          "key": "C",
+          "text": "--continue, which resumes the last session each time"
+        },
+        {
+          "key": "D",
+          "text": "--dangerously-skip-permissions, ignoring local settings"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "By default a non-interactive run still discovers configuration from the working directory and the home directory, so two machines can produce different results. Bare mode skips that auto-discovery, and anything the job needs is passed explicitly. Verbose logging observes the difference without removing it, and skipping permissions changes approvals, not discovery.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": true,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/headless"
+        ],
+        "contentHash": "b843a47905abb3e0"
+      }
+    },
+    {
+      "id": "developer-foundations-483",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 483,
+      "stem": "A dashboard must show Claude Code's progress live (messages, tool calls, results) while a claude -p job is running. Which output setting fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "--output-format stream-json, emitting newline-delimited JSON events as they happen"
+        },
+        {
+          "key": "B",
+          "text": "--output-format json, which returns a single JSON object once the run has completed"
+        },
+        {
+          "key": "C",
+          "text": "--output-format text, parsed line by line as the plain-text output is printed"
+        },
+        {
+          "key": "D",
+          "text": "--json-schema, which validates the run's final answer against a supplied schema"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "stream-json emits each event as its own JSON line while the run proceeds, which is what a live view needs. json returns one result object at the end, text is unstructured, and --json-schema constrains the final structured output rather than streaming progress.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/headless"
+        ],
+        "contentHash": "6c207e01672624b7"
+      }
+    },
+    {
+      "id": "developer-foundations-484",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 484,
+      "stem": "Which Claude Code permission mode has a classifier review each action, letting routine actions proceed and stopping risky ones, without a hand-written allowlist?",
+      "options": [
+        {
+          "key": "A",
+          "text": "acceptEdits"
+        },
+        {
+          "key": "B",
+          "text": "dontAsk"
+        },
+        {
+          "key": "C",
+          "text": "plan"
+        },
+        {
+          "key": "D",
+          "text": "auto"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "auto mode uses a classifier to review actions as they happen. acceptEdits auto-approves file edits, dontAsk runs only pre-approved tools and never prompts, and plan blocks edits until a plan is approved.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": true,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/permission-modes",
+          "https://code.claude.com/docs/en/headless"
+        ],
+        "contentHash": "d7354ed06cb1847d"
+      }
+    },
+    {
+      "id": "developer-foundations-485",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 485,
+      "stem": "A developer switches Claude Code to acceptEdits for a refactor. What does this mode approve automatically?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every tool call, including network commands and package installs"
+        },
+        {
+          "key": "B",
+          "text": "File edits and common filesystem commands; other commands still prompt"
+        },
+        {
+          "key": "C",
+          "text": "Nothing at all; it only displays each diff for the developer to accept or reject by hand"
+        },
+        {
+          "key": "D",
+          "text": "Read-only tools, while every file edit still requires an explicit approval"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "acceptEdits removes prompts for file edits and common filesystem operations in the working directory, so a refactor flows, while other commands such as network access still prompt. Approving everything is bypassPermissions, which belongs in isolated containers.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/permission-modes",
+          "https://code.claude.com/docs/en/headless"
+        ],
+        "contentHash": "2945c1d6dc40a0ef"
+      }
+    },
+    {
+      "id": "developer-foundations-486",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 486,
+      "stem": "A repository's CLAUDE.md has grown to 900 lines, much of it API conventions that only apply under src/api/. What is the recommended restructuring?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pass the whole file through --append-system-prompt on every run instead"
+        },
+        {
+          "key": "B",
+          "text": "Delete the file and rely on Claude to infer conventions by reading the code"
+        },
+        {
+          "key": "C",
+          "text": "Convert the conventions into PreToolUse hooks that run on every file edit"
+        },
+        {
+          "key": "D",
+          "text": "Move narrow guidance into .claude/rules/ files scoped with a paths glob"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "CLAUDE.md is loaded every session, so it should stay concise (Anthropic suggests roughly 200 lines). Rules files in .claude/rules/ can carry a paths glob so they load only when matching files are in play. Hooks enforce absolute requirements; they are not a home for coding conventions.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/memory"
+        ],
+        "contentHash": "3975dcf511948670"
+      }
+    },
+    {
+      "id": "developer-foundations-487",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 487,
+      "stem": "Select the TWO accurate statements about CLAUDE.md files.",
+      "options": [
+        {
+          "key": "A",
+          "text": "A project CLAUDE.md overrides the user-level file, so the user-level instructions are hidden in that project"
+        },
+        {
+          "key": "B",
+          "text": "Files from several scopes, such as user and project, are all loaded and combined rather than one replacing another"
+        },
+        {
+          "key": "C",
+          "text": "The runtime enforces CLAUDE.md like a deny rule, so a prohibition written there cannot be violated"
+        },
+        {
+          "key": "D",
+          "text": "Every line is loaded into context each session, so a long file costs tokens and dilutes the instructions that matter"
+        }
+      ],
+      "correct": [
+        "B",
+        "D"
+      ],
+      "multi": true,
+      "explanation": "Instruction files concatenate across scopes, broadest first, so nothing overrides anything; that is why a shared standard should be declared once at the wide scope. They are context, not enforcement, and they are loaded in full each session, which is why keeping them short matters.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/memory"
+        ],
+        "contentHash": "08b1e40de802a494"
+      }
+    },
+    {
+      "id": "developer-foundations-488",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 488,
+      "stem": "A developer's ~/.claude/settings.json allows Bash(npm run test *) and the project's .claude/settings.json allows Bash(npm run lint). Which allow rules are in effect in that project?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only the project rule, because project settings replace user settings"
+        },
+        {
+          "key": "B",
+          "text": "Only the user rule, because user settings apply to every project"
+        },
+        {
+          "key": "C",
+          "text": "Both, because permission rule lists merge across settings files"
+        },
+        {
+          "key": "D",
+          "text": "Neither, because two files defining allow rules is a conflict"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "Precedence decides scalar keys, but list keys such as permissions.allow merge across settings files. Deny rules still beat allow rules wherever they are set.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/settings"
+        ],
+        "contentHash": "55d1ad300544913b"
+      }
+    },
+    {
+      "id": "developer-foundations-489",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 489,
+      "stem": "A permission rule works in a developer's terminal sessions but is ignored when the same repository is opened in a Claude Code cloud session. The rule lives in ~/.claude/settings.json. What fixes it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Move the rule into the committed .claude/settings.json in the repository"
+        },
+        {
+          "key": "B",
+          "text": "Add the rule to the project's CLAUDE.md, which cloud sessions read on every start"
+        },
+        {
+          "key": "C",
+          "text": "Export the rule as an environment variable on the laptop before starting the session"
+        },
+        {
+          "key": "D",
+          "text": "Re-create the rule by hand at the start of every new cloud session that opens"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "A cloud session runs on a fresh machine and does not see the user settings on the developer's computer. The committed project settings file travels with the repository, so it is the configuration that reaches both the terminal and a cloud run. CLAUDE.md is guidance, not permission configuration.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/settings"
+        ],
+        "contentHash": "149290f7ad99bbd4"
+      }
+    },
+    {
+      "id": "developer-foundations-490",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 490,
+      "stem": "A subagent defined in .claude/agents/reviewer.md must be able to read code but never edit it. What is the reliable way to arrange this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Write 'never edit files' in the subagent's description so the parent passes it along"
+        },
+        {
+          "key": "B",
+          "text": "Give the subagent a smaller model, which cannot call the file-editing tools at all"
+        },
+        {
+          "key": "C",
+          "text": "List only read-only tools (Read, Grep, Glob) in its tools field"
+        },
+        {
+          "key": "D",
+          "text": "Ask the parent session to run in plan mode whenever it delegates to the reviewer"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "A subagent's tools field restricts which tools it can use; leaving the editing tools out makes edits impossible rather than discouraged. A description is guidance read by a model, model choice does not remove tools, and the parent's mode is a different control.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/sub-agents"
+        ],
+        "contentHash": "6e667cc58e7b8995"
+      }
+    },
+    {
+      "id": "developer-foundations-491",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Claude Code",
+      "number": 491,
+      "stem": "Where should a personal subagent live so it is available in every project on a developer's machine?",
+      "options": [
+        {
+          "key": "A",
+          "text": ".claude/agents/ in each repo"
+        },
+        {
+          "key": "B",
+          "text": "~/.claude/agents/"
+        },
+        {
+          "key": "C",
+          "text": ".mcp.json"
+        },
+        {
+          "key": "D",
+          "text": "~/.claude/commands/"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "User-level subagents live in ~/.claude/agents/ and apply across projects; project subagents live in .claude/agents/ and are shared by committing them. .mcp.json configures MCP servers and commands/ holds custom commands.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/sub-agents"
+        ],
+        "contentHash": "4daf088690e8e154"
+      }
+    },
+    {
+      "id": "developer-foundations-492",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 492,
+      "stem": "A product manager says the new classifier 'should give better answers'. Which is a defensible success criterion?",
+      "options": [
+        {
+          "key": "A",
+          "text": "F1 of at least 0.85 on 10,000 held-out posts, 5% above the current baseline"
+        },
+        {
+          "key": "B",
+          "text": "Users should report feeling noticeably happier with the answers they receive each week"
+        },
+        {
+          "key": "C",
+          "text": "The classifier should be as accurate as it can possibly be across every input it sees"
+        },
+        {
+          "key": "D",
+          "text": "Accuracy should match the public benchmark score published for the chosen model"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "Anthropic's guidance asks for criteria that are specific, measurable, achievable and relevant, judged against a baseline. The F1 target names a metric, a threshold, a test set and an improvement over today. The others are vague, unbounded, or measure work that is not yours.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/define-success"
+        ],
+        "contentHash": "1bc9de6bf0d17e33"
+      }
+    },
+    {
+      "id": "developer-foundations-493",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 493,
+      "stem": "The expected outputs of an extraction task are exact and known in advance. Which grading method fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An LLM judge scoring each output against a detailed rubric"
+        },
+        {
+          "key": "B",
+          "text": "Expert human review of every output in the evaluation set"
+        },
+        {
+          "key": "C",
+          "text": "Thumbs-up ratings collected from users after deployment"
+        },
+        {
+          "key": "D",
+          "text": "Code-based grading that compares outputs with a golden set"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "Code-based grading is the fastest and most reliable method, and a golden set of known answers is what makes it possible. LLM judges suit nuanced qualities and need calibrating first; human grading is the highest quality but slow and expensive, so avoid it where code can decide.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+        ],
+        "contentHash": "992ec93e5701b6f2"
+      }
+    },
+    {
+      "id": "developer-foundations-494",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 494,
+      "stem": "A team's evaluation has 15 cases, each graded by a domain expert, and coverage is thin. Following Anthropic's eval-design guidance, what should they do next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep refining the expert's rubric on the existing 15 cases"
+        },
+        {
+          "key": "B",
+          "text": "Add many more automatically graded cases, even at slightly lower signal"
+        },
+        {
+          "key": "C",
+          "text": "Have a second expert grade the same 15 cases as well"
+        },
+        {
+          "key": "D",
+          "text": "Pause evaluation until production traffic builds up"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "Anthropic recommends prioritising volume over quality: more cases with automated grading beat fewer high-quality hand-graded ones. A polished rubric over 15 cases still says nothing about the inputs it never sees.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+        ],
+        "contentHash": "9fb001efaf4e746a"
+      }
+    },
+    {
+      "id": "developer-foundations-495",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 495,
+      "stem": "An eval for an agent's search tool contains only cases where the agent should search. What important category of case is missing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cases with much longer inputs, so the context window is tested under load"
+        },
+        {
+          "key": "B",
+          "text": "Duplicates of the existing cases, so run-to-run variance can be measured"
+        },
+        {
+          "key": "C",
+          "text": "Cases graded by humans, so the automated scores can be cross-checked"
+        },
+        {
+          "key": "D",
+          "text": "Negative cases, where the right answer is to respond without searching"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "A set built only from cases where a behaviour should happen rewards over-triggering. Good evals include negative cases, where the behaviour should not occur, alongside real failures and edge cases.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+        ],
+        "contentHash": "272f0501b6b414e7"
+      }
+    },
+    {
+      "id": "developer-foundations-496",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 496,
+      "stem": "Which pairing of metric family and example is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Task-specific metrics, such as uptime and response time"
+        },
+        {
+          "key": "B",
+          "text": "Generic metrics, such as BLEU and perplexity"
+        },
+        {
+          "key": "C",
+          "text": "Operational metrics, such as response time and uptime"
+        },
+        {
+          "key": "D",
+          "text": "Operational metrics, such as F1 and precision"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "Anthropic groups success metrics into task-specific measures (for example F1, BLEU, perplexity), generic ones (accuracy, precision, recall) and operational ones (response time, uptime), each read against a baseline.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/define-success"
+        ],
+        "contentHash": "24e77e87f542a58e"
+      }
+    },
+    {
+      "id": "developer-foundations-497",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 497,
+      "stem": "Select the TWO practices that make an LLM-based grader more reliable.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ask for its reasoning first, then a constrained verdict such as correct or incorrect, or a score from 1 to 5"
+        },
+        {
+          "key": "B",
+          "text": "Let it choose whatever scale seems most appropriate for each individual case"
+        },
+        {
+          "key": "C",
+          "text": "Use the same prompt that produced the answer, so the grader understands the intent"
+        },
+        {
+          "key": "D",
+          "text": "Give it a clear rubric that includes explicit auto-fail conditions"
+        }
+      ],
+      "correct": [
+        "A",
+        "D"
+      ],
+      "multi": true,
+      "explanation": "Anthropic's grading advice: detailed, clear rubrics (including what fails automatically), empirical or constrained outputs, and reasoning before the verdict. A free-form scale cannot be aggregated, and reusing the generating prompt removes the independence a grader needs.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+        ],
+        "contentHash": "6761d2fb3b328d96"
+      }
+    },
+    {
+      "id": "developer-foundations-498",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 498,
+      "stem": "What does a regression suite tell you about a model or prompt change that a one-off eval comparison does not?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Whether anything that used to pass has stopped passing"
+        },
+        {
+          "key": "B",
+          "text": "Whether the new version scored higher on average overall"
+        },
+        {
+          "key": "C",
+          "text": "How long each response took to generate under load"
+        },
+        {
+          "key": "D",
+          "text": "How many tokens the new prompt consumes per request"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "An eval asks whether a change helped on a fixed set. A regression suite asks whether behaviour that worked has broken, case by case. That matters because a model or prompt change can repair one group of cases and break another behind an unchanged average.",
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "2b7590f665bdccc2"
+      }
+    },
+    {
+      "id": "developer-foundations-499",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 499,
+      "stem": "An agent stops partway through, says 'Next I will update the remaining 40 files', and ends. The team proposes moving to a larger model. What should they check first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The temperature, which may be letting the agent wander off task"
+        },
+        {
+          "key": "B",
+          "text": "The candidate model's published benchmark scores on coding tasks"
+        },
+        {
+          "key": "C",
+          "text": "The stop reason and any token or turn cap recorded in the trace"
+        },
+        {
+          "key": "D",
+          "text": "Whether the prompt tells the agent firmly enough to be thorough"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "This is under-acting, the failure most often blamed on model quality. The trace usually shows a cause such as stop_reason max_tokens, a turn ceiling, or an instruction obeyed exactly. Changing the model before reading the stop reason treats a cause nobody has located.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+        ],
+        "contentHash": "039581e683d0880a"
+      }
+    },
+    {
+      "id": "developer-foundations-500",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 500,
+      "stem": "A summariser's answers are short and skip required steps. The trace shows the system prompt says 'Answer in at most two sentences.' How should this be classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A model capability gap, fixed by a higher model tier"
+        },
+        {
+          "key": "B",
+          "text": "Under-acting from an instruction obeyed exactly; change the instruction"
+        },
+        {
+          "key": "C",
+          "text": "Hallucination, fixed by enabling citations"
+        },
+        {
+          "key": "D",
+          "text": "A refusal, fixed by rewording the request"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "Name the failure mode from the trace, then locate the layer. Here the model did what it was told; the cause is in the prompt, so a bigger model would be paying to work around your own instruction.",
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "abd310be968f2630"
+      }
+    },
+    {
+      "id": "developer-foundations-501",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 501,
+      "stem": "An agent acted on the wrong value. The model's raw response, captured before any post-processing, contained the correct value. Where is the defect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In the integration code that processed the response"
+        },
+        {
+          "key": "B",
+          "text": "In the prompt, which needs clearer and more explicit instructions"
+        },
+        {
+          "key": "C",
+          "text": "In the model choice, which needs a larger tier"
+        },
+        {
+          "key": "D",
+          "text": "In the sampling settings, which need lowering"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "Isolate the origin by reading what the model returned before anything downstream touched it. Right output followed by wrong behaviour puts the fault in the integration layer. Only wrong output from a complete, well-formed input points at prompts, examples or model choice.",
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "125836ecb8498b80"
+      }
+    },
+    {
+      "id": "developer-foundations-502",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 502,
+      "stem": "A support agent quotes a refund clause that does not exist in the supplied policy document. Which failure mode is this, and what is the first thing to check?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Refusal; check whether a safety setting blocked part of the policy from the response"
+        },
+        {
+          "key": "B",
+          "text": "Format drift; check whether the output schema allows a free-text clause field"
+        },
+        {
+          "key": "C",
+          "text": "Context loss; raise the context window limit so more of the policy fits"
+        },
+        {
+          "key": "D",
+          "text": "Hallucination; check that the full policy text reached the model"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "Inventing a clause is hallucination, but its cause can sit on either side of the call. A truncated or missing document is an integration fault, while a complete document points at the prompt (for example, no permission to say the answer is not there). Check the input the model received before changing prompts or models.",
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        ],
+        "contentHash": "b028b905d77df702"
+      }
+    },
+    {
+      "id": "developer-foundations-503",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 503,
+      "stem": "A downstream parser fails on some days because field names change or the JSON is wrapped in prose. The instructions are unambiguous. What is the fix?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise the temperature slightly so the model explores more output formats"
+        },
+        {
+          "key": "B",
+          "text": "Enforce the shape with structured outputs, then validate on receipt"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the format instruction in capital letters at the end of every turn"
+        },
+        {
+          "key": "D",
+          "text": "Retry each request until the response happens to parse successfully"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "This is format drift: the output shape was requested, not enforced. Constraining generation to a schema removes the failure class, and validation catches anything the schema cannot express. Inconsistent output, which looks the same to a parser, would instead call for removing ambiguity or sampling freedom.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+        ],
+        "contentHash": "b48a66c00d6e7e25"
+      }
+    },
+    {
+      "id": "developer-foundations-504",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Eval, Testing, and Debugging",
+      "number": 504,
+      "stem": "Claude Code's OpenTelemetry export is switched on with default settings. What do the exported events record about user prompts?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The full text of every prompt and tool input"
+        },
+        {
+          "key": "B",
+          "text": "Nothing; prompts are never part of exported events"
+        },
+        {
+          "key": "C",
+          "text": "A one-way hash of each prompt, for grouping"
+        },
+        {
+          "key": "D",
+          "text": "Metadata such as prompt length; the text only if explicitly enabled"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "Default telemetry is structural. Prompt content is redacted and only metadata such as length is recorded, unless an environment variable such as OTEL_LOG_USER_PROMPTS opts in. Plan for that when you rely on traces for debugging.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/monitoring-usage"
+        ],
+        "contentHash": "882724ea438d4124"
+      }
+    },
+    {
+      "id": "developer-foundations-505",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 505,
+      "stem": "A retrieval tool returns knowledge-base passages to Claude, and the app needs citations that point back to each passage and its source URL. What should the tool result contain?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Plain text with the passages joined together and URLs listed at the end"
+        },
+        {
+          "key": "B",
+          "text": "A single document block holding every passage with citations turned off"
+        },
+        {
+          "key": "C",
+          "text": "search_result blocks, each with a source, title and content"
+        },
+        {
+          "key": "D",
+          "text": "Image blocks rendering each passage"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "search_result content blocks bring web-search-style citations to your own retrieval: each block has a source (a URL or any stable identifier), a title and text content, and Claude's citations point back to them. Concatenated text loses the per-source boundaries a citation needs.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/search-results"
+        ],
+        "contentHash": "047d4d62a1062d12"
+      }
+    },
+    {
+      "id": "developer-foundations-506",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 506,
+      "stem": "A request enables citations on its documents, and the prompt ends 'Return only a JSON object.' No error occurs. What is the likely effect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Citations are silently reduced or missing from the response"
+        },
+        {
+          "key": "B",
+          "text": "The API ignores the JSON instruction whenever citations are on"
+        },
+        {
+          "key": "C",
+          "text": "Citations are embedded inside the JSON object automatically"
+        },
+        {
+          "key": "D",
+          "text": "The request is billed twice, once for each output format"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "Combining citations with structured outputs fails loudly with a 400. A prompt-level JSON-only instruction is the quiet version of the same conflict: the request succeeds and few or no citations come back. Ground in one call and shape in another, or ask for one field per line with its own citation and parse the lines in code.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/citations"
+        ],
+        "contentHash": "5204e9785dc89c4d"
+      }
+    },
+    {
+      "id": "developer-foundations-507",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 507,
+      "stem": "Which statement about a document block's title and context fields is accurate when citations are enabled?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both are cited exactly like the document body text"
+        },
+        {
+          "key": "B",
+          "text": "Title is cited, while context is dropped before reaching the model"
+        },
+        {
+          "key": "C",
+          "text": "Both reach the model but are never used as cited content"
+        },
+        {
+          "key": "D",
+          "text": "Neither reaches the model; they are only stored metadata"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "Only the document's source content is citable. title and context are provided to the model and are useful for metadata, but citations never point into them. Because title is length-limited, context is the place for richer metadata.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/citations"
+        ],
+        "contentHash": "f0775911027c7d7f"
+      }
+    },
+    {
+      "id": "developer-foundations-508",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 508,
+      "stem": "Citations should point at whole bullet items, or whole turns of a transcript, rather than at sentence fragments. Which document type fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A plain text document, which the API chunks automatically into individual sentences"
+        },
+        {
+          "key": "B",
+          "text": "A custom content document, where each content block you supply is a citable unit"
+        },
+        {
+          "key": "C",
+          "text": "A PDF document, which the API chunks into sentences and reports by page number"
+        },
+        {
+          "key": "D",
+          "text": "An image block of the list, which the API cites by its pixel coordinates"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "Chunking is chosen by document type, not by a parameter. Plain text and PDFs are chunked into sentences; custom content applies no further chunking, so the blocks you define become the citation boundaries.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/citations"
+        ],
+        "contentHash": "5cc7c7000ece619c"
+      }
+    },
+    {
+      "id": "developer-foundations-509",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 509,
+      "stem": "Which statement about citation locations is accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PDF: 1-indexed page numbers; plain text: 0-indexed character ranges"
+        },
+        {
+          "key": "B",
+          "text": "All types report 1-indexed character ranges"
+        },
+        {
+          "key": "C",
+          "text": "PDF: character ranges; plain text: line numbers"
+        },
+        {
+          "key": "D",
+          "text": "Only custom content documents report a location"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "PDF citations carry page_location (1-indexed pages), plain text carries char_location (0-indexed characters) and custom content carries content_block_location. Document indices are 0-indexed across all documents in the request.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/citations"
+        ],
+        "contentHash": "f05b1b8e9d1a9060"
+      }
+    },
+    {
+      "id": "developer-foundations-510",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 510,
+      "stem": "A team wants Claude to cite figures shown in a chart image embedded in a PDF. What should they expect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Image content is cited with bounding-box coordinates when vision is enabled"
+        },
+        {
+          "key": "B",
+          "text": "Charts are cited automatically once the PDF is uploaded through the Files API"
+        },
+        {
+          "key": "C",
+          "text": "Images are cited by page number in the same way as the surrounding text"
+        },
+        {
+          "key": "D",
+          "text": "Citations cover text only, so content shown only in images cannot be cited"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "Claude can reason over images in a PDF, but citations apply to text. If a value must be traceable, it has to exist as text in the source, for example as an extracted table supplied alongside the PDF.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/citations"
+        ],
+        "contentHash": "b523a009519dd99f"
+      }
+    },
+    {
+      "id": "developer-foundations-511",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 511,
+      "stem": "A knowledge-base assistant must answer only from the supplied articles, which may not contain the answer. Select the TWO things it needs.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Temperature set to 0, which stops the model from inventing unsupported facts"
+        },
+        {
+          "key": "B",
+          "text": "Explicit permission in the prompt to say that the documents do not contain the answer"
+        },
+        {
+          "key": "C",
+          "text": "Citations enabled, so each claim can be traced to a supporting passage"
+        },
+        {
+          "key": "D",
+          "text": "A larger model tier, which knows more answers when the articles fall short"
+        }
+      ],
+      "correct": [
+        "B",
+        "C"
+      ],
+      "multi": true,
+      "explanation": "A grounded answer is restricted to the sources, traceable to a passage, and allowed to decline. Without a sanctioned way to say 'not in the documents', a model will answer anyway. Temperature 0 does not stop invention, and a bigger model answers from general knowledge, which is what the requirement excludes.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        ],
+        "contentHash": "612ffbd95325e3a5"
+      }
+    },
+    {
+      "id": "developer-foundations-512",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 512,
+      "stem": "A search tool finds no matching articles for a query. What should it return to Claude?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An HTTP 500 raised so the whole request stops"
+        },
+        {
+          "key": "B",
+          "text": "A tool result with a text block saying nothing was found"
+        },
+        {
+          "key": "C",
+          "text": "An empty array with no explanation"
+        },
+        {
+          "key": "D",
+          "text": "Placeholder results the model can still cite"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "An empty search is a result to report, not an exception to raise. A short text block tells Claude nothing matched, and combined with permission in the prompt to decline, lets it say so. Placeholders turn a stoppable gap into a confident wrong answer.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/search-results"
+        ],
+        "contentHash": "456457df3170e20e"
+      }
+    },
+    {
+      "id": "developer-foundations-513",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 513,
+      "stem": "A contract of about 80,000 tokens is supplied, and answers must not invent terms. What does Anthropic's hallucination-reduction guidance recommend for documents this long?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Summarise the contract in a separate call first, then answer from that summary"
+        },
+        {
+          "key": "B",
+          "text": "Raise max_tokens so the model has room to reason"
+        },
+        {
+          "key": "C",
+          "text": "Split it into parallel requests and average the answers"
+        },
+        {
+          "key": "D",
+          "text": "Extract word-for-word quotes first, then answer only from those quotes"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "For long documents (over roughly 20,000 tokens), grounding responses in extracted quotes keeps the model anchored to the text. A summary discards detail you may need, max_tokens limits output rather than accuracy, and averaging answers invents positions nobody stated.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        ],
+        "contentHash": "b2c43c484935fe48"
+      }
+    },
+    {
+      "id": "developer-foundations-514",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 514,
+      "stem": "A 60-page product manual rarely changes and is sent in full with every support question. Costs are rising. What is the most proportionate fix?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Build an embeddings index with a third-party vendor and retrieve chunks per query"
+        },
+        {
+          "key": "B",
+          "text": "Replace the manual with a one-page summary that the model can read more cheaply"
+        },
+        {
+          "key": "C",
+          "text": "Put a prompt-cache breakpoint after the manual"
+        },
+        {
+          "key": "D",
+          "text": "Move the support feature to a smaller model so each request costs less overall"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "A stable corpus resent on every request is a caching problem: one breakpoint makes repeat reads a fraction of the input price. Retrieval adds an index, an embeddings provider (Anthropic offers none of its own) and index lag. That trade is worth making only when the corpus will not fit or changes too often to cache.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+        ],
+        "contentHash": "9b0da9dd105e89f8"
+      }
+    },
+    {
+      "id": "developer-foundations-515",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Applications and Integration",
+      "number": 515,
+      "stem": "A team worries that enabling citations will inflate output costs because cited passages come back in the response. What is accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "cited_text counts toward neither output tokens nor later input tokens"
+        },
+        {
+          "key": "B",
+          "text": "cited_text is billed as output tokens at twice the normal output rate"
+        },
+        {
+          "key": "C",
+          "text": "Citations cannot be used together with prompt caching on the same documents"
+        },
+        {
+          "key": "D",
+          "text": "Citations double the input token count of every document they are enabled on"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "Citations raise input tokens slightly (the system prompt and document chunking), but the cited_text returned in a response is not counted as output tokens, nor as input tokens when it is passed back in later turns. Citations also work with prompt caching, token counting and batch processing.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/citations"
+        ],
+        "contentHash": "2010d60148661daa"
+      }
+    },
+    {
+      "id": "developer-foundations-516",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Applications and Integration",
+      "number": 516,
+      "stem": "A large document set with citations enabled is queried repeatedly. How should prompt caching be applied?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It cannot be applied, because citations and prompt caching are mutually exclusive"
+        },
+        {
+          "key": "B",
+          "text": "Put cache_control on the citation blocks that are returned in earlier responses"
+        },
+        {
+          "key": "C",
+          "text": "Put cache_control on the document blocks; citation blocks are not cached"
+        },
+        {
+          "key": "D",
+          "text": "Switch to the 1-hour cache TTL, which is the only TTL that supports citations"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "Citations compose with prompt caching. The source documents can be cached by placing cache_control on the document content blocks; the citation blocks generated in responses cannot be cached themselves.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/citations",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+        ],
+        "contentHash": "cff840599d2d47be"
+      }
+    },
+    {
+      "id": "developer-foundations-517",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Applications and Integration",
+      "number": 517,
+      "stem": "A batch of 5,000 requests has finished. How should the application match each result to the request that produced it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "By line position in the results file"
+        },
+        {
+          "key": "B",
+          "text": "By custom_id, since results may come back in any order"
+        },
+        {
+          "key": "C",
+          "text": "By the timestamp recorded on each result"
+        },
+        {
+          "key": "D",
+          "text": "By the message id of each result"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "Each batch request carries a custom_id that is echoed in its result. Results can come back in any order, so joining on position can attach a result to the wrong record without raising an error.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+        ],
+        "contentHash": "6ee769396555cd16"
+      }
+    },
+    {
+      "id": "developer-foundations-518",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Applications and Integration",
+      "number": 518,
+      "stem": "A request containing 30 images, each 4000 x 3000 pixels, is rejected, although each image alone would be accepted. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Above 20 images per request, a stricter per-image size limit applies"
+        },
+        {
+          "key": "B",
+          "text": "A request may contain at most 20 images"
+        },
+        {
+          "key": "C",
+          "text": "Images supplied in one request must all be PNG files when there are more than 20"
+        },
+        {
+          "key": "D",
+          "text": "Images above 20 per request must be passed by URL rather than as base64 data"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "Images up to 8000 x 8000 px are accepted, but when a request contains more than 20 images a stricter per-image dimension limit applies to every image in it, and the error message states the current limit in pixels. Resizing so neither side exceeds 3,000 px (which also saves tokens) or splitting the request into batches of 20 or fewer fixes it. The API itself accepts far more than 20 images per request.",
+      "confidence": {
+        "rag": "amber",
+        "level": "medium",
+        "basis": "docs",
+        "timeSensitive": true,
+        "reviewed": "2026-12-04",
+        "reworded": true,
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/vision"
+        ],
+        "contentHash": "a12d943deddd9d13"
+      }
+    },
+    {
+      "id": "developer-foundations-519",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Applications and Integration",
+      "number": 519,
+      "stem": "A user message answers two parallel tool calls and also needs to give Claude a short text note. How should the content array be ordered?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The text block first, followed by both tool_result blocks"
+        },
+        {
+          "key": "B",
+          "text": "Each tool_result in its own separate user message"
+        },
+        {
+          "key": "C",
+          "text": "The results placed inside the assistant's own turn"
+        },
+        {
+          "key": "D",
+          "text": "Both tool_result blocks first, then the text block"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "In a user message that carries tool results, every tool_result block must come first, one per tool_use_id, with any text after them. Putting text first returns an error, and splitting results across messages teaches the model to stop making parallel calls.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+        ],
+        "contentHash": "323501a8c34da51d"
+      }
+    },
+    {
+      "id": "developer-foundations-520",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Model Selection and Optimization",
+      "number": 520,
+      "stem": "Select the TWO HTTP status codes that the official Anthropic SDKs retry automatically by default.",
+      "options": [
+        {
+          "key": "A",
+          "text": "400 Invalid Request"
+        },
+        {
+          "key": "B",
+          "text": "401 Authentication Error"
+        },
+        {
+          "key": "C",
+          "text": "409 Conflict"
+        },
+        {
+          "key": "D",
+          "text": "408 Request Timeout"
+        }
+      ],
+      "correct": [
+        "C",
+        "D"
+      ],
+      "multi": true,
+      "explanation": "The SDKs retry connection errors, 408, 409, 429 and 5xx responses by default (two retries with exponential backoff, configurable through max_retries). 400 and 401 fail identically on every attempt, so retrying them only adds delay.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/api/sdks/python"
+        ],
+        "contentHash": "8c58214dce95bfe1"
+      }
+    },
+    {
+      "id": "developer-foundations-521",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Model Selection and Optimization",
+      "number": 521,
+      "stem": "A long agent conversation places a single cache breakpoint on the newest message. Each turn appends about 30 content blocks of sequential (non-parallel) tool calls and results, and cache reads have dropped to zero. What is the likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The default 5-minute TTL is too short for agent work, so switching to the 1-hour TTL will restore the reads"
+        },
+        {
+          "key": "B",
+          "text": "Lookback checks only 20 positions, so add a breakpoint nearer the stable prefix"
+        },
+        {
+          "key": "C",
+          "text": "Tool results are never cacheable, so the conversation should be moved into the system prompt to cache it"
+        },
+        {
+          "key": "D",
+          "text": "Breakpoints on user messages are ignored, so the breakpoint should be moved onto an assistant message"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "A cache hit needs a previous write within the lookback window, which checks at most 20 positions for each breakpoint. On the Claude API a run of consecutive tool_use blocks, or of consecutive tool_result blocks, counts as one position, so parallel calls barely move the window, but sequential calls each add positions. When a turn pushes the breakpoint 20 or more positions past the last write, that entry is never found. A second breakpoint placed from the start on a slower-changing part of the prefix fixes it; a longer TTL does not.",
+      "confidence": {
+        "rag": "amber",
+        "level": "medium",
+        "basis": "docs",
+        "timeSensitive": true,
+        "reviewed": "2026-12-04",
+        "reworded": true,
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+        ],
+        "contentHash": "ccd5d302e2313a24"
+      }
+    },
+    {
+      "id": "developer-foundations-522",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Agents and Workflows",
+      "number": 522,
+      "stem": "An Agent SDK application ignores the project's CLAUDE.md and the hooks in .claude/settings.json, although Claude Code honours both in the same repository. What is the likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The SDK only reads configuration files that are stored in the user's home directory"
+        },
+        {
+          "key": "B",
+          "text": "CLAUDE.md is a Claude Code feature that no SDK-based application can ever load"
+        },
+        {
+          "key": "C",
+          "text": "Hooks only take effect in the SDK when the permission mode is bypassPermissions"
+        },
+        {
+          "key": "D",
+          "text": "The app's settingSources option leaves out the project source"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "When settingSources is omitted, the Agent SDK loads user, project and local settings just as the Claude Code CLI does, including the project CLAUDE.md and the hooks in .claude/settings.json. Passing an empty list, or a list without the project source, skips them. Project settings also load from the configured working directory, so a wrong cwd has a similar effect. CLAUDE.md loading is controlled by setting sources, not by the system prompt. Separately, the SDK still uses a minimal system prompt unless the claude_code preset is selected.",
+      "confidence": {
+        "rag": "amber",
+        "level": "medium",
+        "basis": "docs",
+        "timeSensitive": true,
+        "reviewed": "2026-12-04",
+        "reworded": true,
+        "sources": [
+          "https://code.claude.com/docs/en/agent-sdk/claude-code-features",
+          "https://code.claude.com/docs/en/agent-sdk/hooks",
+          "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts"
+        ],
+        "contentHash": "1f50c4b7545783e4"
+      }
+    },
+    {
+      "id": "developer-foundations-523",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Agents and Workflows",
+      "number": 523,
+      "stem": "Two PreToolUse hooks in an Agent SDK application match the same tool call. One returns allow and the other returns deny. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is allowed; the first registered hook wins"
+        },
+        {
+          "key": "B",
+          "text": "The user is prompted to settle the conflict"
+        },
+        {
+          "key": "C",
+          "text": "The call is denied, because the most restrictive decision wins"
+        },
+        {
+          "key": "D",
+          "text": "It varies with the order the hooks run in"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "When several hooks apply, deny takes precedence over ask, which takes precedence over allow. Matching callbacks may run in parallel in no fixed order, so the precedence rule, not ordering, decides the result.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/agent-sdk/hooks"
+        ],
+        "contentHash": "8f29ac1c7be1a4c4"
+      }
+    },
+    {
+      "id": "developer-foundations-524",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Agents and Workflows",
+      "number": 524,
+      "stem": "An Agent SDK PreToolUse hook uses the matcher 'Bash'. The team wants to block only commands that delete files recursively. Where does that filtering belong?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inside the hook callback, by inspecting the command in the tool input"
+        },
+        {
+          "key": "B",
+          "text": "In the matcher, as a pattern written against the shell command text"
+        },
+        {
+          "key": "C",
+          "text": "In the system prompt, as a rule telling the agent to avoid such commands"
+        },
+        {
+          "key": "D",
+          "text": "In a PostToolUse hook, which can inspect and reverse the finished command"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "Matchers filter by tool name, not by arguments. To act on what a call would do, the callback reads tool_input and returns a deny decision. A prompt rule only makes the attempt rarer, and PostToolUse runs after the command has already executed.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/agent-sdk/hooks",
+          "https://code.claude.com/docs/en/agent-sdk/claude-code-features"
+        ],
+        "contentHash": "0c8bdcc7484f9a0d"
+      }
+    },
+    {
+      "id": "developer-foundations-525",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Agents and Workflows",
+      "number": 525,
+      "stem": "In a claims-processing flow, about 90% of claims follow a fixed, known sequence of steps, and about 10% need open-ended investigation whose steps depend on what is found. What architecture fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "One autonomous agent for every claim"
+        },
+        {
+          "key": "B",
+          "text": "A fixed workflow for every claim, with the unusual claims retried until they fit"
+        },
+        {
+          "key": "C",
+          "text": "Code the routine path; invoke an agent only where the flow forks"
+        },
+        {
+          "key": "D",
+          "text": "Two parallel agents per claim whose answers are reconciled against each other"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "The pattern choice belongs to each path, not the whole system. Steps that can be written down in advance belong in code; model-driven planning earns its cost only where the next step depends on what an earlier one found. One choice for the whole product pays for planning on the settled majority, or leaves no branch for the exception.",
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "c47796046620dd97"
+      }
+    },
+    {
+      "id": "developer-foundations-526",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Agents and Workflows",
+      "number": 526,
+      "stem": "A multi-agent research report is coherent, but one region that should have been covered is thin. What is the best response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Re-run the same assignment with more iterations"
+        },
+        {
+          "key": "B",
+          "text": "Check coverage against what should exist, then target the gap"
+        },
+        {
+          "key": "C",
+          "text": "Remove the thin section so the report reads well"
+        },
+        {
+          "key": "D",
+          "text": "Give every worker a larger context window"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "A coverage gap is structural. Repeating the same assignment, or adding iterations, re-samples the same blind spot. The coordinator should compare results against what was expected and send focused work at the gap.",
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "1d055eebe5eae1be"
+      }
+    },
+    {
+      "id": "developer-foundations-527",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Agents and Workflows",
+      "number": 527,
+      "stem": "A downstream stage sometimes starts before the upstream stage has finished, because it looks for the phrase 'done' in the upstream agent's output. What fixes this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Have the upstream stage set an explicit status and manifest to wait on"
+        },
+        {
+          "key": "B",
+          "text": "Have the downstream stage search for a wider range of completion phrases in the output text"
+        },
+        {
+          "key": "C",
+          "text": "Add a fixed delay before the downstream stage, sized to the slowest upstream run observed"
+        },
+        {
+          "key": "D",
+          "text": "Let the downstream stage start early and remove any output that later proves incomplete"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "Sequencing should rest on a status set by the producing stage, not on words found in its prose. A fixed delay guesses, and generating first then pruning leaves the result shaped by claims that never held.",
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "9a0253ff8846c090"
+      }
+    },
+    {
+      "id": "developer-foundations-528",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Tools and MCPs",
+      "number": 528,
+      "stem": "A team worries that a third-party MCP server connected to their Claude application can read the whole conversation. What is accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every MCP server receives the full conversation history with each request it handles"
+        },
+        {
+          "key": "B",
+          "text": "MCP servers can read each other's data whenever they are connected to the same host"
+        },
+        {
+          "key": "C",
+          "text": "MCP servers can read the conversation only when they use the stdio transport"
+        },
+        {
+          "key": "D",
+          "text": "The host keeps one client per server; each sees only its own requests"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "In MCP's architecture the host creates a separate client for each server and enforces the boundaries between them, so a server sees the requests sent to it, not the conversation or other servers. That does not make the server trustworthy: what you send it, and what its outputs inject, still need care.",
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "47d7dbde54e82069"
+      }
+    },
+    {
+      "id": "developer-foundations-529",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Tools and MCPs",
+      "number": 529,
+      "stem": "A tool has nested, format-sensitive inputs, and Claude keeps filling them in subtly wrong ways even though the schema is valid. Besides a clearer description, what can show Claude correct usage directly in the tool definition?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A system prompt restating the schema in prose"
+        },
+        {
+          "key": "B",
+          "text": "input_examples, a list of schema-valid example inputs"
+        },
+        {
+          "key": "C",
+          "text": "A lower temperature, for more literal output"
+        },
+        {
+          "key": "D",
+          "text": "Fewer required fields, so partial calls pass"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi": false,
+      "explanation": "Tool definitions can carry input_examples, concrete schema-valid inputs that show conventions a schema cannot express, such as formats and how optional fields combine. Temperature does not repair a missing convention, and relaxing required fields hides the problem.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+        ],
+        "contentHash": "430e7d216fad761b"
+      }
+    },
+    {
+      "id": "developer-foundations-530",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Security and Safety",
+      "number": 530,
+      "stem": "A healthcare app wants a structured-output schema whose enum lists the current patients' names, so responses can only name a valid patient. What is the concern?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Enums are limited to ten values, so a full patient list will fail schema validation"
+        },
+        {
+          "key": "B",
+          "text": "Structured outputs cannot be used at all when a request contains any medical content"
+        },
+        {
+          "key": "C",
+          "text": "Enums are case-sensitive, so patient names would need to be stored in upper case"
+        },
+        {
+          "key": "D",
+          "text": "Schemas are cached separately without the same protections, so keep PHI out"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi": false,
+      "explanation": "Protected health information belongs in message content, files and their metadata, where the platform's protections apply. Output schemas are compiled into grammars that are cached separately without the same protections, so keep identifiers out of property names, enums, consts and patterns, and validate patient references in code instead.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+        ],
+        "contentHash": "7303672d9c2eef6d"
+      }
+    },
+    {
+      "id": "developer-foundations-531",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Security and Safety",
+      "number": 531,
+      "stem": "An automation only needs to read usage reports, and a developer proposes issuing it a Console Admin API key. What should the reviewer weigh?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Admin API keys are read-only by design, so they are always the lowest-risk option"
+        },
+        {
+          "key": "B",
+          "text": "Admin API keys expire after one hour, so automations need to refresh them often"
+        },
+        {
+          "key": "C",
+          "text": "Admin keys hold broad organisation-wide access that cannot be narrowed"
+        },
+        {
+          "key": "D",
+          "text": "Admin API keys work only from the Console, so automations cannot use them at all"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi": false,
+      "explanation": "Admin API keys manage the organisation (members, workspaces, API keys) and cannot be narrowed to one task, so the reach of the key is decided the moment it is issued. Approve it as a full grant, keep it in a managed store, and prefer a narrower route where one exists.",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/manage-claude/admin-api-keys",
+          "https://platform.claude.com/docs/en/build-with-claude/administration-api"
+        ],
+        "contentHash": "d6d138196a70f3ed"
+      }
+    },
+    {
+      "id": "developer-foundations-532",
+      "sourceFile": "ccdvf_practice_questions.json",
+      "examSet": "Prompt and Context Engineering",
+      "number": 532,
+      "stem": "An agent uses tool-result clearing to drop old tool outputs, but the results of its memory tool must never be cleared. Which setting handles this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "exclude_tools"
+        },
+        {
+          "key": "B",
+          "text": "keep"
+        },
+        {
+          "key": "C",
+          "text": "clear_at_least"
+        },
+        {
+          "key": "D",
+          "text": "trigger"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi": false,
+      "explanation": "The tool-result clearing strategy takes trigger (when clearing starts), keep (how many recent tool uses to keep), clear_at_least (the minimum tokens to clear each time, so that clearing is worth breaking the cache) and exclude_tools (tools whose results are never cleared).",
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+        ],
+        "contentHash": "f6008ead59f5024b"
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "exam": "Claude Certified Developer - Foundations (CCDV-F)",
-  "note": "Original practice questions written to mirror the publicly described CCDV-F exam domains. Not official Anthropic exam content and not guaranteed to be exhaustive; verify against Anthropic's official CCDV-F exam guide before relying on it. REBUILD (2026-08-07): duplicates removed, domain balance corrected, answer keys relabelled across all four letters. COVERAGE PASS (2026-10-05): every blueprint skill now has questions. Added topics for requirements elicitation, system lifecycle, software-engineering foundations (REST, idempotency, concurrency, review/CI), instruction channels and sessions, configuration management and version pinning, LLM fundamentals, effort/adaptive thinking/fast mode, model migration, context-window management, output verification, prompt iteration, tool schema design, large tool sets, MCP scopes and server security, Skills and plugins, hooks as enforcement, secrets and identity, data privacy/residency, Claude Code permission modes, workflow patterns, agent build options, agent handoffs, and tracing. Corrected questions made stale by current API behaviour (assistant prefill and budget_tokens now return 400 on current models, forced tool_choice is rejected on the newest models, structured outputs and Streamable HTTP replace older patterns) and rewrote templated items. Error handling and API-anatomy topics moved to Model Selection and Optimization to match the blueprint's Technical Fundamentals skill. New items have source_id >= 20000. AUDIT (2026-10-05): every question was answered blind by independent reviewers who verified facts against Anthropic's documentation (platform.claude.com, code.claude.com, anthropic.com); 467/467 matched the answer key. The 94 items carrying reviewer notes were re-adjudicated against the docs, and 34 were reworded to remove overstated, outdated or ambiguous wording (no answer key changed).",
+  "note": "Original practice questions written to mirror the publicly described CCDV-F exam domains. Not official Anthropic exam content and not guaranteed to be exhaustive; verify against Anthropic's official CCDV-F exam guide before relying on it. REBUILD (2026-08-07): duplicates removed, domain balance corrected, answer keys relabelled across all four letters. COVERAGE PASS (2026-10-05): every blueprint skill now has questions. Added topics for requirements elicitation, system lifecycle, software-engineering foundations (REST, idempotency, concurrency, review/CI), instruction channels and sessions, configuration management and version pinning, LLM fundamentals, effort/adaptive thinking/fast mode, model migration, context-window management, output verification, prompt iteration, tool schema design, large tool sets, MCP scopes and server security, Skills and plugins, hooks as enforcement, secrets and identity, data privacy/residency, Claude Code permission modes, workflow patterns, agent build options, agent handoffs, and tracing. Corrected questions made stale by current API behaviour (assistant prefill and budget_tokens now return 400 on current models, forced tool_choice is rejected on the newest models, structured outputs and Streamable HTTP replace older patterns) and rewrote templated items. Error handling and API-anatomy topics moved to Model Selection and Optimization to match the blueprint's Technical Fundamentals skill. New items have source_id >= 20000. AUDIT (2026-10-05): every question was answered blind by independent reviewers who verified facts against Anthropic's documentation (platform.claude.com, code.claude.com, anthropic.com); 467/467 matched the answer key. The 94 items carrying reviewer notes were re-adjudicated against the docs, and 34 were reworded to remove overstated, outdated or ambiguous wording (no answer key changed). GAP PASS (2026-12-04): cross-referenced against the community study guide vkorost/claude-certified-developer-guide (which tracks the exam guide effective 7 December 2026) and added 65 questions (ids 468-532) weighted toward Claude Code and Eval, Testing, and Debugging, plus that guide's new skills: Claude Code customization (Skill invocation frontmatter, plugins and marketplaces, hook events and exit codes), grounding and source citation (search_result blocks, decline paths, citation chunking), failure-mode diagnosis, and agent pattern diagnosis. All 65 were answered blind and matched the key (54 green, 11 amber); three were reworded to current docs (many-image size limit, cache lookback counted in positions, Agent SDK settingSources default). domain_weights still reflect the previous blueprint.",
   "domain_weights": {
     "Applications and Integration": "33.1%",
     "Model Selection and Optimization": "16.8%",
@@ -12,16 +12,16 @@
     "Eval, Testing, and Debugging": "2.6%"
   },
   "actual_domain_distribution": {
-    "Applications and Integration": 0.2827,
-    "Model Selection and Optimization": 0.1842,
-    "Agents and Workflows": 0.1199,
-    "Prompt and Context Engineering": 0.1071,
-    "Tools and MCPs": 0.1242,
-    "Security and Safety": 0.0942,
-    "Claude Code": 0.0514,
-    "Eval, Testing, and Debugging": 0.0364
+    "Applications and Integration": 0.2575,
+    "Model Selection and Optimization": 0.1654,
+    "Agents and Workflows": 0.1165,
+    "Prompt and Context Engineering": 0.1147,
+    "Tools and MCPs": 0.1128,
+    "Security and Safety": 0.0865,
+    "Claude Code": 0.0902,
+    "Eval, Testing, and Debugging": 0.0564
   },
-  "total_questions": 467,
+  "total_questions": 532,
   "tagging_legend": {
     "complexity": {
       "Foundational": "Direct recall/definitional question about a single concept",
@@ -12145,6 +12145,1722 @@
         "timeSensitive": false,
         "reviewed": "2026-10-05",
         "contentHash": "308e1d30939390d1"
+      }
+    },
+    {
+      "id": 468,
+      "domain": "Claude Code",
+      "topic": "Skills",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A team has a deploy Skill. Developers should be able to run it by typing /deploy, but Claude must never decide on its own to run it. Which frontmatter setting fits?",
+      "options": {
+        "A": "user-invocable: false",
+        "B": "disable-model-invocation: true",
+        "C": "context: fork",
+        "D": "allowed-tools listing only the deploy script"
+      },
+      "correct": ["B"],
+      "explanation": "disable-model-invocation: true stops Claude from invoking the Skill by itself (its description is not loaded for automatic matching) while a user can still run it with /deploy. user-invocable: false is the reverse: it hides the Skill from the / menu but leaves it available to Claude. context: fork changes where the Skill runs, and allowed-tools pre-approves tools; neither controls who may invoke it.",
+      "source_id": 20468,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/skills"],
+        "contentHash": "c18a2b8a6d17e913"
+      }
+    },
+    {
+      "id": 469,
+      "domain": "Claude Code",
+      "topic": "Skills",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A Skill holds background knowledge about a legacy billing system. Running it as a command would mean nothing to a user, but Claude should load it whenever billing code comes up. Which frontmatter setting fits?",
+      "options": {
+        "A": "disable-model-invocation: true",
+        "B": "context: fork",
+        "C": "argument-hint: billing",
+        "D": "user-invocable: false"
+      },
+      "correct": ["D"],
+      "explanation": "user-invocable: false removes the Skill from the / menu while keeping its description available, so Claude can still load it when relevant. disable-model-invocation: true would do the opposite and stop Claude from ever loading it automatically. context: fork and argument-hint do not control discoverability.",
+      "source_id": 20469,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/skills"],
+        "contentHash": "3edb2c81083a93a5"
+      }
+    },
+    {
+      "id": 470,
+      "domain": "Claude Code",
+      "topic": "Skills",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A Skill's frontmatter sets allowed-tools to Bash(git log *) and Bash(git diff *). What effect does this have while the Skill is active?",
+      "options": {
+        "A": "Claude is restricted to those git commands and cannot call any other tool for the rest of the session",
+        "B": "Those git commands are blocked while the Skill is active, so the Skill cannot change repository state",
+        "C": "Those git commands skip the permission prompt; other tools keep their normal rules",
+        "D": "The Skill can be invoked only inside a git repository"
+      },
+      "correct": ["C"],
+      "explanation": "allowed-tools grants pre-approval: the listed tools can be used without asking while the Skill is active. It is not a restriction, so other tools remain available under whatever permission settings already apply. To take tools away you need deny rules (or disallowed tools), not allowed-tools.",
+      "source_id": 20470,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/skills"],
+        "contentHash": "180e7dad0593075c"
+      }
+    },
+    {
+      "id": 471,
+      "domain": "Claude Code",
+      "topic": "Skills",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A research Skill reads dozens of files, and the team does not want those reads filling the main conversation's context. Which frontmatter achieves this?",
+      "options": {
+        "A": "context: fork, so the Skill runs in a forked subagent and returns only its result",
+        "B": "user-invocable: false, so the Skill's file reads stay hidden from the main conversation",
+        "C": "disable-model-invocation: true, so the Skill loads its supporting files lazily",
+        "D": "model: set to a smaller model, so the file reads cost fewer context tokens"
+      },
+      "correct": ["A"],
+      "explanation": "context: fork runs the Skill in an isolated subagent context (the agent field can pick which subagent type), so the intermediate tool calls and file contents stay out of the main conversation and only the result comes back. The other fields change invocation or the model used, not where the work's context accumulates.",
+      "source_id": 20471,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/skills"],
+        "contentHash": "4c36c20b09a1a9fa"
+      }
+    },
+    {
+      "id": 472,
+      "domain": "Claude Code",
+      "topic": "Skills",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A SKILL.md written for Claude Code uses the frontmatter fields disable-model-invocation, context and hooks. The same file is rejected when uploaded through the Claude API's Skills endpoint. What is the most likely reason?",
+      "options": {
+        "A": "The Skills API requires the file to be YAML named skill.yaml rather than markdown named SKILL.md",
+        "B": "Skills can only reach the API when wrapped inside a Claude Code plugin with its own manifest file",
+        "C": "Those fields are Claude Code extensions outside the Agent Skills specification",
+        "D": "The API rejects descriptions longer than one sentence"
+      },
+      "correct": ["C"],
+      "explanation": "Claude Code accepts its own extension fields in Skill frontmatter, but other surfaces validate against the Agent Skills specification's smaller field set (name, description and a few optional fields such as license and allowed-tools). Claude Code-only fields must be removed for a Skill meant to run on claude.ai or the API; custom Skills do not sync between surfaces on their own.",
+      "source_id": 20472,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/skills"],
+        "contentHash": "c579f85bc8520305"
+      }
+    },
+    {
+      "id": 473,
+      "domain": "Claude Code",
+      "topic": "Claude Code Plugins & Marketplaces",
+      "complexity": "Foundational",
+      "topic_difficulty": "Easy",
+      "question": "Where does a Claude Code plugin's manifest live?",
+      "options": {
+        "A": "A plugins key inside the project's .claude/settings.json",
+        "B": ".claude-plugin/plugin.json at the plugin's root",
+        "C": "A plugin.yaml file inside ~/.claude/plugins/",
+        "D": "A claude field in the plugin's package.json"
+      },
+      "correct": ["B"],
+      "explanation": "A plugin is a directory whose manifest is .claude-plugin/plugin.json (name, version, description, author and so on); its Skills, agents, hooks and MCP server configuration sit alongside it. Settings files record which plugins are enabled, not what a plugin contains.",
+      "source_id": 20473,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/plugins"],
+        "contentHash": "5c51c8a43d01b023"
+      }
+    },
+    {
+      "id": 474,
+      "domain": "Claude Code",
+      "topic": "Claude Code Plugins & Marketplaces",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A platform team maintains several internal Claude Code plugins and wants other teams to discover and install them by name. What should they publish?",
+      "options": {
+        "A": "A marketplace catalog (.claude-plugin/marketplace.json) listing the plugins",
+        "B": "A CLAUDE.md in each repository linking to the plugins' source",
+        "C": "A settings.local.json that each developer copies by hand",
+        "D": "An MCP server that streams the plugin files at startup"
+      },
+      "correct": ["A"],
+      "explanation": "A marketplace is a catalog (.claude-plugin/marketplace.json) that users add once and then install plugins from by name, such as plugin-name@marketplace-name. It is a distribution index, not a store. Linked docs or copied local files do not install anything.",
+      "source_id": 20474,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/plugins"],
+        "contentHash": "56258baff0e1889a"
+      }
+    },
+    {
+      "id": 475,
+      "domain": "Claude Code",
+      "topic": "Claude Code Plugins & Marketplaces",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A developer is iterating on a plugin locally and wants to try it in a Claude Code session without publishing it to any marketplace. What should they use?",
+      "options": {
+        "A": "Copy the plugin folder into .claude/commands/ so it loads as commands",
+        "B": "Register the plugin folder as a server entry in the project's .mcp.json",
+        "C": "Add the plugin folder's path to the organisation's managed settings",
+        "D": "Start Claude Code with --plugin-dir pointing at the plugin's folder"
+      },
+      "correct": ["D"],
+      "explanation": "--plugin-dir loads a plugin straight from a directory for the session, which is the documented way to test a plugin during development. The commands directory holds single-file commands, .mcp.json configures MCP servers, and managed settings are an administrative policy layer, not a development loop.",
+      "source_id": 20475,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/plugins"],
+        "contentHash": "2f8dceca8d8a1080"
+      }
+    },
+    {
+      "id": 476,
+      "domain": "Claude Code",
+      "topic": "Claude Code Plugins & Marketplaces",
+      "complexity": "Analysis",
+      "topic_difficulty": "Medium",
+      "question": "Select the TWO accurate statements about Claude Code plugins.",
+      "options": {
+        "A": "A plugin can bundle Skills, subagents, hooks and MCP server configurations as one installable unit",
+        "B": "A plugin runs in a sandbox with fewer privileges than the user, so untrusted plugins are safe to install",
+        "C": "Plugin hooks and servers run with the user's own privileges, so plugins should come from trusted sources",
+        "D": "An enabled plugin's Skill names and descriptions cost no context until one of its Skills is invoked"
+      },
+      "correct": ["A", "C"],
+      "explanation": "A plugin packages Skills, agents, hooks and MCP servers so a choice made once can be distributed. It is not sandboxed: its hooks and servers execute as the user, so trust in the source matters. Enabled plugins also add their Skill and agent descriptions to context every turn, which is the cost of having them available.",
+      "source_id": 20476,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/plugins"],
+        "contentHash": "5f852b872e0e21be"
+      }
+    },
+    {
+      "id": 477,
+      "domain": "Claude Code",
+      "topic": "Claude Code Plugins & Marketplaces",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A team wants everyone who clones a repository to have the same plugin enabled for that project. Where should the plugin be enabled?",
+      "options": {
+        "A": "At user scope, in each developer's ~/.claude/settings.json file",
+        "B": "At project scope, recorded in the committed .claude/settings.json",
+        "C": "At local scope, in the repository's .claude/settings.local.json",
+        "D": "In the project's CLAUDE.md, as an instruction to install the plugin"
+      },
+      "correct": ["B"],
+      "explanation": "Scope follows audience. Project scope writes the plugin into the committed .claude/settings.json, so it travels with the repository. User scope covers only one person's projects, local scope is personal and git-ignored, and an instruction in CLAUDE.md enables nothing.",
+      "source_id": 20477,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/plugins"],
+        "contentHash": "fabe5f91e3c72728"
+      }
+    },
+    {
+      "id": 478,
+      "domain": "Claude Code",
+      "topic": "Hooks",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A PreToolUse command hook needs to block a Bash call and tell Claude why. How does the hook signal the block?",
+      "options": {
+        "A": "Exit with code 0, printing the reason to stdout",
+        "B": "Exit with code 1, which always blocks the call",
+        "C": "Edit settings.json so the tool disappears mid-call",
+        "D": "Exit with code 2, writing the reason to stderr for Claude to read"
+      },
+      "correct": ["D"],
+      "explanation": "For command hooks, exit code 2 is the blocking error: on PreToolUse the tool call is refused and stderr is shown to Claude so it can adjust. Exit code 0 means success, and other non-zero codes are non-blocking errors that let execution continue. Hooks can also return structured JSON decisions for finer control.",
+      "source_id": 20478,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/hooks"],
+        "contentHash": "c625d582d49a44c0"
+      }
+    },
+    {
+      "id": 479,
+      "domain": "Claude Code",
+      "topic": "Hooks",
+      "complexity": "Foundational",
+      "topic_difficulty": "Easy",
+      "question": "Which Claude Code hook event fits loading fresh context, such as the current branch and open tickets, at the start of every session?",
+      "options": {
+        "A": "PostToolUse",
+        "B": "UserPromptSubmit",
+        "C": "SessionStart",
+        "D": "PreCompact"
+      },
+      "correct": ["C"],
+      "explanation": "SessionStart fires when a session begins or resumes, and its output can be added to Claude's context. PostToolUse runs after a tool call, Stop when Claude finishes responding, and PreCompact before compaction.",
+      "source_id": 20479,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/hooks"],
+        "contentHash": "bab1e05541986e5b"
+      }
+    },
+    {
+      "id": 480,
+      "domain": "Claude Code",
+      "topic": "Hooks",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A team wants to check every prompt a developer submits before Claude processes it, for example to block prompts that contain an API key. Which hook event fits?",
+      "options": {
+        "A": "UserPromptSubmit",
+        "B": "PreToolUse",
+        "C": "Notification",
+        "D": "SubagentStop"
+      },
+      "correct": ["A"],
+      "explanation": "UserPromptSubmit runs when the user submits a prompt, before Claude processes it, and can block the prompt or add context. PreToolUse gates tool calls rather than prompts, Notification fires on Claude Code notifications, and SubagentStop when a subagent finishes.",
+      "source_id": 20480,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/hooks"],
+        "contentHash": "1956c3cdb8079387"
+      }
+    },
+    {
+      "id": 481,
+      "domain": "Claude Code",
+      "topic": "Hooks",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A hook should run only while a particular Skill is in use, not in every session. Where can it be declared?",
+      "options": {
+        "A": "Only in managed settings, which is the sole place hooks may be scoped",
+        "B": "In the project's CLAUDE.md, under a heading that names the Skill",
+        "C": "In the hooks field of that Skill's frontmatter",
+        "D": "In .mcp.json, attached to the server that the Skill happens to call"
+      },
+      "correct": ["C"],
+      "explanation": "Hooks can be declared in user, project or local settings, in plugins, and in Skill and subagent frontmatter. A hook in a Skill's frontmatter is scoped to that Skill's lifecycle. CLAUDE.md is context, not configuration, and .mcp.json configures servers.",
+      "source_id": 20481,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/hooks",
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "contentHash": "b104a8f7a9f70177"
+      }
+    },
+    {
+      "id": 482,
+      "domain": "Claude Code",
+      "topic": "Claude Code Interaction Modes (Interactive/Headless/Plan Mode)",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A CI job runs claude -p and must behave identically on every runner, whatever hooks, plugins, MCP servers or CLAUDE.md files happen to exist in a runner's home directory. Which flag addresses this?",
+      "options": {
+        "A": "--verbose, which logs every local file that the run loaded so they can be compared",
+        "B": "--bare, which skips discovery of local hooks, plugins, servers and memory files",
+        "C": "--continue, which resumes the last session each time",
+        "D": "--dangerously-skip-permissions, ignoring local settings"
+      },
+      "correct": ["B"],
+      "explanation": "By default a non-interactive run still discovers configuration from the working directory and the home directory, so two machines can produce different results. Bare mode skips that auto-discovery, and anything the job needs is passed explicitly. Verbose logging observes the difference without removing it, and skipping permissions changes approvals, not discovery.",
+      "source_id": 20482,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": true,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/headless"],
+        "contentHash": "b843a47905abb3e0"
+      }
+    },
+    {
+      "id": 483,
+      "domain": "Claude Code",
+      "topic": "Claude Code Interaction Modes (Interactive/Headless/Plan Mode)",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A dashboard must show Claude Code's progress live (messages, tool calls, results) while a claude -p job is running. Which output setting fits?",
+      "options": {
+        "A": "--output-format stream-json, emitting newline-delimited JSON events as they happen",
+        "B": "--output-format json, which returns a single JSON object once the run has completed",
+        "C": "--output-format text, parsed line by line as the plain-text output is printed",
+        "D": "--json-schema, which validates the run's final answer against a supplied schema"
+      },
+      "correct": ["A"],
+      "explanation": "stream-json emits each event as its own JSON line while the run proceeds, which is what a live view needs. json returns one result object at the end, text is unstructured, and --json-schema constrains the final structured output rather than streaming progress.",
+      "source_id": 20483,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/headless"],
+        "contentHash": "6c207e01672624b7"
+      }
+    },
+    {
+      "id": 484,
+      "domain": "Claude Code",
+      "topic": "Claude Code Permission Modes & Rules",
+      "complexity": "Foundational",
+      "topic_difficulty": "Medium",
+      "question": "Which Claude Code permission mode has a classifier review each action, letting routine actions proceed and stopping risky ones, without a hand-written allowlist?",
+      "options": {
+        "A": "acceptEdits",
+        "B": "dontAsk",
+        "C": "plan",
+        "D": "auto"
+      },
+      "correct": ["D"],
+      "explanation": "auto mode uses a classifier to review actions as they happen. acceptEdits auto-approves file edits, dontAsk runs only pre-approved tools and never prompts, and plan blocks edits until a plan is approved.",
+      "source_id": 20484,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": true,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/permission-modes",
+          "https://code.claude.com/docs/en/headless"
+        ],
+        "contentHash": "d7354ed06cb1847d"
+      }
+    },
+    {
+      "id": 485,
+      "domain": "Claude Code",
+      "topic": "Claude Code Permission Modes & Rules",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A developer switches Claude Code to acceptEdits for a refactor. What does this mode approve automatically?",
+      "options": {
+        "A": "Every tool call, including network commands and package installs",
+        "B": "File edits and common filesystem commands; other commands still prompt",
+        "C": "Nothing at all; it only displays each diff for the developer to accept or reject by hand",
+        "D": "Read-only tools, while every file edit still requires an explicit approval"
+      },
+      "correct": ["B"],
+      "explanation": "acceptEdits removes prompts for file edits and common filesystem operations in the working directory, so a refactor flows, while other commands such as network access still prompt. Approving everything is bypassPermissions, which belongs in isolated containers.",
+      "source_id": 20485,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/permission-modes",
+          "https://code.claude.com/docs/en/headless"
+        ],
+        "contentHash": "2945c1d6dc40a0ef"
+      }
+    },
+    {
+      "id": 486,
+      "domain": "Claude Code",
+      "topic": "CLAUDE.md Configuration",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A repository's CLAUDE.md has grown to 900 lines, much of it API conventions that only apply under src/api/. What is the recommended restructuring?",
+      "options": {
+        "A": "Pass the whole file through --append-system-prompt on every run instead",
+        "B": "Delete the file and rely on Claude to infer conventions by reading the code",
+        "C": "Convert the conventions into PreToolUse hooks that run on every file edit",
+        "D": "Move narrow guidance into .claude/rules/ files scoped with a paths glob"
+      },
+      "correct": ["D"],
+      "explanation": "CLAUDE.md is loaded every session, so it should stay concise (Anthropic suggests roughly 200 lines). Rules files in .claude/rules/ can carry a paths glob so they load only when matching files are in play. Hooks enforce absolute requirements; they are not a home for coding conventions.",
+      "source_id": 20486,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/memory"],
+        "contentHash": "3975dcf511948670"
+      }
+    },
+    {
+      "id": 487,
+      "domain": "Claude Code",
+      "topic": "CLAUDE.md Configuration",
+      "complexity": "Analysis",
+      "topic_difficulty": "Medium",
+      "question": "Select the TWO accurate statements about CLAUDE.md files.",
+      "options": {
+        "A": "A project CLAUDE.md overrides the user-level file, so the user-level instructions are hidden in that project",
+        "B": "Files from several scopes, such as user and project, are all loaded and combined rather than one replacing another",
+        "C": "The runtime enforces CLAUDE.md like a deny rule, so a prohibition written there cannot be violated",
+        "D": "Every line is loaded into context each session, so a long file costs tokens and dilutes the instructions that matter"
+      },
+      "correct": ["B", "D"],
+      "explanation": "Instruction files concatenate across scopes, broadest first, so nothing overrides anything; that is why a shared standard should be declared once at the wide scope. They are context, not enforcement, and they are loaded in full each session, which is why keeping them short matters.",
+      "source_id": 20487,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/memory"],
+        "contentHash": "08b1e40de802a494"
+      }
+    },
+    {
+      "id": 488,
+      "domain": "Claude Code",
+      "topic": "settings.json & Permissions",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A developer's ~/.claude/settings.json allows Bash(npm run test *) and the project's .claude/settings.json allows Bash(npm run lint). Which allow rules are in effect in that project?",
+      "options": {
+        "A": "Only the project rule, because project settings replace user settings",
+        "B": "Only the user rule, because user settings apply to every project",
+        "C": "Both, because permission rule lists merge across settings files",
+        "D": "Neither, because two files defining allow rules is a conflict"
+      },
+      "correct": ["C"],
+      "explanation": "Precedence decides scalar keys, but list keys such as permissions.allow merge across settings files. Deny rules still beat allow rules wherever they are set.",
+      "source_id": 20488,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/settings"],
+        "contentHash": "55d1ad300544913b"
+      }
+    },
+    {
+      "id": 489,
+      "domain": "Claude Code",
+      "topic": "settings.json & Permissions",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A permission rule works in a developer's terminal sessions but is ignored when the same repository is opened in a Claude Code cloud session. The rule lives in ~/.claude/settings.json. What fixes it?",
+      "options": {
+        "A": "Move the rule into the committed .claude/settings.json in the repository",
+        "B": "Add the rule to the project's CLAUDE.md, which cloud sessions read on every start",
+        "C": "Export the rule as an environment variable on the laptop before starting the session",
+        "D": "Re-create the rule by hand at the start of every new cloud session that opens"
+      },
+      "correct": ["A"],
+      "explanation": "A cloud session runs on a fresh machine and does not see the user settings on the developer's computer. The committed project settings file travels with the repository, so it is the configuration that reaches both the terminal and a cloud run. CLAUDE.md is guidance, not permission configuration.",
+      "source_id": 20489,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/settings"],
+        "contentHash": "149290f7ad99bbd4"
+      }
+    },
+    {
+      "id": 490,
+      "domain": "Claude Code",
+      "topic": "Claude Code Subagents",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A subagent defined in .claude/agents/reviewer.md must be able to read code but never edit it. What is the reliable way to arrange this?",
+      "options": {
+        "A": "Write 'never edit files' in the subagent's description so the parent passes it along",
+        "B": "Give the subagent a smaller model, which cannot call the file-editing tools at all",
+        "C": "List only read-only tools (Read, Grep, Glob) in its tools field",
+        "D": "Ask the parent session to run in plan mode whenever it delegates to the reviewer"
+      },
+      "correct": ["C"],
+      "explanation": "A subagent's tools field restricts which tools it can use; leaving the editing tools out makes edits impossible rather than discouraged. A description is guidance read by a model, model choice does not remove tools, and the parent's mode is a different control.",
+      "source_id": 20490,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/sub-agents"],
+        "contentHash": "6e667cc58e7b8995"
+      }
+    },
+    {
+      "id": 491,
+      "domain": "Claude Code",
+      "topic": "Claude Code Subagents",
+      "complexity": "Foundational",
+      "topic_difficulty": "Easy",
+      "question": "Where should a personal subagent live so it is available in every project on a developer's machine?",
+      "options": {
+        "A": ".claude/agents/ in each repo",
+        "B": "~/.claude/agents/",
+        "C": ".mcp.json",
+        "D": "~/.claude/commands/"
+      },
+      "correct": ["B"],
+      "explanation": "User-level subagents live in ~/.claude/agents/ and apply across projects; project subagents live in .claude/agents/ and are shared by committing them. .mcp.json configures MCP servers and commands/ holds custom commands.",
+      "source_id": 20491,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/sub-agents"],
+        "contentHash": "4daf088690e8e154"
+      }
+    },
+    {
+      "id": 492,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Eval Design & Success Criteria",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A product manager says the new classifier 'should give better answers'. Which is a defensible success criterion?",
+      "options": {
+        "A": "F1 of at least 0.85 on 10,000 held-out posts, 5% above the current baseline",
+        "B": "Users should report feeling noticeably happier with the answers they receive each week",
+        "C": "The classifier should be as accurate as it can possibly be across every input it sees",
+        "D": "Accuracy should match the public benchmark score published for the chosen model"
+      },
+      "correct": ["A"],
+      "explanation": "Anthropic's guidance asks for criteria that are specific, measurable, achievable and relevant, judged against a baseline. The F1 target names a metric, a threshold, a test set and an improvement over today. The others are vague, unbounded, or measure work that is not yours.",
+      "source_id": 20492,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/test-and-evaluate/define-success"],
+        "contentHash": "1bc9de6bf0d17e33"
+      }
+    },
+    {
+      "id": 493,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Eval Design & Success Criteria",
+      "complexity": "Application",
+      "topic_difficulty": "Easy",
+      "question": "The expected outputs of an extraction task are exact and known in advance. Which grading method fits best?",
+      "options": {
+        "A": "An LLM judge scoring each output against a detailed rubric",
+        "B": "Expert human review of every output in the evaluation set",
+        "C": "Thumbs-up ratings collected from users after deployment",
+        "D": "Code-based grading that compares outputs with a golden set"
+      },
+      "correct": ["D"],
+      "explanation": "Code-based grading is the fastest and most reliable method, and a golden set of known answers is what makes it possible. LLM judges suit nuanced qualities and need calibrating first; human grading is the highest quality but slow and expensive, so avoid it where code can decide.",
+      "source_id": 20493,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"],
+        "contentHash": "992ec93e5701b6f2"
+      }
+    },
+    {
+      "id": 494,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Eval Design & Success Criteria",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A team's evaluation has 15 cases, each graded by a domain expert, and coverage is thin. Following Anthropic's eval-design guidance, what should they do next?",
+      "options": {
+        "A": "Keep refining the expert's rubric on the existing 15 cases",
+        "B": "Add many more automatically graded cases, even at slightly lower signal",
+        "C": "Have a second expert grade the same 15 cases as well",
+        "D": "Pause evaluation until production traffic builds up"
+      },
+      "correct": ["B"],
+      "explanation": "Anthropic recommends prioritising volume over quality: more cases with automated grading beat fewer high-quality hand-graded ones. A polished rubric over 15 cases still says nothing about the inputs it never sees.",
+      "source_id": 20494,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"],
+        "contentHash": "9fb001efaf4e746a"
+      }
+    },
+    {
+      "id": 495,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Eval Design & Success Criteria",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "An eval for an agent's search tool contains only cases where the agent should search. What important category of case is missing?",
+      "options": {
+        "A": "Cases with much longer inputs, so the context window is tested under load",
+        "B": "Duplicates of the existing cases, so run-to-run variance can be measured",
+        "C": "Cases graded by humans, so the automated scores can be cross-checked",
+        "D": "Negative cases, where the right answer is to respond without searching"
+      },
+      "correct": ["D"],
+      "explanation": "A set built only from cases where a behaviour should happen rewards over-triggering. Good evals include negative cases, where the behaviour should not occur, alongside real failures and edge cases.",
+      "source_id": 20495,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"],
+        "contentHash": "272f0501b6b414e7"
+      }
+    },
+    {
+      "id": 496,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Eval Design & Success Criteria",
+      "complexity": "Foundational",
+      "topic_difficulty": "Medium",
+      "question": "Which pairing of metric family and example is correct?",
+      "options": {
+        "A": "Task-specific metrics, such as uptime and response time",
+        "B": "Generic metrics, such as BLEU and perplexity",
+        "C": "Operational metrics, such as response time and uptime",
+        "D": "Operational metrics, such as F1 and precision"
+      },
+      "correct": ["C"],
+      "explanation": "Anthropic groups success metrics into task-specific measures (for example F1, BLEU, perplexity), generic ones (accuracy, precision, recall) and operational ones (response time, uptime), each read against a baseline.",
+      "source_id": 20496,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/test-and-evaluate/define-success"],
+        "contentHash": "24e77e87f542a58e"
+      }
+    },
+    {
+      "id": 497,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Model-as-Judge Evaluation",
+      "complexity": "Analysis",
+      "topic_difficulty": "Medium",
+      "question": "Select the TWO practices that make an LLM-based grader more reliable.",
+      "options": {
+        "A": "Ask for its reasoning first, then a constrained verdict such as correct or incorrect, or a score from 1 to 5",
+        "B": "Let it choose whatever scale seems most appropriate for each individual case",
+        "C": "Use the same prompt that produced the answer, so the grader understands the intent",
+        "D": "Give it a clear rubric that includes explicit auto-fail conditions"
+      },
+      "correct": ["A", "D"],
+      "explanation": "Anthropic's grading advice: detailed, clear rubrics (including what fails automatically), empirical or constrained outputs, and reasoning before the verdict. A free-form scale cannot be aggregated, and reusing the generating prompt removes the independence a grader needs.",
+      "source_id": 20497,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"],
+        "contentHash": "6761d2fb3b328d96"
+      }
+    },
+    {
+      "id": 498,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Regression Testing & Golden Datasets",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "What does a regression suite tell you about a model or prompt change that a one-off eval comparison does not?",
+      "options": {
+        "A": "Whether anything that used to pass has stopped passing",
+        "B": "Whether the new version scored higher on average overall",
+        "C": "How long each response took to generate under load",
+        "D": "How many tokens the new prompt consumes per request"
+      },
+      "correct": ["A"],
+      "explanation": "An eval asks whether a change helped on a fixed set. A regression suite asks whether behaviour that worked has broken, case by case. That matters because a model or prompt change can repair one group of cases and break another behind an unchanged average.",
+      "source_id": 20498,
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "2b7590f665bdccc2"
+      }
+    },
+    {
+      "id": 499,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Failure-Mode Diagnosis",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "An agent stops partway through, says 'Next I will update the remaining 40 files', and ends. The team proposes moving to a larger model. What should they check first?",
+      "options": {
+        "A": "The temperature, which may be letting the agent wander off task",
+        "B": "The candidate model's published benchmark scores on coding tasks",
+        "C": "The stop reason and any token or turn cap recorded in the trace",
+        "D": "Whether the prompt tells the agent firmly enough to be thorough"
+      },
+      "correct": ["C"],
+      "explanation": "This is under-acting, the failure most often blamed on model quality. The trace usually shows a cause such as stop_reason max_tokens, a turn ceiling, or an instruction obeyed exactly. Changing the model before reading the stop reason treats a cause nobody has located.",
+      "source_id": 20499,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"],
+        "contentHash": "039581e683d0880a"
+      }
+    },
+    {
+      "id": 500,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Failure-Mode Diagnosis",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A summariser's answers are short and skip required steps. The trace shows the system prompt says 'Answer in at most two sentences.' How should this be classified?",
+      "options": {
+        "A": "A model capability gap, fixed by a higher model tier",
+        "B": "Under-acting from an instruction obeyed exactly; change the instruction",
+        "C": "Hallucination, fixed by enabling citations",
+        "D": "A refusal, fixed by rewording the request"
+      },
+      "correct": ["B"],
+      "explanation": "Name the failure mode from the trace, then locate the layer. Here the model did what it was told; the cause is in the prompt, so a bigger model would be paying to work around your own instruction.",
+      "source_id": 20500,
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "abd310be968f2630"
+      }
+    },
+    {
+      "id": 501,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Failure-Mode Diagnosis",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "An agent acted on the wrong value. The model's raw response, captured before any post-processing, contained the correct value. Where is the defect?",
+      "options": {
+        "A": "In the integration code that processed the response",
+        "B": "In the prompt, which needs clearer and more explicit instructions",
+        "C": "In the model choice, which needs a larger tier",
+        "D": "In the sampling settings, which need lowering"
+      },
+      "correct": ["A"],
+      "explanation": "Isolate the origin by reading what the model returned before anything downstream touched it. Right output followed by wrong behaviour puts the fault in the integration layer. Only wrong output from a complete, well-formed input points at prompts, examples or model choice.",
+      "source_id": 20501,
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "125836ecb8498b80"
+      }
+    },
+    {
+      "id": 502,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Failure-Mode Diagnosis",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A support agent quotes a refund clause that does not exist in the supplied policy document. Which failure mode is this, and what is the first thing to check?",
+      "options": {
+        "A": "Refusal; check whether a safety setting blocked part of the policy from the response",
+        "B": "Format drift; check whether the output schema allows a free-text clause field",
+        "C": "Context loss; raise the context window limit so more of the policy fits",
+        "D": "Hallucination; check that the full policy text reached the model"
+      },
+      "correct": ["D"],
+      "explanation": "Inventing a clause is hallucination, but its cause can sit on either side of the call. A truncated or missing document is an integration fault, while a complete document points at the prompt (for example, no permission to say the answer is not there). Check the input the model received before changing prompts or models.",
+      "source_id": 20502,
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        ],
+        "contentHash": "b028b905d77df702"
+      }
+    },
+    {
+      "id": 503,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Failure-Mode Diagnosis",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A downstream parser fails on some days because field names change or the JSON is wrapped in prose. The instructions are unambiguous. What is the fix?",
+      "options": {
+        "A": "Raise the temperature slightly so the model explores more output formats",
+        "B": "Enforce the shape with structured outputs, then validate on receipt",
+        "C": "Repeat the format instruction in capital letters at the end of every turn",
+        "D": "Retry each request until the response happens to parse successfully"
+      },
+      "correct": ["B"],
+      "explanation": "This is format drift: the output shape was requested, not enforced. Constraining generation to a schema removes the failure class, and validation catches anything the schema cannot express. Inconsistent output, which looks the same to a parser, would instead call for removing ambiguity or sampling freedom.",
+      "source_id": 20503,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/structured-outputs"],
+        "contentHash": "b48a66c00d6e7e25"
+      }
+    },
+    {
+      "id": 504,
+      "domain": "Eval, Testing, and Debugging",
+      "topic": "Tracing & Failure Isolation",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "Claude Code's OpenTelemetry export is switched on with default settings. What do the exported events record about user prompts?",
+      "options": {
+        "A": "The full text of every prompt and tool input",
+        "B": "Nothing; prompts are never part of exported events",
+        "C": "A one-way hash of each prompt, for grouping",
+        "D": "Metadata such as prompt length; the text only if explicitly enabled"
+      },
+      "correct": ["D"],
+      "explanation": "Default telemetry is structural. Prompt content is redacted and only metadata such as length is recorded, unless an environment variable such as OTEL_LOG_USER_PROMPTS opts in. Plan for that when you rely on traces for debugging.",
+      "source_id": 20504,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/monitoring-usage"],
+        "contentHash": "882724ea438d4124"
+      }
+    },
+    {
+      "id": 505,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Grounding & Source Citation",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A retrieval tool returns knowledge-base passages to Claude, and the app needs citations that point back to each passage and its source URL. What should the tool result contain?",
+      "options": {
+        "A": "Plain text with the passages joined together and URLs listed at the end",
+        "B": "A single document block holding every passage with citations turned off",
+        "C": "search_result blocks, each with a source, title and content",
+        "D": "Image blocks rendering each passage"
+      },
+      "correct": ["C"],
+      "explanation": "search_result content blocks bring web-search-style citations to your own retrieval: each block has a source (a URL or any stable identifier), a title and text content, and Claude's citations point back to them. Concatenated text loses the per-source boundaries a citation needs.",
+      "source_id": 20505,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/search-results"],
+        "contentHash": "047d4d62a1062d12"
+      }
+    },
+    {
+      "id": 506,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Grounding & Source Citation",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A request enables citations on its documents, and the prompt ends 'Return only a JSON object.' No error occurs. What is the likely effect?",
+      "options": {
+        "A": "Citations are silently reduced or missing from the response",
+        "B": "The API ignores the JSON instruction whenever citations are on",
+        "C": "Citations are embedded inside the JSON object automatically",
+        "D": "The request is billed twice, once for each output format"
+      },
+      "correct": ["A"],
+      "explanation": "Combining citations with structured outputs fails loudly with a 400. A prompt-level JSON-only instruction is the quiet version of the same conflict: the request succeeds and few or no citations come back. Ground in one call and shape in another, or ask for one field per line with its own citation and parse the lines in code.",
+      "source_id": 20506,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/citations"],
+        "contentHash": "5204e9785dc89c4d"
+      }
+    },
+    {
+      "id": 507,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Grounding & Source Citation",
+      "complexity": "Foundational",
+      "topic_difficulty": "Medium",
+      "question": "Which statement about a document block's title and context fields is accurate when citations are enabled?",
+      "options": {
+        "A": "Both are cited exactly like the document body text",
+        "B": "Title is cited, while context is dropped before reaching the model",
+        "C": "Both reach the model but are never used as cited content",
+        "D": "Neither reaches the model; they are only stored metadata"
+      },
+      "correct": ["C"],
+      "explanation": "Only the document's source content is citable. title and context are provided to the model and are useful for metadata, but citations never point into them. Because title is length-limited, context is the place for richer metadata.",
+      "source_id": 20507,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/citations"],
+        "contentHash": "f0775911027c7d7f"
+      }
+    },
+    {
+      "id": 508,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Grounding & Source Citation",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "Citations should point at whole bullet items, or whole turns of a transcript, rather than at sentence fragments. Which document type fits?",
+      "options": {
+        "A": "A plain text document, which the API chunks automatically into individual sentences",
+        "B": "A custom content document, where each content block you supply is a citable unit",
+        "C": "A PDF document, which the API chunks into sentences and reports by page number",
+        "D": "An image block of the list, which the API cites by its pixel coordinates"
+      },
+      "correct": ["B"],
+      "explanation": "Chunking is chosen by document type, not by a parameter. Plain text and PDFs are chunked into sentences; custom content applies no further chunking, so the blocks you define become the citation boundaries.",
+      "source_id": 20508,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/citations"],
+        "contentHash": "5cc7c7000ece619c"
+      }
+    },
+    {
+      "id": 509,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Grounding & Source Citation",
+      "complexity": "Foundational",
+      "topic_difficulty": "Hard",
+      "question": "Which statement about citation locations is accurate?",
+      "options": {
+        "A": "PDF: 1-indexed page numbers; plain text: 0-indexed character ranges",
+        "B": "All types report 1-indexed character ranges",
+        "C": "PDF: character ranges; plain text: line numbers",
+        "D": "Only custom content documents report a location"
+      },
+      "correct": ["A"],
+      "explanation": "PDF citations carry page_location (1-indexed pages), plain text carries char_location (0-indexed characters) and custom content carries content_block_location. Document indices are 0-indexed across all documents in the request.",
+      "source_id": 20509,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/citations"],
+        "contentHash": "f05b1b8e9d1a9060"
+      }
+    },
+    {
+      "id": 510,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Grounding & Source Citation",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A team wants Claude to cite figures shown in a chart image embedded in a PDF. What should they expect?",
+      "options": {
+        "A": "Image content is cited with bounding-box coordinates when vision is enabled",
+        "B": "Charts are cited automatically once the PDF is uploaded through the Files API",
+        "C": "Images are cited by page number in the same way as the surrounding text",
+        "D": "Citations cover text only, so content shown only in images cannot be cited"
+      },
+      "correct": ["D"],
+      "explanation": "Claude can reason over images in a PDF, but citations apply to text. If a value must be traceable, it has to exist as text in the source, for example as an extracted table supplied alongside the PDF.",
+      "source_id": 20510,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/citations"],
+        "contentHash": "b523a009519dd99f"
+      }
+    },
+    {
+      "id": 511,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Grounding & Source Citation",
+      "complexity": "Analysis",
+      "topic_difficulty": "Medium",
+      "question": "A knowledge-base assistant must answer only from the supplied articles, which may not contain the answer. Select the TWO things it needs.",
+      "options": {
+        "A": "Temperature set to 0, which stops the model from inventing unsupported facts",
+        "B": "Explicit permission in the prompt to say that the documents do not contain the answer",
+        "C": "Citations enabled, so each claim can be traced to a supporting passage",
+        "D": "A larger model tier, which knows more answers when the articles fall short"
+      },
+      "correct": ["B", "C"],
+      "explanation": "A grounded answer is restricted to the sources, traceable to a passage, and allowed to decline. Without a sanctioned way to say 'not in the documents', a model will answer anyway. Temperature 0 does not stop invention, and a bigger model answers from general knowledge, which is what the requirement excludes.",
+      "source_id": 20511,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        ],
+        "contentHash": "612ffbd95325e3a5"
+      }
+    },
+    {
+      "id": 512,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Grounding & Source Citation",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A search tool finds no matching articles for a query. What should it return to Claude?",
+      "options": {
+        "A": "An HTTP 500 raised so the whole request stops",
+        "B": "A tool result with a text block saying nothing was found",
+        "C": "An empty array with no explanation",
+        "D": "Placeholder results the model can still cite"
+      },
+      "correct": ["B"],
+      "explanation": "An empty search is a result to report, not an exception to raise. A short text block tells Claude nothing matched, and combined with permission in the prompt to decline, lets it say so. Placeholders turn a stoppable gap into a confident wrong answer.",
+      "source_id": 20512,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/search-results"],
+        "contentHash": "456457df3170e20e"
+      }
+    },
+    {
+      "id": 513,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Grounding & Source Citation",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A contract of about 80,000 tokens is supplied, and answers must not invent terms. What does Anthropic's hallucination-reduction guidance recommend for documents this long?",
+      "options": {
+        "A": "Summarise the contract in a separate call first, then answer from that summary",
+        "B": "Raise max_tokens so the model has room to reason",
+        "C": "Split it into parallel requests and average the answers",
+        "D": "Extract word-for-word quotes first, then answer only from those quotes"
+      },
+      "correct": ["D"],
+      "explanation": "For long documents (over roughly 20,000 tokens), grounding responses in extracted quotes keeps the model anchored to the text. A summary discards detail you may need, max_tokens limits output rather than accuracy, and averaging answers invents positions nobody stated.",
+      "source_id": 20513,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        ],
+        "contentHash": "b2c43c484935fe48"
+      }
+    },
+    {
+      "id": 514,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Grounding & Source Citation",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A 60-page product manual rarely changes and is sent in full with every support question. Costs are rising. What is the most proportionate fix?",
+      "options": {
+        "A": "Build an embeddings index with a third-party vendor and retrieve chunks per query",
+        "B": "Replace the manual with a one-page summary that the model can read more cheaply",
+        "C": "Put a prompt-cache breakpoint after the manual",
+        "D": "Move the support feature to a smaller model so each request costs less overall"
+      },
+      "correct": ["C"],
+      "explanation": "A stable corpus resent on every request is a caching problem: one breakpoint makes repeat reads a fraction of the input price. Retrieval adds an index, an embeddings provider (Anthropic offers none of its own) and index lag. That trade is worth making only when the corpus will not fit or changes too often to cache.",
+      "source_id": 20514,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/prompt-caching"],
+        "contentHash": "9b0da9dd105e89f8"
+      }
+    },
+    {
+      "id": 515,
+      "domain": "Applications and Integration",
+      "topic": "Citations (Document-Grounded Responses)",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A team worries that enabling citations will inflate output costs because cited passages come back in the response. What is accurate?",
+      "options": {
+        "A": "cited_text counts toward neither output tokens nor later input tokens",
+        "B": "cited_text is billed as output tokens at twice the normal output rate",
+        "C": "Citations cannot be used together with prompt caching on the same documents",
+        "D": "Citations double the input token count of every document they are enabled on"
+      },
+      "correct": ["A"],
+      "explanation": "Citations raise input tokens slightly (the system prompt and document chunking), but the cited_text returned in a response is not counted as output tokens, nor as input tokens when it is passed back in later turns. Citations also work with prompt caching, token counting and batch processing.",
+      "source_id": 20515,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/citations"],
+        "contentHash": "2010d60148661daa"
+      }
+    },
+    {
+      "id": 516,
+      "domain": "Applications and Integration",
+      "topic": "Citations (Document-Grounded Responses)",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A large document set with citations enabled is queried repeatedly. How should prompt caching be applied?",
+      "options": {
+        "A": "It cannot be applied, because citations and prompt caching are mutually exclusive",
+        "B": "Put cache_control on the citation blocks that are returned in earlier responses",
+        "C": "Put cache_control on the document blocks; citation blocks are not cached",
+        "D": "Switch to the 1-hour cache TTL, which is the only TTL that supports citations"
+      },
+      "correct": ["C"],
+      "explanation": "Citations compose with prompt caching. The source documents can be cached by placing cache_control on the document content blocks; the citation blocks generated in responses cannot be cached themselves.",
+      "source_id": 20516,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/citations",
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+        ],
+        "contentHash": "cff840599d2d47be"
+      }
+    },
+    {
+      "id": 517,
+      "domain": "Applications and Integration",
+      "topic": "Batches API",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A batch of 5,000 requests has finished. How should the application match each result to the request that produced it?",
+      "options": {
+        "A": "By line position in the results file",
+        "B": "By custom_id, since results may come back in any order",
+        "C": "By the timestamp recorded on each result",
+        "D": "By the message id of each result"
+      },
+      "correct": ["B"],
+      "explanation": "Each batch request carries a custom_id that is echoed in its result. Results can come back in any order, so joining on position can attach a result to the wrong record without raising an error.",
+      "source_id": 20517,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/batch-processing"],
+        "contentHash": "6ee769396555cd16"
+      }
+    },
+    {
+      "id": 518,
+      "domain": "Applications and Integration",
+      "topic": "Multimodal Input (Vision/PDF)",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A request containing 30 images, each 4000 x 3000 pixels, is rejected, although each image alone would be accepted. Why?",
+      "options": {
+        "A": "Above 20 images per request, a stricter per-image size limit applies",
+        "B": "A request may contain at most 20 images",
+        "C": "Images supplied in one request must all be PNG files when there are more than 20",
+        "D": "Images above 20 per request must be passed by URL rather than as base64 data"
+      },
+      "correct": ["A"],
+      "explanation": "Images up to 8000 x 8000 px are accepted, but when a request contains more than 20 images a stricter per-image dimension limit applies to every image in it, and the error message states the current limit in pixels. Resizing so neither side exceeds 3,000 px (which also saves tokens) or splitting the request into batches of 20 or fewer fixes it. The API itself accepts far more than 20 images per request.",
+      "source_id": 20518,
+      "confidence": {
+        "rag": "amber",
+        "level": "medium",
+        "basis": "docs",
+        "timeSensitive": true,
+        "reviewed": "2026-12-04",
+        "reworded": true,
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/vision"],
+        "contentHash": "a12d943deddd9d13"
+      }
+    },
+    {
+      "id": 519,
+      "domain": "Applications and Integration",
+      "topic": "Tool Use Mechanics",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A user message answers two parallel tool calls and also needs to give Claude a short text note. How should the content array be ordered?",
+      "options": {
+        "A": "The text block first, followed by both tool_result blocks",
+        "B": "Each tool_result in its own separate user message",
+        "C": "The results placed inside the assistant's own turn",
+        "D": "Both tool_result blocks first, then the text block"
+      },
+      "correct": ["D"],
+      "explanation": "In a user message that carries tool results, every tool_result block must come first, one per tool_use_id, with any text after them. Putting text first returns an error, and splitting results across messages teaches the model to stop making parallel calls.",
+      "source_id": 20519,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+        ],
+        "contentHash": "323501a8c34da51d"
+      }
+    },
+    {
+      "id": 520,
+      "domain": "Model Selection and Optimization",
+      "topic": "Error Handling & Rate Limits",
+      "complexity": "Analysis",
+      "topic_difficulty": "Hard",
+      "question": "Select the TWO HTTP status codes that the official Anthropic SDKs retry automatically by default.",
+      "options": {
+        "A": "400 Invalid Request",
+        "B": "401 Authentication Error",
+        "C": "409 Conflict",
+        "D": "408 Request Timeout"
+      },
+      "correct": ["C", "D"],
+      "explanation": "The SDKs retry connection errors, 408, 409, 429 and 5xx responses by default (two retries with exponential backoff, configurable through max_retries). 400 and 401 fail identically on every attempt, so retrying them only adds delay.",
+      "source_id": 20520,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/api/sdks/python"],
+        "contentHash": "8c58214dce95bfe1"
+      }
+    },
+    {
+      "id": 521,
+      "domain": "Model Selection and Optimization",
+      "topic": "Prompt Caching",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A long agent conversation places a single cache breakpoint on the newest message. Each turn appends about 30 content blocks of sequential (non-parallel) tool calls and results, and cache reads have dropped to zero. What is the likely cause?",
+      "options": {
+        "A": "The default 5-minute TTL is too short for agent work, so switching to the 1-hour TTL will restore the reads",
+        "B": "Lookback checks only 20 positions, so add a breakpoint nearer the stable prefix",
+        "C": "Tool results are never cacheable, so the conversation should be moved into the system prompt to cache it",
+        "D": "Breakpoints on user messages are ignored, so the breakpoint should be moved onto an assistant message"
+      },
+      "correct": ["B"],
+      "explanation": "A cache hit needs a previous write within the lookback window, which checks at most 20 positions for each breakpoint. On the Claude API a run of consecutive tool_use blocks, or of consecutive tool_result blocks, counts as one position, so parallel calls barely move the window, but sequential calls each add positions. When a turn pushes the breakpoint 20 or more positions past the last write, that entry is never found. A second breakpoint placed from the start on a slower-changing part of the prefix fixes it; a longer TTL does not.",
+      "source_id": 20521,
+      "confidence": {
+        "rag": "amber",
+        "level": "medium",
+        "basis": "docs",
+        "timeSensitive": true,
+        "reviewed": "2026-12-04",
+        "reworded": true,
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/prompt-caching"],
+        "contentHash": "ccd5d302e2313a24"
+      }
+    },
+    {
+      "id": 522,
+      "domain": "Agents and Workflows",
+      "topic": "Claude Agent SDK",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "An Agent SDK application ignores the project's CLAUDE.md and the hooks in .claude/settings.json, although Claude Code honours both in the same repository. What is the likely cause?",
+      "options": {
+        "A": "The SDK only reads configuration files that are stored in the user's home directory",
+        "B": "CLAUDE.md is a Claude Code feature that no SDK-based application can ever load",
+        "C": "Hooks only take effect in the SDK when the permission mode is bypassPermissions",
+        "D": "The app's settingSources option leaves out the project source"
+      },
+      "correct": ["D"],
+      "explanation": "When settingSources is omitted, the Agent SDK loads user, project and local settings just as the Claude Code CLI does, including the project CLAUDE.md and the hooks in .claude/settings.json. Passing an empty list, or a list without the project source, skips them. Project settings also load from the configured working directory, so a wrong cwd has a similar effect. CLAUDE.md loading is controlled by setting sources, not by the system prompt. Separately, the SDK still uses a minimal system prompt unless the claude_code preset is selected.",
+      "source_id": 20522,
+      "confidence": {
+        "rag": "amber",
+        "level": "medium",
+        "basis": "docs",
+        "timeSensitive": true,
+        "reviewed": "2026-12-04",
+        "reworded": true,
+        "sources": [
+          "https://code.claude.com/docs/en/agent-sdk/claude-code-features",
+          "https://code.claude.com/docs/en/agent-sdk/hooks",
+          "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts"
+        ],
+        "contentHash": "1f50c4b7545783e4"
+      }
+    },
+    {
+      "id": 523,
+      "domain": "Agents and Workflows",
+      "topic": "Agent Safety & Guardrails",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "Two PreToolUse hooks in an Agent SDK application match the same tool call. One returns allow and the other returns deny. What happens?",
+      "options": {
+        "A": "It is allowed; the first registered hook wins",
+        "B": "The user is prompted to settle the conflict",
+        "C": "The call is denied, because the most restrictive decision wins",
+        "D": "It varies with the order the hooks run in"
+      },
+      "correct": ["C"],
+      "explanation": "When several hooks apply, deny takes precedence over ask, which takes precedence over allow. Matching callbacks may run in parallel in no fixed order, so the precedence rule, not ordering, decides the result.",
+      "source_id": 20523,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://code.claude.com/docs/en/agent-sdk/hooks"],
+        "contentHash": "8f29ac1c7be1a4c4"
+      }
+    },
+    {
+      "id": 524,
+      "domain": "Agents and Workflows",
+      "topic": "Agent Safety & Guardrails",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "An Agent SDK PreToolUse hook uses the matcher 'Bash'. The team wants to block only commands that delete files recursively. Where does that filtering belong?",
+      "options": {
+        "A": "Inside the hook callback, by inspecting the command in the tool input",
+        "B": "In the matcher, as a pattern written against the shell command text",
+        "C": "In the system prompt, as a rule telling the agent to avoid such commands",
+        "D": "In a PostToolUse hook, which can inspect and reverse the finished command"
+      },
+      "correct": ["A"],
+      "explanation": "Matchers filter by tool name, not by arguments. To act on what a call would do, the callback reads tool_input and returns a deny decision. A prompt rule only makes the attempt rarer, and PostToolUse runs after the command has already executed.",
+      "source_id": 20524,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://code.claude.com/docs/en/agent-sdk/hooks",
+          "https://code.claude.com/docs/en/agent-sdk/claude-code-features"
+        ],
+        "contentHash": "0c8bdcc7484f9a0d"
+      }
+    },
+    {
+      "id": 525,
+      "domain": "Agents and Workflows",
+      "topic": "Workflow vs Agent Distinction",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "In a claims-processing flow, about 90% of claims follow a fixed, known sequence of steps, and about 10% need open-ended investigation whose steps depend on what is found. What architecture fits?",
+      "options": {
+        "A": "One autonomous agent for every claim",
+        "B": "A fixed workflow for every claim, with the unusual claims retried until they fit",
+        "C": "Code the routine path; invoke an agent only where the flow forks",
+        "D": "Two parallel agents per claim whose answers are reconciled against each other"
+      },
+      "correct": ["C"],
+      "explanation": "The pattern choice belongs to each path, not the whole system. Steps that can be written down in advance belong in code; model-driven planning earns its cost only where the next step depends on what an earlier one found. One choice for the whole product pays for planning on the settled majority, or leaves no branch for the exception.",
+      "source_id": 20525,
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "c47796046620dd97"
+      }
+    },
+    {
+      "id": 526,
+      "domain": "Agents and Workflows",
+      "topic": "Manager/Subagent Architecture",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A multi-agent research report is coherent, but one region that should have been covered is thin. What is the best response?",
+      "options": {
+        "A": "Re-run the same assignment with more iterations",
+        "B": "Check coverage against what should exist, then target the gap",
+        "C": "Remove the thin section so the report reads well",
+        "D": "Give every worker a larger context window"
+      },
+      "correct": ["B"],
+      "explanation": "A coverage gap is structural. Repeating the same assignment, or adding iterations, re-samples the same blind spot. The coordinator should compare results against what was expected and send focused work at the gap.",
+      "source_id": 20526,
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "1d055eebe5eae1be"
+      }
+    },
+    {
+      "id": 527,
+      "domain": "Agents and Workflows",
+      "topic": "Agent Handoffs, State & Resumability",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A downstream stage sometimes starts before the upstream stage has finished, because it looks for the phrase 'done' in the upstream agent's output. What fixes this?",
+      "options": {
+        "A": "Have the upstream stage set an explicit status and manifest to wait on",
+        "B": "Have the downstream stage search for a wider range of completion phrases in the output text",
+        "C": "Add a fixed delay before the downstream stage, sized to the slowest upstream run observed",
+        "D": "Let the downstream stage start early and remove any output that later proves incomplete"
+      },
+      "correct": ["A"],
+      "explanation": "Sequencing should rest on a status set by the producing stage, not on words found in its prose. A fixed delay guesses, and generating first then pruning leaves the result shaped by claims that never held.",
+      "source_id": 20527,
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "9a0253ff8846c090"
+      }
+    },
+    {
+      "id": 528,
+      "domain": "Tools and MCPs",
+      "topic": "MCP Fundamentals",
+      "complexity": "Application",
+      "topic_difficulty": "Medium",
+      "question": "A team worries that a third-party MCP server connected to their Claude application can read the whole conversation. What is accurate?",
+      "options": {
+        "A": "Every MCP server receives the full conversation history with each request it handles",
+        "B": "MCP servers can read each other's data whenever they are connected to the same host",
+        "C": "MCP servers can read the conversation only when they use the stdio transport",
+        "D": "The host keeps one client per server; each sees only its own requests"
+      },
+      "correct": ["D"],
+      "explanation": "In MCP's architecture the host creates a separate client for each server and enforces the boundaries between them, so a server sees the requests sent to it, not the conversation or other servers. That does not make the server trustworthy: what you send it, and what its outputs inject, still need care.",
+      "source_id": 20528,
+      "confidence": {
+        "rag": "amber",
+        "level": "high",
+        "basis": "reasoning",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "contentHash": "47d7dbde54e82069"
+      }
+    },
+    {
+      "id": 529,
+      "domain": "Tools and MCPs",
+      "topic": "Tool Schema Design & Strict Mode",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A tool has nested, format-sensitive inputs, and Claude keeps filling them in subtly wrong ways even though the schema is valid. Besides a clearer description, what can show Claude correct usage directly in the tool definition?",
+      "options": {
+        "A": "A system prompt restating the schema in prose",
+        "B": "input_examples, a list of schema-valid example inputs",
+        "C": "A lower temperature, for more literal output",
+        "D": "Fewer required fields, so partial calls pass"
+      },
+      "correct": ["B"],
+      "explanation": "Tool definitions can carry input_examples, concrete schema-valid inputs that show conventions a schema cannot express, such as formats and how optional fields combine. Temperature does not repair a missing convention, and relaxing required fields hides the problem.",
+      "source_id": 20529,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"],
+        "contentHash": "430e7d216fad761b"
+      }
+    },
+    {
+      "id": 530,
+      "domain": "Security and Safety",
+      "topic": "Data Privacy, Retention & Residency",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "A healthcare app wants a structured-output schema whose enum lists the current patients' names, so responses can only name a valid patient. What is the concern?",
+      "options": {
+        "A": "Enums are limited to ten values, so a full patient list will fail schema validation",
+        "B": "Structured outputs cannot be used at all when a request contains any medical content",
+        "C": "Enums are case-sensitive, so patient names would need to be stored in upper case",
+        "D": "Schemas are cached separately without the same protections, so keep PHI out"
+      },
+      "correct": ["D"],
+      "explanation": "Protected health information belongs in message content, files and their metadata, where the platform's protections apply. Output schemas are compiled into grammars that are cached separately without the same protections, so keep identifiers out of property names, enums, consts and patterns, and validate patient references in code instead.",
+      "source_id": 20530,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/structured-outputs"],
+        "contentHash": "7303672d9c2eef6d"
+      }
+    },
+    {
+      "id": 531,
+      "domain": "Security and Safety",
+      "topic": "Secrets, API Keys & Workload Identity",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "An automation only needs to read usage reports, and a developer proposes issuing it a Console Admin API key. What should the reviewer weigh?",
+      "options": {
+        "A": "Admin API keys are read-only by design, so they are always the lowest-risk option",
+        "B": "Admin API keys expire after one hour, so automations need to refresh them often",
+        "C": "Admin keys hold broad organisation-wide access that cannot be narrowed",
+        "D": "Admin API keys work only from the Console, so automations cannot use them at all"
+      },
+      "correct": ["C"],
+      "explanation": "Admin API keys manage the organisation (members, workspaces, API keys) and cannot be narrowed to one task, so the reach of the key is decided the moment it is issued. Approve it as a full grant, keep it in a managed store, and prefer a narrower route where one exists.",
+      "source_id": 20531,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": [
+          "https://platform.claude.com/docs/en/manage-claude/admin-api-keys",
+          "https://platform.claude.com/docs/en/build-with-claude/administration-api"
+        ],
+        "contentHash": "d6d138196a70f3ed"
+      }
+    },
+    {
+      "id": 532,
+      "domain": "Prompt and Context Engineering",
+      "topic": "Context Window Management (Clearing, Compaction, Context Rot)",
+      "complexity": "Application",
+      "topic_difficulty": "Hard",
+      "question": "An agent uses tool-result clearing to drop old tool outputs, but the results of its memory tool must never be cleared. Which setting handles this?",
+      "options": {
+        "A": "exclude_tools",
+        "B": "keep",
+        "C": "clear_at_least",
+        "D": "trigger"
+      },
+      "correct": ["A"],
+      "explanation": "The tool-result clearing strategy takes trigger (when clearing starts), keep (how many recent tool uses to keep), clear_at_least (the minimum tokens to clear each time, so that clearing is worth breaking the cache) and exclude_tools (tools whose results are never cleared).",
+      "source_id": 20532,
+      "confidence": {
+        "rag": "green",
+        "level": "high",
+        "basis": "docs",
+        "timeSensitive": false,
+        "reviewed": "2026-12-04",
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/context-editing"],
+        "contentHash": "f6008ead59f5024b"
       }
     }
   ]

@@ -33,5 +33,6 @@ follow when modifying state or styling.
   rate the questions a diff adds or changes). Prefer them over improvising.
 - **CI/CD:** CI (prettier, typecheck, unit tests, check-data, build, question
   report, e2e) runs on every push; every push
-  to `main` deploys to S3. Run `npm run ci` before pushing, and confirm with
+  to `main` deploys to S3, and every push to `staging` deploys to the
+  `staging.`-prefixed bucket (`.github/workflows/staging.yaml`). Run `npm run ci` before pushing, and confirm with
   the user before pushing to `main`.
