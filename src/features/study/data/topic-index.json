@@ -840,7 +840,11 @@
       "asynchronous approach keeps",
       "versioning policy reserves",
       "restructuring changes form",
-      "whether it double-writes"
+      "whether it double-writes",
+      "appropriate authorization",
+      "10,000 classification",
+      "requests deliberately",
+      "exhaustive switches"
     ]
   },
   {
@@ -854,7 +858,9 @@
       "pull request",
       "behave identically everywhere",
       "prompt is behaviour-defining",
-      "several unrelated features"
+      "several unrelated features",
+      "machine-readable fields",
+      "non-interactive claude"
     ]
   },
   {
@@ -869,7 +875,9 @@
       "context shifts probability",
       "writes a customer-facing",
       "claude code's terminal",
-      "consumer's schedule"
+      "consumer's schedule",
+      "deterministic controls",
+      "missing-value contract"
     ]
   },
   {
@@ -898,7 +906,8 @@
       "four downstream applications",
       "changed behaviour overnight",
       "predates current traffic",
-      "generation the dateless"
+      "generation the dateless",
+      "reproducible"
     ]
   },
   {
@@ -915,7 +924,8 @@
       "requirements never mentioned",
       "strongest argument against",
       "anthropic-operated platforms",
-      "successful response"
+      "successful response",
+      "anthropic-managed deployments"
     ]
   },
   {
@@ -928,7 +938,9 @@
       "application must resend",
       "verbatim",
       "assistant's tool-request turn",
-      "process-wide structure rather"
+      "process-wide structure rather",
+      "application owns",
+      "message history"
     ]
   },
   {
@@ -942,7 +954,9 @@
       "characterizes how streaming",
       "client ignores unrecognized",
       "streaming reduces perceived",
-      "mid-stream failures arrive"
+      "mid-stream failures arrive",
+      "messages stream",
+      "silent connection"
     ]
   },
   {
@@ -959,7 +973,9 @@
       "equivalent synchronous requests",
       "automatically cache everything",
       "batches automatically",
-      "request carries"
+      "request carries",
+      "custom_id",
+      "token-by-token response"
     ]
   },
   {
@@ -972,7 +988,9 @@
       "stop reason",
       "assistant content back",
       "truncate responses unintentionally",
-      "status-code-only error handling"
+      "status-code-only error handling",
+      "request failed",
+      "model_context_window_exceeded even"
     ]
   },
   {
@@ -988,7 +1006,8 @@
       "conversation can continue",
       "tool_result blocks saying",
       "tool_use block",
-      "across messages"
+      "across messages",
+      "tool-results-only message"
     ]
   },
   {
@@ -1002,7 +1021,10 @@
       "actively encourages fabrication",
       "schema in output_config.format",
       "yields schema-shaped arguments",
-      "compile"
+      "compile",
+      "structured data",
+      "reason before parsing",
+      "extraction service"
     ]
   },
   {
@@ -1015,7 +1037,8 @@
       "breakpoint",
       "entry",
       "uncached input",
-      "across calls"
+      "across calls",
+      "caching cannot"
     ]
   },
   {
@@ -1029,7 +1052,9 @@
       "document content blocks",
       "far more tokens",
       "approach avoids re-uploading",
-      "base64 data"
+      "base64 data",
+      "visual tokens",
+      "convert the pdf"
     ]
   },
   {
@@ -1054,7 +1079,10 @@
       "dedicated reasoning-only endpoint",
       "extended thinking eliminates",
       "unmodified when continuing",
-      "application choose whether"
+      "application choose whether",
+      "reasoning text",
+      "skip thinking",
+      "tool-use conversation"
     ]
   },
   {
@@ -1071,7 +1099,12 @@
       "counting endpoint rather",
       "degradation of accuracy",
       "including system prompt",
-      "everything competes"
+      "everything competes",
+      "window holds",
+      "existing characters-per-token",
+      "alongside definitions",
+      "appropriate migration",
+      "english characters"
     ]
   },
   {
@@ -1086,7 +1119,8 @@
       "standard http/json interface",
       "anthropic recommends placing",
       "server-side in configuration",
-      "standing instructions go"
+      "standing instructions go",
+      "requires anthropic-workspace-id"
     ]
   },
   {
@@ -1103,7 +1137,9 @@
       "requests risk idle-connection",
       "rejected before reaching",
       "retrying the identical",
-      "401 authentication"
+      "401 authentication",
+      "request returns",
+      "workspace access"
     ]
   },
   {
@@ -1136,7 +1172,9 @@
       "depth with output_config.effort",
       "effort trades thoroughness",
       "default thinking display",
-      "building a multi-model"
+      "building a multi-model",
+      "picking",
+      "display controls"
     ]
   },
   {
@@ -1149,7 +1187,8 @@
       "instructions written",
       "anthropic notifies customers",
       "change between generations",
-      "scheduled for retirement"
+      "scheduled for retirement",
+      "verbose instruction"
     ]
   },
   {
@@ -1165,7 +1204,9 @@
       "attribution precedes optimisation",
       "specifically targets repeated",
       "context window requirement",
-      "per-request figure copied"
+      "per-request figure copied",
+      "input handling",
+      "hard requests"
     ]
   },
   {
@@ -1179,7 +1220,8 @@
       "relaxed",
       "route everything synchronously",
       "repeated system-prompt tokens",
-      "combination of optimizations"
+      "combination of optimizations",
+      "discounted rate"
     ]
   },
   {
@@ -1193,7 +1235,8 @@
       "maximum-tokens parameter actually",
       "explicit formatting instructions",
       "ceiling truncates mid-sentence",
-      "different per-token pricing"
+      "different per-token pricing",
+      "enough output"
     ]
   },
   {
@@ -1209,7 +1252,9 @@
       "synonymous when concurrency",
       "real-time moderation check",
       "throughput via concurrency",
-      "perceived latency measures"
+      "perceived latency measures",
+      "pre-generation",
+      "throughput"
     ]
   },
   {
@@ -1221,7 +1266,9 @@
     "keywords": [
       "developer-orchestrated",
       "predictable execution paths",
-      "open-ended investigation"
+      "open-ended investigation",
+      "dynamically",
+      "majority recommendation"
     ]
   },
   {
@@ -1235,7 +1282,11 @@
       "workflow-or-agent decision belongs",
       "parallelization covers sectioning",
       "genuinely parallel exploration",
-      "model through predefined"
+      "model through predefined",
+      "workflow run",
+      "parallelization",
+      "evaluator-optimizer",
+      "chain"
     ]
   },
   {
@@ -1249,7 +1300,8 @@
       "tool runner",
       "removes non-compliant options",
       "subtypes distinguish success",
-      "comparing anything"
+      "comparing anything",
+      "self-hosted sandbox"
     ]
   },
   {
@@ -1261,7 +1313,8 @@
     "keywords": [
       "scaffolding",
       "agents without reimplementing",
-      "sdk-based application"
+      "sdk-based application",
+      "subagent's registered"
     ]
   },
   {
@@ -1272,7 +1325,10 @@
     "title": "Custom Agent Loops",
     "keywords": [
       "agent loops",
-      "occasionally runs indefinitely"
+      "occasionally runs indefinitely",
+      "custom messages",
+      "distinct budget-exhausted",
+      "available configuration"
     ]
   },
   {
@@ -1286,7 +1342,8 @@
       "workers negotiate contradictions",
       "traceability without abandoning",
       "different programming language",
-      "give every"
+      "give every",
+      "workers edit"
     ]
   },
   {
@@ -1299,7 +1356,13 @@
       "coordinator's full conversation",
       "reconstructing it downstream",
       "downstream stage sometimes",
-      "several named milestones"
+      "several named milestones",
+      "latest session",
+      "shared evidence",
+      "consequential external",
+      "receives tool_deferred",
+      "execution separately",
+      "quantity difference"
     ]
   },
   {
@@ -1323,7 +1386,8 @@
     "title": "Context/Memory Management",
     "keywords": [
       "agent's context",
-      "outside the conversation"
+      "outside the conversation",
+      "transcript persistence"
     ]
   },
   {
@@ -1339,7 +1403,11 @@
       "destructive database command",
       "since prompt instructions",
       "matching callbacks",
-      "files recursively"
+      "files recursively",
+      "write-capable credentials",
+      "authenticated caller’s",
+      "permissive permission",
+      "execution authority"
     ]
   },
   {
@@ -1363,7 +1431,8 @@
     "keywords": [
       "data-dependent and cannot",
       "tools actually necessary",
-      "missing permission"
+      "missing permission",
+      "agent-computer interface"
     ]
   },
   {
@@ -1432,7 +1501,8 @@
     "category": "Prompt and Context Engineering",
     "title": "Chain-of-Thought Prompting",
     "keywords": [
-      "thinking is off"
+      "thinking is off",
+      "deterministic calculation"
     ]
   },
   {
@@ -1443,7 +1513,10 @@
     "title": "Output Length Constraints",
     "keywords": [
       "considering explicitly specifying",
-      "subjective adjectives leave"
+      "subjective adjectives leave",
+      "rendering constraints",
+      "anthropic's prompting",
+      "incomplete tool_use"
     ]
   },
   {
@@ -1454,7 +1527,9 @@
     "title": "Structured Output Reliability",
     "keywords": [
       "remove the schema",
-      "constrained generation removes"
+      "constrained generation removes",
+      "cause-specific recovery",
+      "constrains generation"
     ]
   },
   {
@@ -1483,7 +1558,8 @@
       "carries content_block_location",
       "prompt-cache breakpoint",
       "prompt-level json-only",
-      "placeholder results"
+      "placeholder results",
+      "establishes"
     ]
   },
   {
@@ -1499,7 +1575,8 @@
       "previous step's structured",
       "distribution that already",
       "adding instructions until",
-      "evaluated separately"
+      "evaluated separately",
+      "prompt passes"
     ]
   },
   {
@@ -1516,7 +1593,10 @@
       "forgot because temperature",
       "every distraction",
       "context engineering",
-      "clearing"
+      "clearing",
+      "old tool",
+      "application-wide formatting",
+      "longer descriptions"
     ]
   },
   {
@@ -1535,7 +1615,7 @@
     "id": "developer-foundations:tool_schema_design_strict_mode",
     "examId": "developer-foundations",
     "slug": "tool_schema_design_strict_mode",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "Tool Schema Design & Strict Mode",
     "keywords": [
       "return a structured",
@@ -1543,38 +1623,43 @@
       "free-text",
       "under-marking produces incomplete",
       "out intermittently",
-      "claude keeps"
+      "claude keeps",
+      "supported schema",
+      "validation constrains",
+      "tool order"
     ]
   },
   {
     "id": "developer-foundations:tool_error_handling_descriptions",
     "examId": "developer-foundations",
     "slug": "tool_error_handling_descriptions",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "Tool Error Handling & Descriptions",
     "keywords": [
       "rather than silently",
       "tool's natural-language description",
       "strongest tool description",
-      "tool result explaining"
+      "tool result explaining",
+      "return distinct"
     ]
   },
   {
     "id": "developer-foundations:tool_choice_parameter",
     "examId": "developer-foundations",
     "slug": "tool_choice_parameter",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "tool_choice Parameter",
     "keywords": [
       "call only existed",
-      "tool_choice setting prevents"
+      "tool_choice setting prevents",
+      "tool_choice"
     ]
   },
   {
     "id": "developer-foundations:parallel_tool_use",
     "examId": "developer-foundations",
     "slug": "parallel_tool_use",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "Parallel Tool Use",
     "keywords": [
       "contain several tool_use",
@@ -1585,18 +1670,20 @@
     "id": "developer-foundations:large_tool_sets_tool_search",
     "examId": "developer-foundations",
     "slug": "large_tool_sets_tool_search",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "Large Tool Sets & Tool Search",
     "keywords": [
       "tool with deferred",
-      "overlapping descriptions made"
+      "overlapping descriptions made",
+      "tool search",
+      "descriptions identical"
     ]
   },
   {
     "id": "developer-foundations:built_in_tools_web_search_code_execution_computer_use",
     "examId": "developer-foundations",
     "slug": "built_in_tools_web_search_code_execution_computer_use",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "Built-In Tools (Web Search, Code Execution, Computer Use)",
     "keywords": [
       "claude's built-in",
@@ -1608,7 +1695,7 @@
     "id": "developer-foundations:built_in_vs_custom_tools_vs_skills_vs_mcp_decision_framework",
     "examId": "developer-foundations",
     "slug": "built_in_vs_custom_tools_vs_skills_vs_mcp_decision_framework",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "Built-in vs Custom Tools vs Skills vs MCP (Decision Framework)",
     "keywords": [
       "since skills",
@@ -1621,7 +1708,7 @@
     "id": "developer-foundations:skills_plugins_packaging_and_progressive_disclosure",
     "examId": "developer-foundations",
     "slug": "skills_plugins_packaging_and_progressive_disclosure",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "Skills & Plugins (Packaging and Progressive Disclosure)",
     "keywords": [
       "installed",
@@ -1629,39 +1716,44 @@
       "instructions are excellent",
       "mcp server configurations",
       "description per request",
-      "environment assumptions"
+      "environment assumptions",
+      "migration-checklist skill",
+      "full-conversation fork"
     ]
   },
   {
     "id": "developer-foundations:mcp_fundamentals",
     "examId": "developer-foundations",
     "slug": "mcp_fundamentals",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "MCP Fundamentals",
     "keywords": [
       "tools/resources/prompts are exposed",
       "re-implementing the integration",
       "boundaries between servers",
       "project-scoped connection",
-      "host creates"
+      "host creates",
+      "server’s authorization"
     ]
   },
   {
     "id": "developer-foundations:mcp_resources_tools_prompts",
     "examId": "developer-foundations",
     "slug": "mcp_resources_tools_prompts",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "MCP Resources/Tools/Prompts",
     "keywords": [
       "compressing the context",
-      "resources are application-placed"
+      "resources are application-placed",
+      "template",
+      "server expose"
     ]
   },
   {
     "id": "developer-foundations:mcp_transport_mechanisms_stdio_vs_http_sse",
     "examId": "developer-foundations",
     "slug": "mcp_transport_mechanisms_stdio_vs_http_sse",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "MCP Transports (stdio vs Streamable HTTP)",
     "keywords": [
       "streamable http",
@@ -1672,33 +1764,37 @@
     "id": "developer-foundations:mcp_server_design",
     "examId": "developer-foundations",
     "slug": "mcp_server_design",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "MCP Server Design",
     "keywords": [
       "exposing well-defined tools/resources",
       "standard output carries",
-      "client's request"
+      "client's request",
+      "client's",
+      "anthropic's tool-design",
+      "recommends pagination"
     ]
   },
   {
     "id": "developer-foundations:mcp_configuration_scopes_server_security",
     "examId": "developer-foundations",
     "slug": "mcp_configuration_scopes_server_security",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "MCP Configuration Scopes & Server Security",
     "keywords": [
       "application-controlled read-only data",
       "interface evolves independently",
       "configuration scope fits",
       "authenticate and resolve",
-      "retrieve something never"
+      "retrieve something never",
+      "supports resources"
     ]
   },
   {
     "id": "developer-foundations:third_party_mcp_trust_boundaries",
     "examId": "developer-foundations",
     "slug": "third_party_mcp_trust_boundaries",
-    "category": "Tools and MCPs",
+    "category": "Tools and MCP",
     "title": "Third-Party MCP Trust Boundaries",
     "keywords": [
       "third-party mcp server"
@@ -1726,7 +1822,8 @@
     "keywords": [
       "permissions/tool access necessary",
       "works alongside screening",
-      "read-only access narrowly"
+      "read-only access narrowly",
+      "read-only access"
     ]
   },
   {
@@ -1749,7 +1846,8 @@
     "title": "Output Validation",
     "keywords": [
       "execution boundary",
-      "unintended real-world effects"
+      "unintended real-world effects",
+      "filesystem-safe deletion"
     ]
   },
   {
@@ -1762,7 +1860,8 @@
       "sandboxing limits",
       "code-execution",
       "genuine risk-mitigation reasons",
-      "complementing permissions"
+      "complementing permissions",
+      "production deployments"
     ]
   },
   {
@@ -1776,7 +1875,8 @@
       "swapping deterministic checks",
       "defined lifecycle points",
       "posttooluse hook",
-      "model's interpretation"
+      "model's interpretation",
+      "hook performs"
     ]
   },
   {
@@ -1793,7 +1893,10 @@
       "identity is authentication",
       "path between environments",
       "services",
-      "managed store"
+      "managed store",
+      "old credential",
+      "organization export",
+      "expiry"
     ]
   },
   {
@@ -1807,7 +1910,9 @@
       "deletes all organisation",
       "enabled per organisation",
       "besides message content",
-      "keep identifiers"
+      "keep identifiers",
+      "arrangement",
+      "protected information"
     ]
   },
   {
@@ -1818,7 +1923,8 @@
     "title": "Logging & Audit Trails",
     "keywords": [
       "audit trails",
-      "consequential actions record"
+      "consequential actions record",
+      "unnecessary personal"
     ]
   },
   {
@@ -1845,7 +1951,8 @@
       "absolute prohibition belongs",
       "project-specific context",
       "repository's claude.md",
-      "broadest"
+      "broadest",
+      "claude.md files"
     ]
   },
   {
@@ -1858,7 +1965,9 @@
       "claude/settings.local.json",
       "purpose of settings.json",
       "permissions.allow merge",
-      "committed project"
+      "committed project",
+      "environment variable",
+      "extension-specific preferences"
     ]
   },
   {
@@ -1872,7 +1981,10 @@
       "switched to bypasspermissions",
       "nothing exposes irreversible",
       "developer's user settings",
-      "file edits"
+      "file edits",
+      "otherwise prompt",
+      "customer-facing boundary",
+      "simplest mechanism"
     ]
   },
   {
@@ -1885,7 +1997,9 @@
       "headless",
       "returns validated structured",
       "stream-json",
-      "discovers configuration"
+      "discovers configuration",
+      "guaranteeing identical",
+      "recent conversation"
     ]
   },
   {
@@ -1926,7 +2040,10 @@
     "keywords": [
       "disable-model-invocation is set",
       "standardize common requests",
-      "repeatable requests"
+      "repeatable requests",
+      "claude/commands/review.md command",
+      "command's file",
+      "been merged"
     ]
   },
   {
@@ -1937,7 +2054,8 @@
     "title": "Claude Code Subagents",
     "keywords": [
       "main session",
-      "claude/agents"
+      "claude/agents",
+      "independent reviewer"
     ]
   },
   {
@@ -1963,7 +2081,10 @@
       "golden dataset",
       "lowest-confidence items across",
       "single representative example",
-      "regression suite"
+      "regression suite",
+      "scheduling-agent evaluation",
+      "false-approval threshold",
+      "confounds attribution"
     ]
   },
   {
@@ -1974,7 +2095,8 @@
     "title": "Model-as-Judge Evaluation",
     "keywords": [
       "judge",
-      "rubrics"
+      "rubrics",
+      "calibrate"
     ]
   },
   {
@@ -1986,7 +2108,9 @@
     "keywords": [
       "against a baseline",
       "expert",
-      "graded"
+      "graded",
+      "unnecessary escalations",
+      "controlled baseline"
     ]
   },
   {
@@ -2001,7 +2125,8 @@
       "anything downstream touched",
       "inputs and outputs",
       "measure accuracy",
-      "otel_log_user_prompts opts"
+      "otel_log_user_prompts opts",
+      "end-to-end"
     ]
   },
   {
@@ -2013,7 +2138,15 @@
     "keywords": [
       "instruction obeyed",
       "format drift",
-      "explicit instructions"
+      "explicit instructions",
+      "evidence points",
+      "model response",
+      "index freshness",
+      "output token limit",
+      "guide says",
+      "progress-report instruction",
+      "decoding schema-constrained",
+      "stronger instruction"
     ]
   },
   {
@@ -2026,7 +2159,8 @@
       "indefinitely without investigation",
       "systematically malformed arguments",
       "retrying with exponential",
-      "integration/execution layer"
+      "integration/execution layer",
+      "actually permanent"
     ]
   },
   {
@@ -2039,7 +2173,20 @@
       "comparing before/after behavior",
       "regression check alongside",
       "differently between runs",
-      "exact-match assertions"
+      "exact-match assertions",
+      "guide lists"
+    ]
+  },
+  {
+    "id": "developer-foundations:choosing_claude_code_extension",
+    "examId": "developer-foundations",
+    "slug": "choosing_claude_code_extension",
+    "category": "Claude Code",
+    "title": "Choosing a Claude Code Extension (CLAUDE.md, Skills, Subagents, Hooks, MCP)",
+    "keywords": [
+      "claude.md loads",
+      "claude edits",
+      "returns a summary"
     ]
   },
   {
