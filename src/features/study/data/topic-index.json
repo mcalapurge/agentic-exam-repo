@@ -2051,7 +2051,8 @@
       "indefinitely without investigation",
       "systematically malformed arguments",
       "retrying with exponential",
-      "integration/execution layer"
+      "integration/execution layer",
+      "actually permanent"
     ]
   },
   {
@@ -2064,7 +2065,8 @@
       "comparing before/after behavior",
       "regression check alongside",
       "differently between runs",
-      "exact-match assertions"
+      "exact-match assertions",
+      "guide lists"
     ]
   },
   {

@@ -12076,16 +12076,17 @@
         "D": "The request will eventually succeed"
       },
       "correct": ["A"],
-      "explanation": "Ask whether time alone could change the outcome. For errors such as 400, 401, 403 and 404 it cannot: the request itself must change, so retrying only burns the retry budget, adds load and hides the real error. Transient failures such as connection errors, 429 and 5xx responses are the ones worth retrying with exponential backoff, which is what the official SDKs do by default.",
+      "explanation": "Ask whether time alone could change the outcome. Anthropic's errors page says the SDK retries connection errors, timeouts, 408, 409, 429 and 500 and above, while a 404 means checking the endpoint path and the resource IDs in the request. Then the request itself must change, so retrying only burns the retry budget, adds load and delays the real error.",
       "source_id": 20449,
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "contentHash": "cbf06baa45f51c4a"
+        "sources": ["https://platform.claude.com/docs/en/api/errors"],
+        "contentHash": "ea7ea23f04ec71a8"
       }
     },
     {
@@ -12098,20 +12099,23 @@
       "options": {
         "A": "Immediately assume the underlying model changed and file a support ticket before checking anything else",
         "B": "Add unrelated few-shot examples until the issue disappears",
-        "C": "Increase temperature until outputs look better",
+        "C": "Add more capitalised instructions until the outputs look better",
         "D": "Run the old and new prompts against a held-out eval set to isolate the cause"
       },
       "correct": ["D"],
-      "explanation": "Comparing before/after behavior on a consistent evaluation set is the standard way to isolate whether a regression stems from a specific change.",
+      "explanation": "Anthropic's testing guide lists A/B testing against a baseline or an earlier version as a core quantitative method. Running the old and new prompts on the same eval set makes the change the only variable, so it shows whether the change caused the drop. Assuming the model changed, or piling on edits, skips that isolation.",
       "source_id": 135,
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "sources": ["https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"],
-        "contentHash": "50b3607bdf22aef9"
+        "sources": [
+          "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+        ],
+        "contentHash": "169b85a2722c925e"
       }
     },
     {
@@ -12128,15 +12132,16 @@
         "D": "Reject any prompt that changes token counts at all, whatever its quality gain"
       },
       "correct": ["C"],
-      "explanation": "Every call costs money, so token spend is a regression class alongside quality and latency. Checking it next to the quality score makes the trade-off an explicit decision rather than a surprise on the bill.",
+      "explanation": "Every call costs money, so token spend is a regression class alongside quality and latency. Anthropic's eval guide lists latency, token usage and cost per task among the metrics to track on a static bank of tasks. Checking cost next to the quality score makes the trade-off an explicit decision rather than a surprise on the bill.",
       "source_id": 20456,
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "37065a6e3854f8a3"
+        "sources": ["https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"],
+        "contentHash": "4bd0ec237c2fe4f8"
       }
     },
     {
@@ -12231,15 +12236,19 @@
         "D": "A dataset of the model's training data"
       },
       "correct": ["C"],
-      "explanation": "A golden dataset provides a stable, representative benchmark of inputs with expected outputs for consistent quality measurement across changes.",
+      "explanation": "A golden dataset is a curated, representative set of inputs, edge cases included, each paired with a known-good answer. Anthropic's test examples call that answer a golden_answer, and its eval guide calls it a reference solution. Keeping the set stable makes scores comparable across changes. It is not training data, and it is not thrown away after one use.",
       "source_id": 136,
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "358e78ef432b5f8a"
+        "sources": [
+          "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+        ],
+        "contentHash": "5235a8d59b5495db"
       }
     },
     {
@@ -12256,16 +12265,17 @@
         "D": "Only testing after users report problems in production, then rolling back the prompt version"
       },
       "correct": ["B"],
-      "explanation": "Automated regression testing against a stable golden dataset, run pre-deployment, is the standard way to catch quality regressions before they reach users.",
+      "explanation": "Anthropic's eval guidance says automated evals are especially useful before launch and in CI/CD, running on every agent change and model upgrade. A regression suite over a stable golden dataset can therefore gate each deployment. Ad hoc spot checks have no fixed criteria, and testing only after release lets users find the regression first.",
       "source_id": 139,
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
         "reworded": true,
-        "contentHash": "7e6b1c408bad2f56"
+        "sources": ["https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"],
+        "contentHash": "bce3d5fd7afda54b"
       }
     },
     {
@@ -12330,7 +12340,7 @@
         "A": "The handoffs between components, tested with real output",
         "B": "More unit tests on each component until coverage reaches 100%",
         "C": "Blaming the model and switching to a more capable tier for every component",
-        "D": "Lowering the temperature"
+        "D": "Re-running the whole flow until it passes once"
       },
       "correct": ["A"],
       "explanation": "A seam sits inside neither component, so a suite where every part passes says nothing about the product. Traces showing each step's inputs and outputs reveal where it broke.",
@@ -12341,7 +12351,7 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "8166064964fd5f7d"
+        "contentHash": "778410c31b8df700"
       }
     },
     {
@@ -12355,7 +12365,7 @@
         "A": "Swap to a different model",
         "B": "Compare full inputs and outputs of a passing and a failing run",
         "C": "Count how often it fails and file it as expected",
-        "D": "Change a parameter such as temperature and see if the failures stop"
+        "D": "Add more retries so that the failing runs eventually pass"
       },
       "correct": ["B"],
       "explanation": "Isolate origin first. Right output with wrong behaviour is an integration problem; wrong output from a truncated or malformed input is also integration. Only wrong output from a complete input answers to prompts or model choice.",
@@ -12366,7 +12376,8 @@
         "basis": "reasoning",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "5d7b16fdae2ae7ae"
+        "sources": ["https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"],
+        "contentHash": "df8b5e4471b79d73"
       }
     },
     {
@@ -12409,15 +12420,16 @@
         "D": "Whether a change helped across a set of cases"
       },
       "correct": ["D"],
-      "explanation": "An eval measures; a trace locates. Use both: evals to decide whether to ship, traces to debug a failing case.",
+      "explanation": "An eval measures; a trace locates. Anthropic's eval guide defines a transcript (or trace) as the complete record of one trial, and says that when a task fails, the transcript shows whether the agent made a mistake or the grader rejected a valid answer. A score across many cases is what shows whether a change helped. Use evals to decide whether to ship, and traces to debug a failing case.",
       "source_id": 20444,
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "c45130102d11b53e"
+        "sources": ["https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"],
+        "contentHash": "44615c5b0c4cd7f7"
       }
     },
     {
@@ -13246,15 +13258,16 @@
         "D": "How many tokens the new prompt consumes per request"
       },
       "correct": ["A"],
-      "explanation": "An eval asks whether a change helped on a fixed set. A regression suite asks whether behaviour that worked has broken, case by case. That matters because a model or prompt change can repair one group of cases and break another behind an unchanged average.",
+      "explanation": "Anthropic's eval guide separates capability evals, which measure improvement and start at a low pass rate, from regression evals, which ask whether the agent still handles everything it used to and should pass nearly 100%. A model or prompt change can repair one group of cases and break another behind an unchanged average, and only a case-by-case regression check catches that.",
       "source_id": 20498,
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "2b7590f665bdccc2"
+        "sources": ["https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"],
+        "contentHash": "ee201da6f332fb30"
       }
     },
     {
@@ -13366,7 +13379,7 @@
       "topic_difficulty": "Hard",
       "question": "A downstream parser fails on some days because field names change or the JSON is wrapped in prose. The instructions are unambiguous. What is the fix?",
       "options": {
-        "A": "Raise the temperature slightly so the model explores more output formats",
+        "A": "Lower max_tokens so the model has less room to add surrounding prose",
         "B": "Enforce the shape with structured outputs, then validate on receipt",
         "C": "Repeat the format instruction in capital letters at the end of every turn",
         "D": "Retry each request until the response happens to parse successfully"
@@ -13375,12 +13388,13 @@
       "explanation": "This is format drift: the output shape was requested, not enforced. Constraining generation to a schema removes the failure class, and validation catches anything the schema cannot express. Inconsistent output, which looks the same to a parser, would instead call for removing ambiguity or sampling freedom.",
       "source_id": 20503,
       "confidence": {
-        "rag": "amber",
+        "rag": "green",
         "level": "high",
-        "basis": "reasoning",
+        "basis": "docs",
         "timeSensitive": false,
         "reviewed": "2026-12-04",
-        "contentHash": "b48a66c00d6e7e25"
+        "sources": ["https://platform.claude.com/docs/en/build-with-claude/structured-outputs"],
+        "contentHash": "e0b26676e9e6abbc"
       }
     },
     {

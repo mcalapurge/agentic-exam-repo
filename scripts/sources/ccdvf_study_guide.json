@@ -1273,7 +1273,8 @@
         "indefinitely without investigation",
         "systematically malformed arguments",
         "retrying with exponential",
-        "integration/execution layer"
+        "integration/execution layer",
+        "actually permanent"
       ],
       "content": "When a tool call fails, locate the failure **before** fixing it: model-generated arguments, your execution/integration layer, or the external service.\n\n### Key facts\n- **Malformed or missing arguments, repeatedly** → the tool's description and schema are underspecified (formats, required fields, enums). Fix the definition, consider `strict: true`, and validate at dispatch.\n- **Wrong tool chosen** → overlapping or vague descriptions.\n- **Execution errors** → your code or the downstream service. Return `is_error` results with specific messages so the model can adapt.\n- **Classify retriability by cause**: could the clock alone change the outcome? Connection errors, 429, 529, other 5xx and timeouts may clear (the official SDKs retry these with backoff by default); 400, 401, 403 and 404 never do.\n- **A retry across a boundary that writes is a second write** unless it is idempotent.\n- Check `stop_reason`: a `max_tokens` cut can truncate a tool call's JSON.\n\n### Exam traps\n- \"Raise the temperature\" or \"upgrade the model\" for malformed arguments.\n- Retrying indefinitely without investigation.\n- Disabling the tool.\n\n### Remember\nSelection, schema, dispatch, service: find which one broke.\n"
     },
@@ -1287,7 +1288,8 @@
         "comparing before/after behavior",
         "regression check alongside",
         "differently between runs",
-        "exact-match assertions"
+        "exact-match assertions",
+        "guide lists"
       ],
       "content": "Testing an LLM feature means testing a **variable, billed, versioned dependency**. Ordinary practice still applies, aimed at different properties.\n\n### Key facts\n- **Compare before/after on a fixed evaluation set** to attribute a regression to a prompt, model or integration change.\n- **Assert on properties, not strings**: schema validity, extracted values, rubric scores, presence of required facts.\n- **Three CI stages** that fit: a scored eval with a threshold, contract tests over schemas and parsers, and a token/cost regression check.\n- **Segment results** by category; overall averages hide clustered failures.\n- **Debug by locating first** (traces), then fix the owning layer.\n- **Production monitoring**: cost, latency, failures (including refusals and truncations), and periodic sampling for quality.\n\n### Exam traps\n- Raising temperature until outputs \"look better\".\n- Assuming the model changed without checking your own changes first.\n\n### Remember\nMeasure to decide, trace to locate, and fix the layer that owns the failure.\n"
     }
