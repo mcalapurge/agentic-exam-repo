@@ -3,6 +3,8 @@
     "examId": "cloud-practitioner",
     "examName": "AWS Certified Cloud Practitioner",
     "examShort": "CLF-C02",
+    "examLength": 65,
+    "weighted": false,
     "questionCount": 1142,
     "provider": "aws"
   },
@@ -10,6 +12,8 @@
     "examId": "ai-practitioner",
     "examName": "AWS Certified AI Practitioner",
     "examShort": "AIF-C01",
+    "examLength": 65,
+    "weighted": false,
     "questionCount": 346,
     "provider": "aws"
   },
@@ -17,13 +21,17 @@
     "examId": "developer-foundations",
     "examName": "Claude Certified Developer – Foundations",
     "examShort": "CCDV-F",
-    "questionCount": 532,
+    "examLength": 70,
+    "weighted": true,
+    "questionCount": 548,
     "provider": "claude"
   },
   "associate-foundations": {
     "examId": "associate-foundations",
     "examName": "Claude Certified Associate – Foundations",
     "examShort": "CCAO-F",
+    "examLength": 60,
+    "weighted": true,
     "questionCount": 487,
     "provider": "claude"
   }

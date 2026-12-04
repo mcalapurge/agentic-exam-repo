@@ -29,7 +29,7 @@ under `scripts/sources/`, one `_practice_questions.json` + `_study_guide.json`
 pair per exam:
 
 - `ccdvf_practice_questions.json` + `ccdvf_study_guide.json` — Claude Certified
-  Developer – Foundations (CCDV-F): 532 questions + 94 study sections.
+  Developer – Foundations (CCDV-F): 548 questions + 95 study sections.
 - `ccao_practice_questions.json` + `ccao_study_guide.json` — Claude Certified
   Associate – Foundations (CCAO-F): 487 questions + 37 study sections.
 
@@ -134,8 +134,12 @@ Prefer them over improvising — they encode this repo's conventions and footgun
 
 CI (`.github/workflows/ci.yaml`) runs on every push: `npm run format:check`,
 `npm run typecheck`, `npm test`, `npm run check-data`, the build, `npm run
-report`, and the Playwright tests (run the fast subset locally with `npm run
-ci`; `npm run format` fixes style). The question report and screenshots are
+report`, and the Playwright tests (`npm run test:e2e`). **Before pushing to any
+remote branch**, run the full local check — `npm run ci && npm run build && npm
+run test:e2e` (install Chromium once with `npx playwright install chromium` if
+missing; `npm run format` fixes style) — and verify the GitHub Actions CI run
+is green after pushing. Do not skip Playwright e2e just because the browser
+binary isn't cached yet. The question report and screenshots are
 uploaded as unzipped artifacts, and the report's digest is added to the job
 summary. CD (`.github/workflows/main.yaml`) deploys to S3
 (`aws s3 sync … --delete`) on every push to `main` — public and effectively
@@ -395,6 +399,10 @@ example.
   `src/features/study/data/` — they are regenerated. Prebuilt-JSON exam
   content (no submodule) lives in `scripts/sources/` instead and _is_
   hand-edited directly — only the generated `data/` output is off-limits.
+- Don't rebalance blueprint domain weights by bulk-retagging existing questions
+  across domains/topics (or renaming a domain without updating `study_guide.json`
+  and regenerating `data/`): it breaks weak-topic mapping (`check-data`) and
+  can push topics below the 3-question floor. Add targeted questions instead.
 - Don't commit changes inside the submodule directories. Send fixes upstream
   to the source repos linked at the top of this file, then bump the pin via
   `git submodule update --remote`.
@@ -441,14 +449,15 @@ questions, show no footnote.
   and explanation that were reviewed. `diff` treats the rating as current only
   while it still matches.
 
-`tests/unit/question-confidence-data.test.mjs` enforces the schema and the
-rules that tie a rating to its evidence: green needs `high` + `docs` + a
-source, low confidence must be red, and sources must be Anthropic-owned docs. It
-also checks that every CCDV-F question is rated. When you add or edit a
-prebuilt question, run the `validate-questions` skill: it reviews the questions
-your diff touched and writes `confidence` for you (don't hand-edit it), or the
-test will fail. `npm run questions -- diff` flags any rating older than the
-latest edit to its question.
+`tests/unit/question-confidence-data.test.mjs` enforces the schema, the
+rules that tie a rating to its evidence (green needs `high` + `docs` + a
+source, low confidence must be red, and sources must be Anthropic-owned docs),
+and `contentHash` freshness on every rated question. It also checks that every
+CCDV-F question is rated. When you add or edit a prebuilt question, run the
+`validate-questions` skill: it reviews the questions your diff touched and
+writes `confidence` (including `contentHash`) for you (don't hand-edit it), or
+`npm test` will fail. `npm run questions -- diff` also lists any rating older
+than the latest edit to its question.
 
 `tests/unit/question-length-tell.test.mjs` guards both banks against an
 answer-length tell: the keyed option may be the longest option in at most 40%

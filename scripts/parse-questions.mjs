@@ -16,6 +16,7 @@ const exams = [
     name: "AWS Certified Cloud Practitioner",
     short: "CLF-C02",
     provider: "aws",
+    examLength: 65,
     dir: path.join(repoRoot, "AWS-Certified-Cloud-Practitioner-Notes", "practice-exam"),
     filePattern: /^practice-exam-(\d+)\.md$/,
   },
@@ -24,6 +25,7 @@ const exams = [
     name: "AWS Certified AI Practitioner",
     short: "AIF-C01",
     provider: "aws",
+    examLength: 65,
     dir: path.join(repoRoot, "aws-certified-ai-practitioner-study-notes", "practice-test"),
     filePattern: /^practice-test-(\d+)\.md$/,
   },
@@ -38,6 +40,7 @@ const prebuiltExams = [
     name: "Claude Certified Developer – Foundations",
     short: "CCDV-F",
     provider: "claude",
+    examLength: 70,
     source: path.join(repoRoot, "scripts", "sources", "ccdvf_practice_questions.json"),
   },
   {
@@ -45,9 +48,29 @@ const prebuiltExams = [
     name: "Claude Certified Associate – Foundations",
     short: "CCAO-F",
     provider: "claude",
+    examLength: 60,
     source: path.join(repoRoot, "scripts", "sources", "ccao_practice_questions.json"),
   },
 ];
+
+function parseDomainWeights(rawWeights) {
+  if (!rawWeights || typeof rawWeights !== "object") return undefined;
+  const out = {};
+  for (const [domain, value] of Object.entries(rawWeights)) {
+    let frac = null;
+    if (typeof value === "number" && Number.isFinite(value) && value > 0) {
+      frac = value > 1 ? value / 100 : value;
+    } else if (typeof value === "string") {
+      const m = value.trim().match(/^(\d+(?:\.\d+)?)\s*%?$/);
+      if (m) {
+        const n = Number(m[1]);
+        frac = value.includes("%") || n > 1 ? n / 100 : n;
+      }
+    }
+    if (frac !== null && frac > 0) out[domain] = Number(frac.toFixed(4));
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
 
 function buildPrebuiltQuestions(exam, raw) {
   return raw.questions.map((q) => ({
@@ -300,6 +323,7 @@ async function build() {
       examId: exam.id,
       examName: exam.name,
       examShort: exam.short,
+      examLength: exam.examLength,
       generatedAt: new Date().toISOString(),
       questionCount: rekeyed.length,
       questions: rekeyed,
@@ -311,6 +335,8 @@ async function build() {
       examId: exam.id,
       examName: exam.name,
       examShort: exam.short,
+      examLength: exam.examLength,
+      weighted: false,
       questionCount: rekeyed.length,
       provider: exam.provider,
     };
@@ -324,11 +350,14 @@ async function build() {
     }
     const raw = JSON.parse(await readFile(exam.source, "utf8"));
     const questions = buildPrebuiltQuestions(exam, raw);
+    const domainWeights = parseDomainWeights(raw.domain_weights);
 
     const out = {
       examId: exam.id,
       examName: exam.name,
       examShort: exam.short,
+      examLength: exam.examLength,
+      ...(domainWeights ? { domainWeights } : {}),
       generatedAt: new Date().toISOString(),
       questionCount: questions.length,
       questions,
@@ -340,6 +369,8 @@ async function build() {
       examId: exam.id,
       examName: exam.name,
       examShort: exam.short,
+      examLength: exam.examLength,
+      weighted: Boolean(domainWeights),
       questionCount: questions.length,
       provider: exam.provider,
     };

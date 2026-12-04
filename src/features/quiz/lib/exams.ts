@@ -5,6 +5,8 @@ export interface ExamMeta {
   examId: ExamId;
   examName: string;
   examShort: string;
+  examLength: number;
+  weighted: boolean;
   questionCount: number;
   provider: Provider;
 }

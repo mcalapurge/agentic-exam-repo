@@ -114,7 +114,7 @@ test("CCDV-F questions show an answer-confidence footnote", async ({ browser }, 
     // Doc links stay hidden until the question is answered, so they can't hint at it.
     await trigger.click();
     const dialog = page.getByRole("dialog");
-    await expect(dialog).toContainText("Reviewed Oct 2026");
+    await expect(dialog).toContainText(/Reviewed [A-Z][a-z]{2} \d{4}/);
     await expect(dialog).toContainText("Disputed:");
     await expect(dialog).toContainText("Documentation links appear once you've answered.");
     await expect(dialog.getByRole("link")).toHaveCount(0);
